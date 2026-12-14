@@ -500,7 +500,7 @@ export default function AssessmentsPage() {
         </div>
 
         {/* Hub Tabs & View Mode Switcher */}
-        <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-[#111c1d]/90 border border-white/[0.08] shadow-inner backdrop-blur-md shrink-0 max-w-full overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-muted/90 dark:bg-[#111c1d]/90 border border-border dark:border-white/[0.08] shadow-inner backdrop-blur-md shrink-0 max-w-full overflow-x-auto scrollbar-none">
           <button
             type="button"
             onClick={() => {
@@ -511,7 +511,7 @@ export default function AssessmentsPage() {
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
               activeTab === "assessments"
                 ? "bg-teal-600 text-white shadow-xs"
-                : "text-zinc-400 hover:text-white hover:bg-white/[0.06]"
+                : "text-muted-foreground hover:text-foreground hover:bg-card/70 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.06]"
             }`}
           >
             <ClipboardList className="w-3.5 h-3.5 shrink-0" />
@@ -520,7 +520,7 @@ export default function AssessmentsPage() {
               className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold leading-none ${
                 activeTab === "assessments"
                   ? "bg-white/20 text-white"
-                  : "bg-white/[0.08] text-zinc-400"
+                  : "bg-background/70 text-muted-foreground dark:bg-white/[0.08] dark:text-zinc-400"
               }`}
             >
               {assessments?.length || 24}
@@ -537,7 +537,7 @@ export default function AssessmentsPage() {
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
               activeTab === "results"
                 ? "bg-teal-600 text-white shadow-xs"
-                : "text-zinc-400 hover:text-white hover:bg-white/[0.06]"
+                : "text-muted-foreground hover:text-foreground hover:bg-card/70 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.06]"
             }`}
           >
             <Award className="w-3.5 h-3.5 shrink-0" />
@@ -547,7 +547,7 @@ export default function AssessmentsPage() {
                 className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold leading-none ${
                   activeTab === "results"
                     ? "bg-white/20 text-white"
-                    : "bg-white/[0.08] text-zinc-400"
+                    : "bg-background/70 text-muted-foreground dark:bg-white/[0.08] dark:text-zinc-400"
                 }`}
               >
                 {pastResults.length}
@@ -565,7 +565,7 @@ export default function AssessmentsPage() {
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
               activeTab === "safety"
                 ? "bg-teal-600 text-white shadow-xs"
-                : "text-zinc-400 hover:text-white hover:bg-white/[0.06]"
+                : "text-muted-foreground hover:text-foreground hover:bg-card/70 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.06]"
             }`}
           >
             <ShieldAlert className="w-3.5 h-3.5 text-rose-500 shrink-0" />
@@ -574,18 +574,18 @@ export default function AssessmentsPage() {
 
           {activeTab === "assessments" && (
             <>
-              <div className="h-4 w-px bg-white/10 mx-1 shrink-0" />
+              <div className="h-4 w-px bg-border dark:bg-white/10 mx-1 shrink-0" />
               <button
                 type="button"
                 onClick={() => setDisplayMode((prev) => (prev === "grid" ? "orbital" : "grid"))}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer shrink-0 border ${
                   displayMode === "orbital"
-                    ? "bg-teal-500/20 text-teal-300 border-teal-500/50 shadow-xs"
-                    : "border-white/10 text-zinc-400 hover:text-zinc-100 hover:border-white/20 hover:bg-white/[0.04]"
+                    ? "bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/40 shadow-xs"
+                    : "border-border text-muted-foreground hover:text-foreground hover:bg-card/70 dark:border-white/10 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-white/20 dark:hover:bg-white/[0.04]"
                 }`}
                 title={displayMode === "grid" ? "Switch to Orbital Spotlight view" : "Switch to Default Grid view"}
               >
-                <Layers className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                <Layers className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
                 <span>{displayMode === "grid" ? "Orbital View" : "Grid View"}</span>
               </button>
             </>
@@ -616,7 +616,7 @@ export default function AssessmentsPage() {
                       className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                         isSelected
                           ? "bg-teal-600 text-white font-semibold shadow-xs"
-                          : "bg-[#131f20] hover:bg-[#1a2d2f] text-zinc-400 hover:text-zinc-100 border border-teal-950/40"
+                          : "bg-card hover:bg-accent text-muted-foreground hover:text-foreground border border-border dark:bg-[#131f20] dark:hover:bg-[#1a2d2f] dark:text-zinc-400 dark:hover:text-zinc-100 dark:border-teal-950/40"
                       }`}
                     >
                       {cat}
@@ -639,37 +639,37 @@ export default function AssessmentsPage() {
                     return (
                       <div
                         key={a.id}
-                        className="rounded-3xl bg-[#121c1d] border border-[#1c2d2f] p-6 flex flex-col justify-between hover:border-teal-500/40 transition-all duration-200 shadow-sm group"
+                        className="rounded-3xl bg-card border border-border dark:bg-[#121c1d] dark:border-[#1c2d2f] p-6 flex flex-col justify-between hover:border-teal-500/40 transition-all duration-200 shadow-sm group"
                       >
                         {/* Top: Emoji & Category Badge */}
                         <div className="flex items-center justify-between gap-3 mb-4">
                           <span className="text-3xl select-none transition-transform group-hover:scale-105">
                             {meta.emoji}
                           </span>
-                          <span className="text-xs font-medium text-teal-400 bg-teal-950/60 border border-teal-800/40 px-2.5 py-0.5 rounded-full select-none">
+                          <span className="text-xs font-medium text-teal-700 bg-teal-500/12 border border-teal-500/25 dark:text-teal-400 dark:bg-teal-950/60 dark:border-teal-800/40 px-2.5 py-0.5 rounded-full select-none">
                             {a.category}
                           </span>
                         </div>
 
                         {/* Middle: Title & Description */}
                         <div className="space-y-1.5 mb-4">
-                          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug group-hover:text-teal-400 transition-colors">
+                          <h3 className="text-base sm:text-lg font-bold text-foreground dark:text-white tracking-tight leading-snug group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                             {a.title}
                           </h3>
-                          <p className="text-xs text-zinc-400/90 leading-relaxed line-clamp-3 min-h-[44px]">
+                          <p className="text-xs text-muted-foreground dark:text-zinc-400/90 leading-relaxed line-clamp-3 min-h-[44px]">
                             {a.description}
                           </p>
                         </div>
 
                         {/* Bottom: Questions Count, Time Estimate & Take Assessment Button */}
                         <div className="pt-1">
-                          <div className="flex items-center justify-between text-xs text-zinc-400 mb-4">
+                          <div className="flex items-center justify-between text-xs text-muted-foreground dark:text-zinc-400 mb-4">
                             <span className="flex items-center gap-1.5">
-                              <ClipboardList className="w-3.5 h-3.5 text-zinc-400" />
+                              <ClipboardList className="w-3.5 h-3.5 text-muted-foreground dark:text-zinc-400" />
                               <span>{a.totalQuestions} Questions</span>
                             </span>
                             <span className="flex items-center gap-1.5">
-                              <Clock className="w-3.5 h-3.5 text-zinc-400" />
+                              <Clock className="w-3.5 h-3.5 text-muted-foreground dark:text-zinc-400" />
                               <span>~{Math.max(2, Math.round(a.totalQuestions * 0.5))} mins</span>
                             </span>
                           </div>
@@ -687,7 +687,7 @@ export default function AssessmentsPage() {
                     );
                   })
                 ) : (
-                  <div className="col-span-3 p-8 text-center text-muted-foreground text-sm rounded-3xl bg-[#121c1d] border border-[#1c2d2f]">
+                  <div className="col-span-3 p-8 text-center text-muted-foreground text-sm rounded-3xl bg-card border border-border dark:bg-[#121c1d] dark:border-[#1c2d2f]">
                     No assessments found for this category.
                   </div>
                 )}

@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  Brain,
   ArrowLeft,
   KeyRound,
   Eye,
@@ -16,6 +15,7 @@ import {
   Loader2,
   ShieldCheck,
 } from "lucide-react";
+import { HealerLogo } from "@/components/layout/healer-logo";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -88,12 +88,10 @@ export default function ResetPasswordPage() {
       <div className="flex justify-center mb-6">
         <Link
           href="/"
-          className="flex items-center gap-2 hover:opacity-85 transition-opacity"
+          aria-label="Go to Healer landing page"
+          className="flex items-center hover:opacity-85 transition-opacity"
         >
-          <Brain className="w-8 h-8 text-primary" />
-          <span className="text-2xl font-bold tracking-tight text-foreground">
-            Healer
-          </span>
+          <HealerLogo size="lg" />
         </Link>
       </div>
 

@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
-import { Settings, User, Save, ShieldCheck, AlertTriangle, FlaskConical, ArrowRight } from "lucide-react";
+import { Settings, User, Save, ShieldCheck, AlertTriangle, FlaskConical, ArrowRight, Palette } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { PrivacyView } from "@/components/features/privacy/privacy-view";
 import { EmergencyView } from "@/components/features/emergency/emergency-view";
 import { fetchResearcherStatus, toggleResearcherMode } from "@/lib/api/researcher";
+import { ThemeSelector } from "@/components/layout/theme-toggle";
 
 interface AccountProfileResponse {
   user: {
@@ -341,18 +342,34 @@ function PatientSettingsContent() {
             <p className="text-sm text-muted-foreground">Loading preferences...</p>
           ) : preferences ? (
             <div className="space-y-4">
+              {/* Theme & Appearance */}
+              <Card className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-xl bg-primary/10 text-primary border border-primary/20 shrink-0 mt-0.5">
+                    <Palette className="w-4 h-4" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="text-sm font-semibold text-foreground">Appearance & Theme</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      Switch between the default calm dark theme and the soft low-glare light theme across the entire platform.
+                    </p>
+                  </div>
+                </div>
+                <ThemeSelector className="self-start sm:self-center shrink-0" />
+              </Card>
+
               {/* Researcher Dashboard Access Banner */}
-              <Card className="p-5 border-indigo-200/70 bg-gradient-to-r from-indigo-50/70 via-white to-violet-50/40 shadow-xs">
+              <Card className="p-5 border-indigo-500/25 bg-gradient-to-r from-indigo-500/10 via-card to-violet-500/10 shadow-xs">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3.5">
-                    <div className="p-2.5 rounded-xl bg-indigo-100 text-indigo-700 shrink-0 border border-indigo-200/70 mt-0.5 shadow-2xs">
+                    <div className="p-2.5 rounded-xl bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 shrink-0 border border-indigo-500/25 mt-0.5 shadow-2xs">
                       <FlaskConical className="w-5 h-5" />
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-semibold text-slate-900">Researcher Dashboard & Clinical Studies</h3>
+                        <h3 className="text-sm font-semibold text-foreground">Researcher Dashboard & Clinical Studies</h3>
                         {isResearcherActive && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 uppercase tracking-wider">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 uppercase tracking-wider">
                             Active
                           </span>
                         )}
@@ -368,7 +385,7 @@ function PatientSettingsContent() {
                         size="sm"
                         variant="outline"
                         onClick={() => router.push('/researcher')}
-                        className="border-indigo-200 bg-white hover:bg-indigo-50 text-indigo-700 cursor-pointer text-xs"
+                        className="border-indigo-500/30 bg-card hover:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 cursor-pointer text-xs"
                       >
                         Open Dashboard
                         <ArrowRight className="w-3.5 h-3.5 ml-1" />

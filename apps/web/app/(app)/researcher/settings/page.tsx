@@ -7,12 +7,13 @@ import {
 } from "@/lib/api/researcher";
 import { 
   Settings, User, Building2, Globe, Shield, Save, Bell, 
-  FlaskConical, ArrowRight, UserCheck, HeartPulse 
+  FlaskConical, ArrowRight, UserCheck, HeartPulse, Palette 
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { ThemeSelector } from "@/components/layout/theme-toggle";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -100,9 +101,9 @@ export default function ResearcherSettingsPage() {
     <div className="space-y-6 max-w-4xl mx-auto pb-10">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#4a044e] flex items-center gap-2.5">
-          <span className="p-2 rounded-xl bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200">
-            <Settings className="w-5 h-5 text-fuchsia-600" />
+        <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+          <span className="p-2 rounded-xl bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25">
+            <Settings className="w-5 h-5 text-fuchsia-600 dark:text-fuchsia-400" />
           </span>
           Researcher Console Settings
         </h1>
@@ -111,18 +112,34 @@ export default function ResearcherSettingsPage() {
         </p>
       </div>
 
+      {/* Appearance & Theme */}
+      <Card className="p-5 border-fuchsia-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div className="flex items-start gap-3">
+          <div className="p-2 rounded-xl bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25 shrink-0 mt-0.5">
+            <Palette className="w-4 h-4" />
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-sm font-semibold text-foreground">Appearance & Theme</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Switch between the default calm dark theme and the soft low-glare light theme.
+            </p>
+          </div>
+        </div>
+        <ThemeSelector className="self-start sm:self-center shrink-0" />
+      </Card>
+
       {/* Main Switch: Researcher Dashboard Mode */}
-      <Card className="p-5 border-fuchsia-200/80 bg-gradient-to-r from-fuchsia-50/80 via-white to-pink-50/40 shadow-xs">
+      <Card className="p-5 border-fuchsia-500/25 bg-gradient-to-r from-fuchsia-500/10 via-card to-pink-500/10 shadow-xs">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="p-2.5 rounded-xl bg-fuchsia-100 text-fuchsia-700 shrink-0 border border-fuchsia-200 mt-0.5">
-              <FlaskConical className="w-5 h-5 text-fuchsia-600" />
+            <div className="p-2.5 rounded-xl bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 shrink-0 border border-fuchsia-500/25 mt-0.5">
+              <FlaskConical className="w-5 h-5 text-fuchsia-600 dark:text-fuchsia-400" />
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <h3 className="text-sm font-semibold text-[#4a044e]">Researcher Dashboard Status</h3>
+                <h3 className="text-sm font-semibold text-foreground">Researcher Dashboard Status</h3>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
-                  isEnabled ? 'bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-200/80' : 'bg-muted text-muted-foreground'
+                  isEnabled ? 'bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25' : 'bg-muted text-muted-foreground'
                 }`}>
                   {isEnabled ? 'Active' : 'Disabled'}
                 </span>
@@ -137,7 +154,7 @@ export default function ResearcherSettingsPage() {
             variant={isEnabled ? "default" : "outline"}
             onClick={() => toggleMutation.mutate(!isEnabled)}
             disabled={toggleMutation.isPending}
-            className={isEnabled ? "bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 hover:to-pink-700 text-white cursor-pointer text-xs font-semibold shadow-xs" : "cursor-pointer text-xs border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50"}
+            className={isEnabled ? "bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 hover:to-pink-700 text-white cursor-pointer text-xs font-semibold shadow-xs" : "cursor-pointer text-xs border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10"}
           >
             {isEnabled ? "Disable Researcher" : "Enable Researcher"}
           </Button>
@@ -257,24 +274,24 @@ export default function ResearcherSettingsPage() {
                   size="sm"
                   variant={notificationEnabled ? "default" : "outline"}
                   onClick={() => setNotificationEnabled(!notificationEnabled)}
-                  className={notificationEnabled ? "bg-fuchsia-600 hover:bg-fuchsia-700 text-white cursor-pointer h-7 text-xs font-semibold" : "h-7 text-xs cursor-pointer border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50"}
+                  className={notificationEnabled ? "bg-fuchsia-600 hover:bg-fuchsia-700 text-white cursor-pointer h-7 text-xs font-semibold" : "h-7 text-xs cursor-pointer border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10"}
                 >
                   {notificationEnabled ? "Enabled" : "Muted"}
                 </Button>
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-fuchsia-100">
+            <div className="flex items-center justify-between pt-4 border-t border-border/60">
               <div className="flex items-center gap-2">
                 <Link href="/patient">
-                  <Button type="button" variant="ghost" size="sm" className="text-xs text-muted-foreground hover:text-[#4a044e] hover:bg-fuchsia-50 cursor-pointer">
-                    <HeartPulse className="w-3.5 h-3.5 mr-1 text-fuchsia-600" />
+                  <Button type="button" variant="ghost" size="sm" className="text-xs text-muted-foreground hover:text-foreground hover:bg-fuchsia-500/10 cursor-pointer">
+                    <HeartPulse className="w-3.5 h-3.5 mr-1 text-fuchsia-600 dark:text-fuchsia-400" />
                     Patient View
                   </Button>
                 </Link>
                 <Link href="/doctor">
-                  <Button type="button" variant="ghost" size="sm" className="text-xs text-muted-foreground hover:text-[#4a044e] hover:bg-fuchsia-50 cursor-pointer">
-                    <UserCheck className="w-3.5 h-3.5 mr-1 text-pink-600" />
+                  <Button type="button" variant="ghost" size="sm" className="text-xs text-muted-foreground hover:text-foreground hover:bg-fuchsia-500/10 cursor-pointer">
+                    <UserCheck className="w-3.5 h-3.5 mr-1 text-pink-600 dark:text-pink-400" />
                     Psychologist View
                   </Button>
                 </Link>

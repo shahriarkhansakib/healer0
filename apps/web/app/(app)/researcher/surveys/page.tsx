@@ -101,9 +101,9 @@ export default function ResearcherSurveysPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#4a044e] flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200">
-              <ClipboardList className="w-5 h-5 text-fuchsia-600" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25">
+              <ClipboardList className="w-5 h-5 text-fuchsia-600 dark:text-fuchsia-400" />
             </span>
             Clinical Surveys & Question Instruments
           </h1>
@@ -121,9 +121,9 @@ export default function ResearcherSurveysPage() {
           >
             <Button 
               variant="outline" 
-              className="border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50/80 text-xs cursor-pointer"
+              className="border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10 text-xs cursor-pointer"
             >
-              <ExternalLink className="w-3.5 h-3.5 mr-1.5 text-fuchsia-600" />
+              <ExternalLink className="w-3.5 h-3.5 mr-1.5 text-fuchsia-600 dark:text-fuchsia-400" />
               Create in Google Forms
             </Button>
           </a>
@@ -138,16 +138,16 @@ export default function ResearcherSurveysPage() {
       </div>
 
       {/* Info Banner */}
-      <div className="p-4 rounded-xl border border-fuchsia-200/80 bg-fuchsia-50/50 text-xs text-[#4a044e] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="p-4 rounded-xl border border-fuchsia-500/25 bg-fuchsia-500/8 text-xs text-foreground flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-fuchsia-100 text-fuchsia-700 shrink-0 border border-fuchsia-200/60">
-            <Globe className="w-4 h-4 text-fuchsia-600" />
+          <div className="p-1.5 rounded-lg bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 shrink-0 border border-fuchsia-500/25">
+            <Globe className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
           </div>
           <div>
-            <span className="font-semibold text-fuchsia-950">Google Forms Powered:</span> Connect your public or institutional Google Forms to distribute directly to study cohorts or embed inline for instant protocol testing.
+            <span className="font-semibold text-foreground">Google Forms Powered:</span> Connect your public or institutional Google Forms to distribute directly to study cohorts or embed inline for instant protocol testing.
           </div>
         </div>
-        <span className="text-[11px] font-semibold text-fuchsia-700 shrink-0">
+        <span className="text-[11px] font-semibold text-fuchsia-700 dark:text-fuchsia-300 shrink-0">
           Auto-Responsive Iframe Embeds
         </span>
       </div>
@@ -156,13 +156,13 @@ export default function ResearcherSurveysPage() {
       {isLoading ? (
         <div className="space-y-4">
           {[1, 2].map((i) => (
-            <div key={i} className="h-44 rounded-xl bg-muted/40 animate-pulse border border-fuchsia-100" />
+            <div key={i} className="h-44 rounded-xl bg-muted/40 animate-pulse border border-border" />
           ))}
         </div>
       ) : surveys.length === 0 ? (
-        <Card className="p-12 text-center text-muted-foreground border-dashed border-fuchsia-200">
-          <ClipboardList className="w-10 h-10 mx-auto text-fuchsia-400 mb-2" />
-          <p className="font-semibold text-[#4a044e] text-base">No Survey Instruments Connected</p>
+        <Card className="p-12 text-center text-muted-foreground border-dashed border-fuchsia-500/30">
+          <ClipboardList className="w-10 h-10 mx-auto text-fuchsia-500 mb-2" />
+          <p className="font-semibold text-foreground text-base">No Survey Instruments Connected</p>
           <p className="text-xs text-muted-foreground mt-1 max-w-md mx-auto">
             Click &quot;Connect Google Form&quot; to link your first Google Form questionnaire for participant data collection.
           </p>
@@ -181,20 +181,20 @@ export default function ResearcherSurveysPage() {
             const project = projects.find((p: any) => p.id === s.projectId);
 
             return (
-              <Card key={s.id} className="border-fuchsia-100 overflow-hidden shadow-xs hover:border-fuchsia-300 transition-all">
+              <Card key={s.id} className="border-fuchsia-500/20 overflow-hidden shadow-xs hover:border-fuchsia-500/40 transition-all">
                 <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card">
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-200/80 uppercase tracking-wider">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25 uppercase tracking-wider">
                         Google Form
                       </span>
                       {project && (
-                        <span className="text-[11px] font-medium text-muted-foreground bg-fuchsia-50/60 px-2 py-0.5 rounded-md truncate max-w-xs">
+                        <span className="text-[11px] font-medium text-muted-foreground bg-fuchsia-500/10 px-2 py-0.5 rounded-md truncate max-w-xs">
                           {project.projectTitle}
                         </span>
                       )}
                     </div>
-                    <h3 className="text-base font-bold text-[#4a044e]">{s.title}</h3>
+                    <h3 className="text-base font-bold text-foreground">{s.title}</h3>
                     {s.description && (
                       <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{s.description}</p>
                     )}
@@ -210,11 +210,11 @@ export default function ResearcherSurveysPage() {
                         size="sm"
                         variant="outline"
                         onClick={() => handleCopyLink(s.formUrl, s.id)}
-                        className="text-xs h-8 cursor-pointer border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50"
+                        className="text-xs h-8 cursor-pointer border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10"
                         title="Copy participant link"
                       >
                         {copiedId === s.id ? (
-                          <Check className="w-3.5 h-3.5 mr-1 text-emerald-600" />
+                          <Check className="w-3.5 h-3.5 mr-1 text-emerald-600 dark:text-emerald-400" />
                         ) : (
                           <Copy className="w-3.5 h-3.5 mr-1" />
                         )}
@@ -232,7 +232,7 @@ export default function ResearcherSurveysPage() {
                         <Button
                           size="sm"
                           variant="outline"
-                          className="text-xs h-8 cursor-pointer border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50"
+                          className="text-xs h-8 cursor-pointer border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10"
                           title="Open Google Form in new tab"
                         >
                           <ExternalLink className="w-3.5 h-3.5 mr-1" />
@@ -269,17 +269,17 @@ export default function ResearcherSurveysPage() {
 
                 {/* Interactive Embedded Google Form */}
                 {isEmbedded && (
-                  <div className="p-4 sm:p-6 bg-slate-50/70 border-t border-border/80 space-y-3">
+                  <div className="p-4 sm:p-6 bg-muted/40 border-t border-border/80 space-y-3">
                     <div className="flex items-center justify-between text-xs text-muted-foreground pb-2 border-b border-border/60">
                       <div className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-fuchsia-600" />
-                        <span className="font-semibold text-[#4a044e]">Interactive Google Form Preview & Participant Portal</span>
+                        <Sparkles className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
+                        <span className="font-semibold text-foreground">Interactive Google Form Preview & Participant Portal</span>
                       </div>
                       <span className="text-[11px]">Real-time submissions sync directly to your Google Sheets</span>
                     </div>
 
                     {targetUrl ? (
-                      <div className="relative w-full rounded-xl overflow-hidden border border-fuchsia-200/80 bg-white shadow-sm min-h-[650px]">
+                      <div className="relative w-full rounded-xl overflow-hidden border border-border bg-white shadow-sm min-h-[650px]">
                         <iframe
                           src={targetUrl}
                           className="w-full h-[650px] border-0"
@@ -290,7 +290,7 @@ export default function ResearcherSurveysPage() {
                         </iframe>
                       </div>
                     ) : (
-                      <div className="p-8 text-center text-xs text-muted-foreground bg-card rounded-xl border border-fuchsia-100">
+                      <div className="p-8 text-center text-xs text-muted-foreground bg-card rounded-xl border border-border">
                         No Google Form URL attached to this instrument.
                       </div>
                     )}
@@ -305,17 +305,17 @@ export default function ResearcherSurveysPage() {
       {/* Connect Google Form Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-popover text-popover-foreground rounded-2xl max-w-lg w-full border border-fuchsia-200 shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto animate-in fade-in-0 zoom-in-95">
-            <div className="flex items-center justify-between border-b border-fuchsia-100 pb-3">
-              <h2 className="text-base font-bold text-[#4a044e] flex items-center gap-2">
-                <span className="p-1 rounded-lg bg-fuchsia-100 text-fuchsia-700">
-                  <ClipboardList className="w-4 h-4 text-fuchsia-600" />
+          <div className="bg-popover text-popover-foreground rounded-2xl max-w-lg w-full border border-fuchsia-500/30 shadow-2xl p-6 space-y-4 max-h-[90vh] overflow-y-auto animate-in fade-in-0 zoom-in-95">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
+                <span className="p-1 rounded-lg bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+                  <ClipboardList className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
                 </span>
                 Connect Google Form Instrument
               </h2>
               <button 
                 onClick={() => setModalOpen(false)} 
-                className="text-muted-foreground hover:text-[#4a044e] cursor-pointer"
+                className="text-muted-foreground hover:text-foreground cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -327,7 +327,7 @@ export default function ResearcherSurveysPage() {
                 <select 
                   value={selectedProjectId} 
                   onChange={(e) => setSelectedProjectId(e.target.value)}
-                  className="w-full h-9 rounded-md border border-input bg-card px-3 text-xs"
+                  className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs"
                 >
                   {projects.map((p: any) => (
                     <option key={p.id} value={p.id}>{p.projectTitle}</option>
@@ -353,7 +353,7 @@ export default function ResearcherSurveysPage() {
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Briefly describe the questionnaire purpose, completion window, or patient instructions..."
                   rows={2}
-                  className="w-full rounded-md border border-input bg-card p-2 text-xs"
+                  className="w-full rounded-md border border-input bg-background text-foreground p-2 text-xs"
                 />
               </div>
 
@@ -364,7 +364,7 @@ export default function ResearcherSurveysPage() {
                     href="https://forms.new" 
                     target="_blank" 
                     rel="noopener noreferrer" 
-                    className="text-[11px] text-fuchsia-700 hover:underline flex items-center gap-1 font-semibold"
+                    className="text-[11px] text-fuchsia-700 dark:text-fuchsia-300 hover:underline flex items-center gap-1 font-semibold"
                   >
                     Open forms.new <ExternalLink className="w-3 h-3" />
                   </a>
@@ -373,7 +373,7 @@ export default function ResearcherSurveysPage() {
                   value={formUrl}
                   onChange={(e) => setFormUrl(e.target.value)}
                   placeholder="Paste Google Form share link or <iframe src='...'> embed code"
-                  className="text-xs font-mono border-fuchsia-200"
+                  className="text-xs font-mono border-input bg-background"
                   required
                 />
                 <p className="text-[11px] text-muted-foreground">
@@ -382,19 +382,19 @@ export default function ResearcherSurveysPage() {
               </div>
 
               {formUrl.trim() && (
-                <div className="p-3 rounded-lg bg-fuchsia-50/70 border border-fuchsia-200/80 text-[11px] text-[#4a044e] flex items-center gap-2">
-                  <Check className="w-4 h-4 text-fuchsia-600 shrink-0" />
+                <div className="p-3 rounded-lg bg-fuchsia-500/10 border border-fuchsia-500/25 text-[11px] text-foreground flex items-center gap-2">
+                  <Check className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400 shrink-0" />
                   <span>Google Form link detected. An interactive embed and share link will be provisioned.</span>
                 </div>
               )}
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-fuchsia-100">
+              <div className="flex justify-end gap-2 pt-3 border-t border-border/60">
                 <Button 
                   type="button" 
                   variant="outline" 
                   size="sm" 
                   onClick={() => setModalOpen(false)}
-                  className="cursor-pointer text-xs border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50"
+                  className="cursor-pointer text-xs border-border text-foreground hover:bg-muted"
                 >
                   Cancel
                 </Button>

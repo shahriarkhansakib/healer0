@@ -73,9 +73,9 @@ export default function ResearcherAnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#4a044e] flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200">
-              <BarChart3 className="w-5 h-5 text-fuchsia-600" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25">
+              <BarChart3 className="w-5 h-5 text-fuchsia-600 dark:text-fuchsia-400" />
             </span>
             Research Analytics & AI Synthesis
           </h1>
@@ -94,30 +94,30 @@ export default function ResearcherAnalyticsPage() {
 
       {/* Analytics Summary — counts derived from fetched data */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="p-5 border-fuchsia-100 hover:border-fuchsia-200 shadow-2xs">
+        <Card className="p-5 border-fuchsia-500/20 hover:border-fuchsia-500/35 shadow-2xs">
           <div className="flex items-center justify-between pb-2">
             <span className="text-xs font-semibold text-muted-foreground uppercase">Total Analyses</span>
-            <TrendingUp className="w-4 h-4 text-fuchsia-600" />
+            <TrendingUp className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
           </div>
-          <div className="text-2xl font-bold text-[#4a044e]">{analytics.length}</div>
-          <p className="text-xs text-fuchsia-700 font-medium mt-1">Synthesis reports generated</p>
+          <div className="text-2xl font-bold text-foreground">{analytics.length}</div>
+          <p className="text-xs text-fuchsia-700 dark:text-fuchsia-300 font-medium mt-1">Synthesis reports generated</p>
         </Card>
 
-        <Card className="p-5 border-pink-100 hover:border-pink-200 shadow-2xs">
+        <Card className="p-5 border-pink-500/20 hover:border-pink-500/35 shadow-2xs">
           <div className="flex items-center justify-between pb-2">
             <span className="text-xs font-semibold text-muted-foreground uppercase">Linked Projects</span>
-            <FlaskConical className="w-4 h-4 text-pink-600" />
+            <FlaskConical className="w-4 h-4 text-pink-600 dark:text-pink-400" />
           </div>
-          <div className="text-2xl font-bold text-[#4a044e]">{projects.length}</div>
+          <div className="text-2xl font-bold text-foreground">{projects.length}</div>
           <p className="text-xs text-muted-foreground mt-1">Active study protocols</p>
         </Card>
 
-        <Card className="p-5 border-purple-100 hover:border-purple-200 shadow-2xs">
+        <Card className="p-5 border-purple-500/20 hover:border-purple-500/35 shadow-2xs">
           <div className="flex items-center justify-between pb-2">
             <span className="text-xs font-semibold text-muted-foreground uppercase">Active Protocols</span>
-            <ShieldCheck className="w-4 h-4 text-purple-600" />
+            <ShieldCheck className="w-4 h-4 text-purple-600 dark:text-purple-400" />
           </div>
-          <div className="text-2xl font-bold text-[#4a044e]">
+          <div className="text-2xl font-bold text-foreground">
             {projects.filter((p: any) => p.status === 'Active').length}
           </div>
           <p className="text-xs text-muted-foreground mt-1">Under protocol monitoring</p>
@@ -126,37 +126,37 @@ export default function ResearcherAnalyticsPage() {
 
       {/* Analytics Reports List */}
       <div className="space-y-4">
-        <h3 className="text-sm font-bold text-[#4a044e] uppercase tracking-wider">
+        <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">
           Synthesized Analysis Reports ({analytics.length})
         </h3>
 
         {isLoading ? (
           <div className="space-y-4">
             {[1, 2].map((i) => (
-              <div key={i} className="h-36 rounded-xl bg-muted/40 animate-pulse border border-fuchsia-100" />
+              <div key={i} className="h-36 rounded-xl bg-muted/40 animate-pulse border border-border" />
             ))}
           </div>
         ) : analytics.length === 0 ? (
-          <Card className="p-12 text-center text-muted-foreground border-dashed border-fuchsia-200">
-            <BarChart3 className="w-10 h-10 mx-auto text-fuchsia-400 mb-2" />
-            <p className="font-semibold text-[#4a044e]">No Statistical Syntheses Computed</p>
+          <Card className="p-12 text-center text-muted-foreground border-dashed border-fuchsia-500/30">
+            <BarChart3 className="w-10 h-10 mx-auto text-fuchsia-500 mb-2" />
+            <p className="font-semibold text-foreground">No Statistical Syntheses Computed</p>
             <p className="text-xs text-muted-foreground mt-1">
               Trigger a synthesis computation above to evaluate study telemetry.
             </p>
           </Card>
         ) : (
           analytics.map((a: any) => (
-            <Card key={a.id} className="border-fuchsia-100 hover:border-fuchsia-300 transition-all p-5 space-y-3 shadow-2xs">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-fuchsia-100/80 pb-3">
+            <Card key={a.id} className="border-fuchsia-500/20 hover:border-fuchsia-500/40 transition-all p-5 space-y-3 shadow-2xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="p-2 rounded-lg bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200/60">
+                  <span className="p-2 rounded-lg bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25">
                     <Sparkles className="w-4 h-4" />
                   </span>
                   <div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-200/80 uppercase tracking-wider">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25 uppercase tracking-wider">
                       {a.analysisType}
                     </span>
-                    <h4 className="text-sm font-bold text-[#4a044e] mt-1">{a.resultSummary}</h4>
+                    <h4 className="text-sm font-bold text-foreground mt-1">{a.resultSummary}</h4>
                   </div>
                 </div>
                 <span className="text-[11px] text-muted-foreground shrink-0">
@@ -165,8 +165,8 @@ export default function ResearcherAnalyticsPage() {
               </div>
 
               {a.generatedReport && (
-                <div className="p-3.5 bg-fuchsia-50/40 rounded-lg text-xs text-muted-foreground leading-relaxed border border-fuchsia-100/70">
-                  <span className="font-semibold text-[#4a044e] block mb-1">Statistical Methodology & AI Synthesis:</span>
+                <div className="p-3.5 bg-fuchsia-500/8 rounded-lg text-xs text-muted-foreground leading-relaxed border border-fuchsia-500/20">
+                  <span className="font-semibold text-foreground block mb-1">Statistical Methodology & AI Synthesis:</span>
                   {a.generatedReport}
                 </div>
               )}
@@ -178,15 +178,15 @@ export default function ResearcherAnalyticsPage() {
       {/* Run Analysis Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-popover text-popover-foreground rounded-2xl max-w-lg w-full border border-fuchsia-200 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
-            <div className="flex items-center justify-between border-b border-fuchsia-100 pb-3">
-              <h2 className="text-base font-bold text-[#4a044e] flex items-center gap-2">
-                <span className="p-1 rounded-lg bg-fuchsia-100 text-fuchsia-700">
-                  <Sparkles className="w-4 h-4 text-fuchsia-600" />
+          <div className="bg-popover text-popover-foreground rounded-2xl max-w-lg w-full border border-fuchsia-500/30 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
+                <span className="p-1 rounded-lg bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+                  <Sparkles className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
                 </span>
                 Run Statistical Synthesis
               </h2>
-              <button onClick={() => setModalOpen(false)} className="text-muted-foreground hover:text-[#4a044e] cursor-pointer">
+              <button onClick={() => setModalOpen(false)} className="text-muted-foreground hover:text-foreground cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -197,7 +197,7 @@ export default function ResearcherAnalyticsPage() {
                 <select 
                   value={selectedProjectId} 
                   onChange={(e) => setSelectedProjectId(e.target.value)}
-                  className="w-full h-9 rounded-md border border-fuchsia-200 bg-card px-3 text-xs"
+                  className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs"
                 >
                   {projects.map((p: any) => (
                     <option key={p.id} value={p.id}>{p.projectTitle}</option>
@@ -210,7 +210,7 @@ export default function ResearcherAnalyticsPage() {
                 <select 
                   value={analysisType} 
                   onChange={(e) => setAnalysisType(e.target.value)}
-                  className="w-full h-9 rounded-md border border-fuchsia-200 bg-card px-3 text-xs"
+                  className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs"
                 >
                   <option value="Intervention Efficacy">Intervention Efficacy (Pre/Post)</option>
                   <option value="Demographic Correlation">Demographic Correlation Matrix</option>
@@ -225,7 +225,7 @@ export default function ResearcherAnalyticsPage() {
                   value={resultSummary}
                   onChange={(e) => setResultSummary(e.target.value)}
                   placeholder="e.g. Statistically significant 42% reduction in cortisol spikes (p < 0.01)"
-                  className="text-xs border-fuchsia-200"
+                  className="text-xs border-input bg-background"
                   required
                 />
               </div>
@@ -237,12 +237,12 @@ export default function ResearcherAnalyticsPage() {
                   onChange={(e) => setGeneratedReport(e.target.value)}
                   placeholder="Detail sample cohort variance, p-values, regression coefficients, and clinical implications..."
                   rows={4}
-                  className="w-full rounded-md border border-fuchsia-200 bg-card p-2.5 text-xs"
+                  className="w-full rounded-md border border-input bg-background text-foreground p-2.5 text-xs"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-fuchsia-100">
-                <Button type="button" variant="outline" size="sm" onClick={() => setModalOpen(false)} className="border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50">
+              <div className="flex justify-end gap-2 pt-3 border-t border-border/60">
+                <Button type="button" variant="outline" size="sm" onClick={() => setModalOpen(false)} className="border-border text-foreground hover:bg-muted">
                   Cancel
                 </Button>
                 <Button type="submit" size="sm" disabled={createMutation.isPending} className="bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 hover:to-pink-700 text-white font-semibold shadow-xs">

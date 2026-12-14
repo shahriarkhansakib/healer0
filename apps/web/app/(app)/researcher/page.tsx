@@ -41,15 +41,15 @@ export default function ResearcherOverviewPage() {
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-20 bg-fuchsia-100/40 rounded-xl" />
+        <div className="h-20 bg-fuchsia-500/15 rounded-xl" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 bg-fuchsia-50/50 rounded-xl border border-fuchsia-100" />
+            <div key={i} className="h-28 bg-card rounded-xl border border-border" />
           ))}
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 h-96 bg-fuchsia-50/40 rounded-xl" />
-          <div className="h-96 bg-fuchsia-50/40 rounded-xl" />
+          <div className="lg:col-span-2 h-96 bg-card rounded-xl border border-border" />
+          <div className="h-96 bg-card rounded-xl border border-border" />
         </div>
       </div>
     );
@@ -101,76 +101,76 @@ export default function ResearcherOverviewPage() {
       {/* KPI Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Active Projects */}
-        <Card className="border-fuchsia-100 hover:border-fuchsia-300 hover:shadow-md transition-all">
+        <Card className="border-fuchsia-500/20 hover:border-fuchsia-500/40 hover:shadow-md transition-all">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Active Projects
             </span>
-            <div className="p-2 rounded-lg bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200/60">
+            <div className="p-2 rounded-lg bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25">
               <FlaskConical className="w-4 h-4" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold tracking-tight text-[#4a044e]">{summary?.activeProjects ?? 0}</div>
+            <div className="text-2xl font-bold tracking-tight text-foreground">{summary?.activeProjects ?? 0}</div>
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-              <span className="text-fuchsia-700 font-semibold">Longitudinal</span>
+              <span className="text-fuchsia-700 dark:text-fuchsia-300 font-semibold">Longitudinal</span>
               <span>study cohorts</span>
             </p>
           </CardContent>
         </Card>
 
         {/* Enrolled Participants */}
-        <Card className="border-fuchsia-100 hover:border-fuchsia-300 hover:shadow-md transition-all">
+        <Card className="border-fuchsia-500/20 hover:border-fuchsia-500/40 hover:shadow-md transition-all">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Enrolled Cohorts
             </span>
-            <div className="p-2 rounded-lg bg-pink-50 text-pink-700 border border-pink-200/60">
+            <div className="p-2 rounded-lg bg-pink-500/12 text-pink-700 dark:text-pink-300 border border-pink-500/25">
               <Users className="w-4 h-4" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold tracking-tight text-[#4a044e]">{summary?.totalParticipants ?? 0}</div>
+            <div className="text-2xl font-bold tracking-tight text-foreground">{summary?.totalParticipants ?? 0}</div>
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-              <span className="text-pink-700 font-semibold">Active</span>
+              <span className="text-pink-700 dark:text-pink-300 font-semibold">Active</span>
               <span>research participants</span>
             </p>
           </CardContent>
         </Card>
 
         {/* Completed Surveys */}
-        <Card className="border-fuchsia-100 hover:border-fuchsia-300 hover:shadow-md transition-all">
+        <Card className="border-fuchsia-500/20 hover:border-fuchsia-500/40 hover:shadow-md transition-all">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Surveys Completed
             </span>
-            <div className="p-2 rounded-lg bg-purple-50 text-purple-700 border border-purple-200/60">
+            <div className="p-2 rounded-lg bg-purple-500/12 text-purple-700 dark:text-purple-300 border border-purple-500/25">
               <ClipboardList className="w-4 h-4" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold tracking-tight text-[#4a044e]">{summary?.completedSurveys ?? 0}</div>
+            <div className="text-2xl font-bold tracking-tight text-foreground">{summary?.completedSurveys ?? 0}</div>
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-              <span className="text-purple-700 font-semibold">Validated</span>
+              <span className="text-purple-700 dark:text-purple-300 font-semibold">Validated</span>
               <span>psychometric records</span>
             </p>
           </CardContent>
         </Card>
 
         {/* Collected Telemetry Records */}
-        <Card className="border-fuchsia-100 hover:border-fuchsia-300 hover:shadow-md transition-all">
+        <Card className="border-fuchsia-500/20 hover:border-fuchsia-500/40 hover:shadow-md transition-all">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Collected Records
             </span>
-            <div className="p-2 rounded-lg bg-rose-50 text-rose-700 border border-rose-200/60">
+            <div className="p-2 rounded-lg bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/25">
               <Database className="w-4 h-4" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold tracking-tight text-[#4a044e]">{summary?.collectedRecords ?? 0}</div>
+            <div className="text-2xl font-bold tracking-tight text-foreground">{summary?.collectedRecords ?? 0}</div>
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-              <span className="text-rose-700 font-semibold">De-identified</span>
+              <span className="text-rose-700 dark:text-rose-300 font-semibold">De-identified</span>
               <span>data points</span>
             </p>
           </CardContent>
@@ -182,14 +182,14 @@ export default function ResearcherOverviewPage() {
         {/* Left 2 Cols: Active Studies & Live Telemetry Feed */}
         <div className="lg:col-span-2 space-y-6">
           {/* Active Clinical Projects */}
-          <Card className="border-fuchsia-100 hover:border-fuchsia-200 transition-colors">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-fuchsia-100/80 pb-4">
+          <Card className="border-fuchsia-500/20 hover:border-fuchsia-500/35 transition-colors">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-border/60 pb-4">
               <div>
-                <CardTitle className="text-base font-semibold text-[#4a044e]">Active Research Studies</CardTitle>
+                <CardTitle className="text-base font-semibold text-foreground">Active Research Studies</CardTitle>
                 <p className="text-xs text-muted-foreground">Currently recruiting and active longitudinal protocol cohorts</p>
               </div>
               <Link href="/researcher/projects">
-                <Button variant="ghost" size="sm" className="text-xs text-fuchsia-700 hover:text-fuchsia-800 hover:bg-fuchsia-50 cursor-pointer">
+                <Button variant="ghost" size="sm" className="text-xs text-fuchsia-700 dark:text-fuchsia-300 hover:bg-fuchsia-500/10 cursor-pointer">
                   View All <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                 </Button>
               </Link>
@@ -201,26 +201,26 @@ export default function ResearcherOverviewPage() {
                 projects.map((project) => (
                   <div 
                     key={project.id}
-                    className="p-4 rounded-xl border border-fuchsia-100 bg-card hover:border-fuchsia-300/80 transition-all space-y-2.5 shadow-2xs"
+                    className="p-4 rounded-xl border border-border bg-muted/35 hover:border-fuchsia-500/40 transition-all space-y-2.5 shadow-2xs"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <h4 className="font-semibold text-sm text-[#4a044e]">{project.projectTitle}</h4>
+                          <h4 className="font-semibold text-sm text-foreground">{project.projectTitle}</h4>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                             project.status === 'Active' 
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' 
+                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' 
                               : project.status === 'Recruiting'
-                                ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                                : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                                : 'bg-muted text-muted-foreground'
                           }`}>
                             {project.status}
                           </span>
                         </div>
-                        <p className="text-xs text-fuchsia-700 font-medium">{project.researchArea}</p>
+                        <p className="text-xs text-fuchsia-700 dark:text-fuchsia-300 font-medium">{project.researchArea}</p>
                       </div>
                       <Link href={`/researcher/projects`}>
-                        <Button size="sm" variant="outline" className="text-xs h-7 cursor-pointer border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50">
+                        <Button size="sm" variant="outline" className="text-xs h-7 cursor-pointer border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10">
                           Details
                         </Button>
                       </Link>
@@ -230,9 +230,9 @@ export default function ResearcherOverviewPage() {
                       {project.description}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-muted-foreground border-t border-fuchsia-100/70">
+                    <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-muted-foreground border-t border-border/60">
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-fuchsia-600" />
+                        <Calendar className="w-3.5 h-3.5 text-fuchsia-600 dark:text-fuchsia-400" />
                         Started: {new Date(project.startDate).toLocaleDateString()}
                       </span>
                       {project.endDate && (
@@ -249,14 +249,14 @@ export default function ResearcherOverviewPage() {
           </Card>
 
           {/* Real-time Telemetry Data Stream */}
-          <Card className="border-fuchsia-100 hover:border-fuchsia-200 transition-colors">
-            <CardHeader className="flex flex-row items-center justify-between border-b border-fuchsia-100/80 pb-4">
+          <Card className="border-fuchsia-500/20 hover:border-fuchsia-500/35 transition-colors">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-border/60 pb-4">
               <div>
-                <CardTitle className="text-base font-semibold text-[#4a044e]">Real-Time Data Collection Stream</CardTitle>
+                <CardTitle className="text-base font-semibold text-foreground">Real-Time Data Collection Stream</CardTitle>
                 <p className="text-xs text-muted-foreground">Recent telemetry ingested from patient behavioral and sensor modules</p>
               </div>
               <Link href="/researcher/data">
-                <Button variant="ghost" size="sm" className="text-xs text-fuchsia-700 hover:text-fuchsia-800 hover:bg-fuchsia-50 cursor-pointer">
+                <Button variant="ghost" size="sm" className="text-xs text-fuchsia-700 dark:text-fuchsia-300 hover:bg-fuchsia-500/10 cursor-pointer">
                   Data Explorer <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                 </Button>
               </Link>
@@ -269,14 +269,14 @@ export default function ResearcherOverviewPage() {
                   {recentData.map((d) => (
                     <div 
                       key={d.id}
-                      className="p-3 rounded-lg border border-fuchsia-100 bg-fuchsia-50/30 flex items-center justify-between gap-3 text-xs hover:border-fuchsia-200 transition-all"
+                      className="p-3 rounded-lg border border-border bg-fuchsia-500/5 flex items-center justify-between gap-3 text-xs hover:border-fuchsia-500/35 transition-all"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="p-2 rounded-md bg-fuchsia-100 text-fuchsia-700 shrink-0">
+                        <div className="p-2 rounded-md bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 shrink-0">
                           <Activity className="w-3.5 h-3.5" />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#4a044e]">{d.dataType}</p>
+                          <p className="font-semibold text-foreground">{d.dataType}</p>
                           <p className="text-[11px] text-muted-foreground truncate">
                             {formatTelemetrySnippet(d.dataValue)}
                           </p>
@@ -286,7 +286,7 @@ export default function ResearcherOverviewPage() {
                         <span className="text-[10px] text-muted-foreground block">
                           {new Date(d.collectedDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
-                        <span className="text-[10px] text-emerald-600 font-semibold">Verified</span>
+                        <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Verified</span>
                       </div>
                     </div>
                   ))}
@@ -299,14 +299,14 @@ export default function ResearcherOverviewPage() {
         {/* Right 1 Col: Ethics, Protocol Compliance & Network */}
         <div className="space-y-6">
           {/* Ethics & Double-Blind Protocol Card */}
-          <Card className="border-fuchsia-200/80 bg-gradient-to-b from-fuchsia-50/60 to-white">
+          <Card className="border-fuchsia-500/25 bg-gradient-to-b from-fuchsia-500/10 to-card">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-sm font-semibold flex items-center gap-2 text-[#4a044e]">
-                  <ShieldCheck className="w-4 h-4 text-fuchsia-600" />
+                <CardTitle className="text-sm font-semibold flex items-center gap-2 text-foreground">
+                  <ShieldCheck className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
                   IRB Protocol Standards
                 </CardTitle>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 uppercase tracking-wider">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">
                   Compliant
                 </span>
               </div>
@@ -315,22 +315,22 @@ export default function ResearcherOverviewPage() {
               <p>
                 All data accessed through this console is stripped of direct patient identifiers in accordance with HIPAA §164.514(b) de-identification principles.
               </p>
-              <div className="p-3 rounded-lg bg-card border border-fuchsia-100 space-y-1.5 font-medium text-foreground">
+              <div className="p-3 rounded-lg bg-card border border-border space-y-1.5 font-medium text-foreground">
                 <div className="flex justify-between">
                   <span>De-identification Status:</span>
-                  <span className="text-emerald-600 font-semibold">
+                  <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
                     {profile?.isActive ? 'Active (HIPAA Safe Harbor)' : 'Standard'}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>IRB Approval Tier:</span>
-                  <span className="text-fuchsia-700 font-semibold">
+                  <span className="text-fuchsia-700 dark:text-fuchsia-300 font-semibold">
                     {irbPermission?.dataAccessType || (projects.length > 0 ? 'Protocol Approved' : 'No Active Protocols')}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Participant Consent Rate:</span>
-                  <span className="text-[#4a044e] font-semibold">
+                  <span className="text-foreground font-semibold">
                     {consentStats ? `${consentStats.rate}% (${consentStats.consented}/${consentStats.total})` : '0%'}
                   </span>
                 </div>
@@ -339,11 +339,11 @@ export default function ResearcherOverviewPage() {
           </Card>
 
           {/* Peer Collaborator Network */}
-          <Card className="border-fuchsia-100">
+          <Card className="border-fuchsia-500/20">
             <CardHeader className="flex flex-row items-center justify-between pb-3">
-              <CardTitle className="text-sm font-semibold text-[#4a044e]">Collaboration Network</CardTitle>
+              <CardTitle className="text-sm font-semibold text-foreground">Collaboration Network</CardTitle>
               <Link href="/researcher/collaboration">
-                <Button variant="ghost" size="sm" className="text-xs text-fuchsia-700 hover:text-fuchsia-800 hover:bg-fuchsia-50 cursor-pointer h-7 px-2">
+                <Button variant="ghost" size="sm" className="text-xs text-fuchsia-700 dark:text-fuchsia-300 hover:bg-fuchsia-500/10 cursor-pointer h-7 px-2">
                   Network
                 </Button>
               </Link>
@@ -353,12 +353,12 @@ export default function ResearcherOverviewPage() {
                 <p className="text-xs text-muted-foreground py-3 text-center">No connected collaborators yet.</p>
               ) : (
                 collaborators.map((c) => (
-                  <div key={c.id} className="p-2.5 rounded-lg border border-fuchsia-100 flex items-center justify-between gap-2 text-xs">
+                  <div key={c.id} className="p-2.5 rounded-lg border border-border flex items-center justify-between gap-2 text-xs">
                     <div className="space-y-0.5 min-w-0">
-                      <p className="font-semibold text-[#4a044e] truncate">{c.connectedResearcherName}</p>
+                      <p className="font-semibold text-foreground truncate">{c.connectedResearcherName}</p>
                       <p className="text-[11px] text-muted-foreground truncate">{c.connectedInstitution}</p>
                     </div>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-200/80 shrink-0">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25 shrink-0">
                       {c.collaborationType}
                     </span>
                   </div>
@@ -368,38 +368,38 @@ export default function ResearcherOverviewPage() {
           </Card>
 
           {/* Quick Tools Navigation */}
-          <Card className="border-fuchsia-100 p-4">
-            <h4 className="text-xs font-semibold text-[#4a044e] uppercase tracking-wider mb-3">
+          <Card className="border-fuchsia-500/20 p-4">
+            <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">
               Researcher Toolkit
             </h4>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <Link 
                 href="/researcher/surveys" 
-                className="p-3 rounded-lg border border-fuchsia-100 hover:bg-fuchsia-50 hover:border-fuchsia-300 transition-colors flex flex-col items-center justify-center text-center gap-1.5"
+                className="p-3 rounded-lg border border-fuchsia-500/20 hover:bg-fuchsia-500/10 hover:border-fuchsia-500/40 transition-colors flex flex-col items-center justify-center text-center gap-1.5"
               >
-                <ClipboardList className="w-4 h-4 text-fuchsia-600" />
-                <span className="font-medium text-[#4a044e]">Surveys</span>
+                <ClipboardList className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
+                <span className="font-medium text-foreground">Surveys</span>
               </Link>
               <Link 
                 href="/researcher/participants" 
-                className="p-3 rounded-lg border border-pink-100 hover:bg-pink-50 hover:border-pink-300 transition-colors flex flex-col items-center justify-center text-center gap-1.5"
+                className="p-3 rounded-lg border border-pink-500/20 hover:bg-pink-500/10 hover:border-pink-500/40 transition-colors flex flex-col items-center justify-center text-center gap-1.5"
               >
-                <Users className="w-4 h-4 text-pink-600" />
-                <span className="font-medium text-[#4a044e]">Participants</span>
+                <Users className="w-4 h-4 text-pink-600 dark:text-pink-400" />
+                <span className="font-medium text-foreground">Participants</span>
               </Link>
               <Link 
                 href="/researcher/analytics" 
-                className="p-3 rounded-lg border border-purple-100 hover:bg-purple-50 hover:border-purple-300 transition-colors flex flex-col items-center justify-center text-center gap-1.5"
+                className="p-3 rounded-lg border border-purple-500/20 hover:bg-purple-500/10 hover:border-purple-500/40 transition-colors flex flex-col items-center justify-center text-center gap-1.5"
               >
-                <Sparkles className="w-4 h-4 text-purple-600" />
-                <span className="font-medium text-[#4a044e]">Analytics</span>
+                <Sparkles className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                <span className="font-medium text-foreground">Analytics</span>
               </Link>
               <Link 
                 href="/researcher/reports" 
-                className="p-3 rounded-lg border border-rose-100 hover:bg-rose-50 hover:border-rose-300 transition-colors flex flex-col items-center justify-center text-center gap-1.5"
+                className="p-3 rounded-lg border border-rose-500/20 hover:bg-rose-500/10 hover:border-rose-500/40 transition-colors flex flex-col items-center justify-center text-center gap-1.5"
               >
-                <ShieldCheck className="w-4 h-4 text-rose-600" />
-                <span className="font-medium text-[#4a044e]">Reports</span>
+                <ShieldCheck className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                <span className="font-medium text-foreground">Reports</span>
               </Link>
             </div>
           </Card>

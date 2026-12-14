@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
-@theme {
-  /* Enforce Strict Semantics */
-  --color-*: initial;
-  
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -24,209 +23,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Explicit standard color families for UI components */
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-700: #334155;
-  --color-slate-800: #1e293b;
-  --color-slate-900: #0f172a;
-  --color-slate-950: #020617;
-
-  --color-teal-50: #f0fdfa;
-  --color-teal-100: #ccfbf1;
-  --color-teal-200: #99f6e4;
-  --color-teal-300: #5eead4;
-  --color-teal-400: #2dd4bf;
-  --color-teal-500: #14b8a6;
-  --color-teal-600: #0d9488;
-  --color-teal-700: #0f766e;
-  --color-teal-800: #115e59;
-  --color-teal-900: #134e4a;
-  --color-teal-950: #042f2e;
-
-  --color-emerald-50: #ecfdf5;
-  --color-emerald-100: #d1fae5;
-  --color-emerald-200: #a7f3d0;
-  --color-emerald-300: #6ee7b7;
-  --color-emerald-400: #34d399;
-  --color-emerald-500: #10b981;
-  --color-emerald-600: #059669;
-  --color-emerald-700: #047857;
-  --color-emerald-800: #065f46;
-  --color-emerald-900: #064e3b;
-  --color-emerald-950: #022c22;
-
-  --color-blue-50: #eff6ff;
-  --color-blue-100: #dbeafe;
-  --color-blue-200: #bfdbfe;
-  --color-blue-300: #93c5fd;
-  --color-blue-400: #60a5fa;
-  --color-blue-500: #3b82f6;
-  --color-blue-600: #2563eb;
-  --color-blue-700: #1d4ed8;
-  --color-blue-800: #1e40af;
-  --color-blue-900: #1e3a8a;
-
-  --color-indigo-50: #eef2ff;
-  --color-indigo-100: #e0e7ff;
-  --color-indigo-200: #c7d2fe;
-  --color-indigo-300: #a5b4fc;
-  --color-indigo-400: #818cf8;
-  --color-indigo-500: #6366f1;
-  --color-indigo-600: #4f46e5;
-  --color-indigo-700: #4338ca;
-  --color-indigo-800: #3730a3;
-  --color-indigo-900: #312e81;
-  --color-indigo-950: #1e1b4b;
-
-  --color-amber-50: #fffbeb;
-  --color-amber-100: #fef3c7;
-  --color-amber-200: #fde68a;
-  --color-amber-300: #fcd34d;
-  --color-amber-400: #fbbf24;
-  --color-amber-500: #f59e0b;
-  --color-amber-600: #d97706;
-  --color-amber-700: #b45309;
-  --color-amber-800: #92400e;
-  --color-amber-900: #78350f;
-
-  --color-red-50: #fef2f2;
-  --color-red-100: #fee2e2;
-  --color-red-200: #fecaca;
-  --color-red-300: #fca5a5;
-  --color-red-400: #f87171;
-  --color-red-500: #ef4444;
-  --color-red-600: #dc2626;
-  --color-red-700: #b91c1c;
-  --color-red-800: #991b1b;
-  --color-red-900: #7f1d1d;
-
-  --color-rose-50: #fff1f2;
-  --color-rose-100: #ffe4e6;
-  --color-rose-200: #fecdd3;
-  --color-rose-300: #fda4af;
-  --color-rose-400: #fb7185;
-  --color-rose-500: #f43f5e;
-  --color-rose-600: #e11d48;
-  --color-rose-700: #be123c;
-  --color-rose-800: #9f1239;
-  --color-rose-900: #881337;
-
-  /* Researcher Dashboard Academic Palette Tokens */
-  --color-indigo-50: #eef2ff;
-  --color-indigo-100: #e0e7ff;
-  --color-indigo-200: #c7d2fe;
-  --color-indigo-300: #a5b4fc;
-  --color-indigo-400: #818cf8;
-  --color-indigo-500: #6366f1;
-  --color-indigo-600: #4f46e5;
-  --color-indigo-700: #4338ca;
-  --color-indigo-800: #3730a3;
-  --color-indigo-900: #312e81;
-  --color-indigo-950: #1e1b4b;
-
-  --color-violet-50: #f5f3ff;
-  --color-violet-100: #ede9fe;
-  --color-violet-200: #ddd6fe;
-  --color-violet-300: #c4b5fd;
-  --color-violet-400: #a78bfa;
-  --color-violet-500: #8b5cf6;
-  --color-violet-600: #7c3aed;
-  --color-violet-700: #6d28d9;
-  --color-violet-800: #5b21b6;
-  --color-violet-900: #4c1d95;
-  --color-violet-950: #2e1065;
-
-  --color-purple-50: #faf5ff;
-  --color-purple-100: #f3e8ff;
-  --color-purple-200: #e9d5ff;
-  --color-purple-300: #d8b4fe;
-  --color-purple-400: #c084fc;
-  --color-purple-500: #a855f7;
-  --color-purple-600: #9333ea;
-  --color-purple-700: #7e22ce;
-  --color-purple-800: #6b21a8;
-  --color-purple-900: #581c87;
-  --color-purple-950: #3b0764;
-
-  --color-amber-50: #fffbeb;
-  --color-amber-100: #fef3c7;
-  --color-amber-200: #fde68a;
-  --color-amber-300: #fcd34d;
-  --color-amber-400: #fbbf24;
-  --color-amber-500: #f59e0b;
-  --color-amber-600: #d97706;
-  --color-amber-700: #b45309;
-  --color-amber-800: #92400e;
-  --color-amber-900: #78350f;
-  --color-amber-950: #451a03;
-
-  --color-emerald-50: #ecfdf5;
-  --color-emerald-100: #d1fae5;
-  --color-emerald-200: #a7f3d0;
-  --color-emerald-300: #6ee7b7;
-  --color-emerald-400: #34d399;
-  --color-emerald-500: #10b981;
-  --color-emerald-600: #059669;
-  --color-emerald-700: #047857;
-  --color-emerald-800: #065f46;
-  --color-emerald-950: #022c22;
-
-  --color-rose-50: #fff1f2;
-  --color-rose-100: #ffe4e6;
-  --color-rose-200: #fecdd3;
-  --color-rose-300: #fda4af;
-  --color-rose-400: #fb7185;
-  --color-rose-500: #f43f5e;
-  --color-rose-600: #e11d48;
-  --color-rose-700: #be123c;
-  --color-rose-950: #4c0519;
-
-  /* Researcher Purple-Pinkish & Fuchsia Palette Tokens */
-  --color-fuchsia-50: #fdf4ff;
-  --color-fuchsia-100: #fae8ff;
-  --color-fuchsia-200: #f5d0fe;
-  --color-fuchsia-300: #f0abfc;
-  --color-fuchsia-400: #e879f9;
-  --color-fuchsia-500: #d946ef;
-  --color-fuchsia-600: #c026d3;
-  --color-fuchsia-700: #a21caf;
-  --color-fuchsia-800: #86198f;
-  --color-fuchsia-900: #701a75;
-  --color-fuchsia-950: #4a044e;
-
-  --color-pink-50: #fdf2f8;
-  --color-pink-100: #fce7f3;
-  --color-pink-200: #fbcfe8;
-  --color-pink-300: #f472b6;
-  --color-pink-400: #f472b6;
-  --color-pink-500: #ec4899;
-  --color-pink-600: #db2777;
-  --color-pink-700: #be185d;
-  --color-pink-800: #9d174d;
-  --color-pink-900: #831843;
-  --color-pink-950: #500724;
-
-  --color-blue-50: #eff6ff;
-  --color-blue-100: #dbeafe;
-  --color-blue-200: #bfdbfe;
-  --color-blue-600: #2563eb;
-  --color-blue-700: #1d4ed8;
-  --color-blue-800: #1e40af;
-  --color-blue-950: #172554;
-
-  --color-red-100: #fee2e2;
-  --color-red-300: #fca5a5;
-  --color-red-800: #991b1b;
-  --color-red-950: #450a0a;
-
   /* Radius Math */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -235,67 +31,70 @@
 }
 
 :root {
-  /* Mental Health Theme: Light Mode (Sage & Warm Creams) */
-  --background: oklch(0.98 0.01 160);
-  --foreground: oklch(0.25 0.02 160);
-  
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.25 0.02 160);
-  
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.25 0.02 160);
-  
-  --primary: oklch(0.55 0.08 160);
-  --primary-foreground: oklch(0.98 0.01 160);
-  
-  --secondary: oklch(0.95 0.02 160);
-  --secondary-foreground: oklch(0.35 0.04 160);
-  
-  --muted: oklch(0.95 0.01 160);
-  --muted-foreground: oklch(0.55 0.02 160);
-  
-  --accent: oklch(0.93 0.02 160);
-  --accent-foreground: oklch(0.25 0.02 160);
-  
-  --destructive: oklch(0.6 0.15 20);
-  --destructive-foreground: oklch(0.98 0 0);
-  
-  --border: oklch(0.9 0.01 160);
-  --input: oklch(0.9 0.01 160);
-  --ring: oklch(0.55 0.08 160);
-  
+  /* Mental Health Theme: Soft Neutral Gray Light Mode */
+  --background: oklch(0.89 0.004 250);
+  --foreground: oklch(0.20 0.012 240);
+
+  --card: oklch(0.93 0.003 250);
+  --card-foreground: oklch(0.20 0.012 240);
+
+  --popover: oklch(0.94 0.003 250);
+  --popover-foreground: oklch(0.20 0.012 240);
+
+  --primary: oklch(0.49 0.095 162);
+  --primary-foreground: oklch(0.97 0.004 250);
+
+  --secondary: oklch(0.84 0.005 250);
+  --secondary-foreground: oklch(0.24 0.012 240);
+
+  --muted: oklch(0.85 0.004 250);
+  --muted-foreground: oklch(0.42 0.010 245);
+
+  --accent: oklch(0.84 0.008 220);
+  --accent-foreground: oklch(0.20 0.012 240);
+
+  --destructive: oklch(0.54 0.16 20);
+  --destructive-foreground: oklch(0.97 0.004 250);
+
+  --border: oklch(0.79 0.006 250);
+  --input: oklch(0.81 0.005 250);
+  --ring: oklch(0.49 0.095 162);
+
   --radius: 1rem; /* Soft, premium curves */
+  color-scheme: light;
 }
 
 .dark {
-  /* Mental Health Theme: Dark Mode (Deep Soft Teals) */
+  /* Mental Health Theme: Default Dark Mode (Deep Soft Teals) */
   --background: oklch(0.18 0.01 200);
   --foreground: oklch(0.95 0.01 160);
-  
+
   --card: oklch(0.22 0.01 200);
   --card-foreground: oklch(0.95 0.01 160);
-  
+
   --popover: oklch(0.22 0.01 200);
   --popover-foreground: oklch(0.95 0.01 160);
-  
+
   --primary: oklch(0.65 0.1 160);
   --primary-foreground: oklch(0.18 0.01 200);
-  
+
   --secondary: oklch(0.25 0.01 200);
   --secondary-foreground: oklch(0.85 0.01 160);
-  
+
   --muted: oklch(0.25 0.01 200);
   --muted-foreground: oklch(0.65 0.01 160);
-  
+
   --accent: oklch(0.25 0.01 200);
   --accent-foreground: oklch(0.95 0.01 160);
-  
+
   --destructive: oklch(0.4 0.15 20);
   --destructive-foreground: oklch(0.95 0 0);
-  
+
   --border: oklch(0.28 0.01 200);
   --input: oklch(0.28 0.01 200);
   --ring: oklch(0.65 0.1 160);
+
+  color-scheme: dark;
 }
 
 @layer base {
@@ -319,7 +118,7 @@
   *::-webkit-scrollbar-thumb:hover {
     background: rgba(148, 163, 184, 0.45);
   }
-  
+
   html {
     scrollbar-gutter: stable;
   }
@@ -327,13 +126,12 @@
   html, body {
     min-height: 100%;
   }
-  
+
   body {
     background-color: var(--background);
     color: var(--foreground);
-    /* 10ms Theme Transition */
-    transition: background-color 10ms cubic-bezier(0.4, 0, 0.2, 1), 
-                color 10ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+                color 150ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
@@ -345,119 +143,171 @@
 }
 
 @layer base {
-  /* Hospital Soft Green-ish Clinical Theme for Doctor Dashboard ONLY */
-  .doctor-theme,
-  .dark .doctor-theme,
-  html.dark .doctor-theme,
-  html.dark body .doctor-theme,
-  [data-theme='dark'] .doctor-theme {
-    --background: #eef7f4 !important;
-    --foreground: #0f2922 !important;
-    
-    --card: #f7fbf9 !important;
-    --card-foreground: #0f2922 !important;
-    
-    --popover: #f7fbf9 !important;
-    --popover-foreground: #0f2922 !important;
-    
-    --primary: #0d9488 !important;
-    --primary-foreground: #ffffff !important;
-    
-    --secondary: #e2f1ec !important;
-    --secondary-foreground: #134e4a !important;
-    
-    --muted: #e6f3ee !important;
-    --muted-foreground: #4b6b63 !important;
-    
-    --accent: #d9f2ea !important;
-    --accent-foreground: #0f766e !important;
-    
-    --destructive: #ef4444 !important;
-    --destructive-foreground: #ffffff !important;
-    
-    --border: #cde5dc !important;
-    --input: #cde5dc !important;
-    --ring: #0d9488 !important;
+  /* Soft Muted Light Theme for Patient Dashboard */
+  :root:not(.dark) .patient-theme {
+    --background: oklch(0.795 0.007 235);
+    --foreground: oklch(0.155 0.014 235);
 
-    --color-background: #eef7f4 !important;
-    --color-foreground: #0f2922 !important;
-    --color-card: #f7fbf9 !important;
-    --color-card-foreground: #0f2922 !important;
-    --color-popover: #f7fbf9 !important;
-    --color-popover-foreground: #0f2922 !important;
-    --color-primary: #0d9488 !important;
-    --color-primary-foreground: #ffffff !important;
-    --color-secondary: #e2f1ec !important;
-    --color-secondary-foreground: #134e4a !important;
-    --color-muted: #e6f3ee !important;
-    --color-muted-foreground: #4b6b63 !important;
-    --color-accent: #d9f2ea !important;
-    --color-accent-foreground: #0f766e !important;
-    --color-destructive: #ef4444 !important;
-    --color-destructive-foreground: #ffffff !important;
-    --color-border: #cde5dc !important;
-    --color-input: #cde5dc !important;
-    --color-ring: #0d9488 !important;
-    
-    color: #0f2922 !important;
-    background-color: #eef7f4 !important;
+    --card: oklch(0.845 0.006 235);
+    --card-foreground: oklch(0.155 0.014 235);
+
+    --popover: oklch(0.865 0.006 235);
+    --popover-foreground: oklch(0.155 0.014 235);
+
+    --primary: oklch(0.45 0.10 162);
+    --primary-foreground: oklch(0.98 0.004 250);
+
+    --secondary: oklch(0.745 0.007 235);
+    --secondary-foreground: oklch(0.18 0.014 235);
+
+    --muted: oklch(0.755 0.006 235);
+    --muted-foreground: oklch(0.33 0.012 240);
+
+    --accent: oklch(0.755 0.012 215);
+    --accent-foreground: oklch(0.155 0.014 235);
+
+    --destructive: oklch(0.50 0.16 20);
+    --destructive-foreground: oklch(0.98 0.004 250);
+
+    --border: oklch(0.68 0.008 235);
+    --input: oklch(0.71 0.007 235);
+    --ring: oklch(0.45 0.10 162);
+
+    color: var(--foreground);
+    background-color: var(--background);
   }
 
-  /* Academic Purple-Pinkish / Plum-Fuchsia Theme for Researcher Dashboard ONLY */
-  .researcher-theme,
-  .dark .researcher-theme,
-  html.dark .researcher-theme,
-  html.dark body .researcher-theme,
-  [data-theme='dark'] .researcher-theme {
-    --background: #fdf4ff !important;
-    --foreground: #4a044e !important;
-    
-    --card: #ffffff !important;
-    --card-foreground: #4a044e !important;
-    
-    --popover: #ffffff !important;
-    --popover-foreground: #4a044e !important;
-    
-    --primary: #c026d3 !important;
-    --primary-foreground: #ffffff !important;
-    
-    --secondary: #fae8ff !important;
-    --secondary-foreground: #86198f !important;
-    
-    --muted: #fdf2f8 !important;
-    --muted-foreground: #701a75 !important;
-    
-    --accent: #fce7f3 !important;
-    --accent-foreground: #9d174d !important;
-    
-    --destructive: #ef4444 !important;
-    --destructive-foreground: #ffffff !important;
-    
-    --border: #f5d0fe !important;
-    --input: #f5d0fe !important;
-    --ring: #c026d3 !important;
+  /* Clinical Teal Theme for Doctor Dashboard (Soft Gray Light & Brighter Slate-Teal Dark) */
+  .doctor-theme {
+    --background: oklch(0.89 0.004 240);
+    --foreground: oklch(0.20 0.012 240);
 
-    --color-background: #fdf4ff !important;
-    --color-foreground: #4a044e !important;
-    --color-card: #ffffff !important;
-    --color-card-foreground: #4a044e !important;
-    --color-popover: #ffffff !important;
-    --color-popover-foreground: #4a044e !important;
-    --color-primary: #c026d3 !important;
-    --color-primary-foreground: #ffffff !important;
-    --color-secondary: #fae8ff !important;
-    --color-secondary-foreground: #86198f !important;
-    --color-muted: #fdf2f8 !important;
-    --color-muted-foreground: #701a75 !important;
-    --color-accent: #fce7f3 !important;
-    --color-accent-foreground: #9d174d !important;
-    --color-destructive: #ef4444 !important;
-    --color-destructive-foreground: #ffffff !important;
-    --color-border: #f5d0fe !important;
-    --color-input: #f5d0fe !important;
-    --color-ring: #c026d3 !important;
-    
-    color: #4a044e !important;
-    background-color: #fdf4ff !important;
+    --card: oklch(0.93 0.003 240);
+    --card-foreground: oklch(0.20 0.012 240);
+
+    --popover: oklch(0.94 0.003 240);
+    --popover-foreground: oklch(0.20 0.012 240);
+
+    --primary: oklch(0.51 0.10 182);
+    --primary-foreground: oklch(0.97 0.004 240);
+
+    --secondary: oklch(0.84 0.005 240);
+    --secondary-foreground: oklch(0.24 0.012 240);
+
+    --muted: oklch(0.85 0.004 240);
+    --muted-foreground: oklch(0.42 0.010 240);
+
+    --accent: oklch(0.845 0.012 200);
+    --accent-foreground: oklch(0.22 0.03 190);
+
+    --destructive: oklch(0.54 0.16 20);
+    --destructive-foreground: oklch(0.97 0.004 240);
+
+    --border: oklch(0.79 0.006 240);
+    --input: oklch(0.81 0.005 240);
+    --ring: oklch(0.51 0.10 182);
+
+    color: var(--foreground);
+    background-color: var(--background);
+  }
+
+  .dark .doctor-theme {
+    --background: oklch(0.305 0.014 202);
+    --foreground: oklch(0.98 0.006 190);
+
+    --card: oklch(0.355 0.016 202);
+    --card-foreground: oklch(0.98 0.006 190);
+
+    --popover: oklch(0.37 0.016 202);
+    --popover-foreground: oklch(0.98 0.006 190);
+
+    --primary: oklch(0.78 0.13 180);
+    --primary-foreground: oklch(0.18 0.02 200);
+
+    --secondary: oklch(0.40 0.016 202);
+    --secondary-foreground: oklch(0.95 0.01 190);
+
+    --muted: oklch(0.395 0.015 202);
+    --muted-foreground: oklch(0.81 0.015 195);
+
+    --accent: oklch(0.42 0.036 185);
+    --accent-foreground: oklch(0.97 0.035 182);
+
+    --destructive: oklch(0.55 0.165 20);
+    --destructive-foreground: oklch(0.98 0 0);
+
+    --border: oklch(0.45 0.018 202);
+    --input: oklch(0.45 0.018 202);
+    --ring: oklch(0.78 0.13 180);
+
+    color: var(--foreground);
+    background-color: var(--background);
+  }
+
+  /* Academic Plum-Fuchsia Theme for Researcher Dashboard (Soft Gray Light & Deep Plum Dark) */
+  .researcher-theme {
+    --background: oklch(0.89 0.004 260);
+    --foreground: oklch(0.21 0.018 300);
+
+    --card: oklch(0.93 0.003 260);
+    --card-foreground: oklch(0.21 0.018 300);
+
+    --popover: oklch(0.94 0.003 260);
+    --popover-foreground: oklch(0.21 0.018 300);
+
+    --primary: oklch(0.52 0.17 320);
+    --primary-foreground: oklch(0.97 0.004 260);
+
+    --secondary: oklch(0.84 0.006 270);
+    --secondary-foreground: oklch(0.25 0.02 300);
+
+    --muted: oklch(0.85 0.005 270);
+    --muted-foreground: oklch(0.43 0.014 280);
+
+    --accent: oklch(0.85 0.014 315);
+    --accent-foreground: oklch(0.24 0.04 320);
+
+    --destructive: oklch(0.54 0.16 20);
+    --destructive-foreground: oklch(0.97 0.004 260);
+
+    --border: oklch(0.79 0.007 270);
+    --input: oklch(0.81 0.006 270);
+    --ring: oklch(0.52 0.17 320);
+
+    color: var(--foreground);
+    background-color: var(--background);
+  }
+
+  .dark .researcher-theme {
+    --background: oklch(0.18 0.016 305);
+    --foreground: oklch(0.95 0.012 315);
+
+    --card: oklch(0.22 0.020 305);
+    --card-foreground: oklch(0.95 0.012 315);
+
+    --popover: oklch(0.23 0.020 305);
+    --popover-foreground: oklch(0.95 0.012 315);
+
+    --primary: oklch(0.68 0.17 320);
+    --primary-foreground: oklch(0.17 0.025 310);
+
+    --secondary: oklch(0.25 0.022 305);
+    --secondary-foreground: oklch(0.88 0.02 315);
+
+    --muted: oklch(0.25 0.020 305);
+    --muted-foreground: oklch(0.69 0.028 315);
+
+    --accent: oklch(0.28 0.038 318);
+    --accent-foreground: oklch(0.92 0.05 320);
+
+    --destructive: oklch(0.42 0.15 20);
+    --destructive-foreground: oklch(0.95 0 0);
+
+    --border: oklch(0.30 0.024 305);
+    --input: oklch(0.29 0.022 305);
+    --ring: oklch(0.68 0.17 320);
+
+    color: var(--foreground);
+    background-color: var(--background);
   }
 }

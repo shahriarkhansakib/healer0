@@ -220,24 +220,24 @@ function DoctorMessagesContent() {
   return (
     <div className="space-y-4 max-w-7xl mx-auto pb-8">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
             <Link
               href="/doctor"
-              className="p-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all shrink-0 shadow-2xs cursor-pointer"
+              className="p-1.5 rounded-xl border border-border bg-card text-muted-foreground hover:text-foreground hover:bg-muted transition-all shrink-0 shadow-2xs cursor-pointer"
               title="Back to Psychologist Dashboard"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
-            <span className="p-2 rounded-xl bg-teal-50 text-teal-700 border border-teal-200 shrink-0">
-              <MessageSquare className="w-5 h-5 text-teal-600" />
+            <span className="p-2 rounded-xl bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25 shrink-0">
+              <MessageSquare className="w-5 h-5 text-teal-600 dark:text-teal-400" />
             </span>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 truncate">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground truncate">
               Patient Messaging & Clinical Chat
             </h1>
           </div>
-          <p className="text-xs text-slate-500 pl-0 sm:pl-1">
+          <p className="text-xs text-muted-foreground pl-0 sm:pl-1">
             Secure, real-time asynchronous communication with your booked clinical patients.
           </p>
         </div>
@@ -245,7 +245,7 @@ function DoctorMessagesContent() {
         <div className="flex items-center gap-2">
           <Link href="/doctor/sessions/prescriptions">
             <Button variant="outline" size="sm" className="text-xs gap-1.5 shadow-2xs">
-              <Pill className="w-3.5 h-3.5 text-indigo-600" /> Issue Prescription
+              <Pill className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" /> Issue Prescription
             </Button>
           </Link>
           <Link href="/doctor/patients">
@@ -262,46 +262,46 @@ function DoctorMessagesContent() {
         {/* LEFT PANE: CONVERSATION LIST (COL 1-4)                                   */}
         {/* ========================================================================= */}
         <div className={cn(
-          "md:col-span-4 lg:col-span-4 flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs",
+          "md:col-span-4 lg:col-span-4 flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-xs",
           activePatientUserId && "hidden md:flex"
         )}>
           {/* Conversation Search Header */}
-          <div className="p-3.5 border-b border-slate-100 space-y-2.5 bg-slate-50/50">
+          <div className="p-3.5 border-b border-border/60 space-y-2.5 bg-muted/40">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Booked Patients
               </span>
-              <span className="text-[11px] font-semibold text-slate-600 bg-white px-2 py-0.5 rounded-full border border-slate-200">
+              <span className="text-[11px] font-semibold text-foreground/85 bg-card px-2 py-0.5 rounded-full border border-border">
                 {conversations.length} contacts
               </span>
             </div>
 
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <Input
                 type="text"
                 placeholder="Search patient by name..."
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
-                className="pl-8 h-8 text-xs bg-white border-slate-200 rounded-lg focus-visible:ring-1 focus-visible:ring-teal-500"
+                className="pl-8 h-8 text-xs bg-background border-input rounded-lg focus-visible:ring-1 focus-visible:ring-teal-500"
               />
             </div>
           </div>
 
           {/* Conversations Scroll Area */}
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-100 scrollbar-thin">
+          <div className="flex-1 overflow-y-auto divide-y divide-border/50 scrollbar-thin">
             {loadingConversations ? (
               <div className="p-8 text-center space-y-2">
                 <div className="w-6 h-6 border-2 border-teal-600 border-t-transparent rounded-full animate-spin mx-auto" />
-                <p className="text-xs text-slate-400">Loading patient chats...</p>
+                <p className="text-xs text-muted-foreground">Loading patient chats...</p>
               </div>
             ) : filteredConversations.length === 0 ? (
               <div className="p-8 text-center space-y-3">
-                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
+                <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center mx-auto text-muted-foreground">
                   <Users className="w-5 h-5" />
                 </div>
-                <p className="text-xs font-medium text-slate-700">No patient conversations found</p>
-                <p className="text-[11px] text-slate-400 max-w-[200px] mx-auto">
+                <p className="text-xs font-medium text-foreground">No patient conversations found</p>
+                <p className="text-[11px] text-muted-foreground max-w-[200px] mx-auto">
                   Patients who book a consultation or appointment with you will automatically appear here.
                 </p>
               </div>
@@ -317,8 +317,8 @@ function DoctorMessagesContent() {
                     className={cn(
                       "w-full text-left p-3.5 flex items-start gap-3 transition-colors cursor-pointer",
                       isSelected
-                        ? "bg-teal-50/70 border-l-4 border-l-teal-600"
-                        : "hover:bg-slate-50/80 border-l-4 border-l-transparent"
+                        ? "bg-teal-500/12 border-l-4 border-l-teal-600 dark:border-l-teal-400"
+                        : "hover:bg-muted/50 border-l-4 border-l-transparent"
                     )}
                   >
                     <div className="relative shrink-0 mt-0.5">
@@ -326,7 +326,7 @@ function DoctorMessagesContent() {
                         {c.otherUser.name.slice(0, 2).toUpperCase()}
                       </div>
                       {hasUnread && (
-                        <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center ring-2 ring-white">
+                        <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center ring-2 ring-card">
                           {c.unreadCount}
                         </span>
                       )}
@@ -334,17 +334,17 @@ function DoctorMessagesContent() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1 mb-0.5">
-                        <span className="font-semibold text-xs text-slate-900 truncate">
+                        <span className="font-semibold text-xs text-foreground truncate">
                           {c.otherUser.name}
                         </span>
                         {c.lastMessage && (
-                          <span className="text-[10px] text-slate-400 shrink-0 font-mono">
+                          <span className="text-[10px] text-muted-foreground shrink-0 font-mono">
                             {formatMessageTime(c.lastMessage.createdAt)}
                           </span>
                         )}
                       </div>
 
-                      <p className="text-[11px] text-slate-500 truncate mb-1">
+                      <p className="text-[11px] text-muted-foreground truncate mb-1">
                         {c.otherUser.email}
                       </p>
 
@@ -352,14 +352,14 @@ function DoctorMessagesContent() {
                         <p
                           className={cn(
                             "text-xs truncate",
-                            hasUnread ? "font-semibold text-slate-900" : "text-slate-500"
+                            hasUnread ? "font-semibold text-foreground" : "text-muted-foreground"
                           )}
                         >
                           {c.lastMessage.senderRole === "doctor" ? "You: " : ""}
                           {c.lastMessage.text}
                         </p>
                       ) : (
-                        <p className="text-[11px] italic text-slate-400">Ready to initiate chat</p>
+                        <p className="text-[11px] italic text-muted-foreground">Ready to initiate chat</p>
                       )}
                     </div>
                   </button>
@@ -373,18 +373,18 @@ function DoctorMessagesContent() {
         {/* RIGHT PANE: ACTIVE CHAT THREAD (COL 5-12)                                */}
         {/* ========================================================================= */}
         <div className={cn(
-          "md:col-span-8 lg:col-span-8 flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs",
+          "md:col-span-8 lg:col-span-8 flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-xs",
           !activePatientUserId && "hidden md:flex"
         )}>
           {activePatient ? (
             <>
               {/* Active Header */}
-              <div className="p-3 sm:p-3.5 border-b border-slate-100 flex items-center justify-between gap-3 bg-slate-50/40">
+              <div className="p-3 sm:p-3.5 border-b border-border/60 flex items-center justify-between gap-3 bg-muted/35">
                 <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <button
                     type="button"
                     onClick={() => setActivePatientUserId(null)}
-                    className="md:hidden p-1.5 -ml-1 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-900 shrink-0 cursor-pointer"
+                    className="md:hidden p-1.5 -ml-1 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
                     aria-label="Back to contacts list"
                   >
                     <ArrowLeft className="w-5 h-5" />
@@ -394,42 +394,42 @@ function DoctorMessagesContent() {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <h2 className="text-sm font-bold text-slate-900 truncate">
+                      <h2 className="text-sm font-bold text-foreground truncate">
                         {activePatient.name}
                       </h2>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-100 text-teal-800 border border-teal-200 shrink-0">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25 shrink-0">
                         Patient
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 truncate">{activePatient.email}</p>
+                    <p className="text-[11px] text-muted-foreground truncate">{activePatient.email}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
                   <Link href="/doctor/sessions/prescriptions">
                     <Button variant="outline" size="sm" className="h-8 text-xs gap-1.5 shadow-2xs">
-                      <Pill className="w-3.5 h-3.5 text-indigo-600" /> Issue Rx
+                      <Pill className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" /> Issue Rx
                     </Button>
                   </Link>
                 </div>
               </div>
 
               {/* Chat Message Stream */}
-              <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-slate-50/20 scrollbar-thin">
+              <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-background/40 scrollbar-thin">
                 {loadingThread ? (
                   <div className="p-12 text-center space-y-2">
                     <div className="w-6 h-6 border-2 border-teal-600 border-t-transparent rounded-full animate-spin mx-auto" />
-                    <p className="text-xs text-slate-400">Loading conversation history...</p>
+                    <p className="text-xs text-muted-foreground">Loading conversation history...</p>
                   </div>
                 ) : !threadData?.messages || threadData.messages.length === 0 ? (
                   <div className="p-12 text-center space-y-3 max-w-sm mx-auto">
-                    <div className="w-12 h-12 rounded-full bg-teal-50 text-teal-600 border border-teal-100 flex items-center justify-center mx-auto shadow-2xs">
+                    <div className="w-12 h-12 rounded-full bg-teal-500/12 text-teal-600 dark:text-teal-400 border border-teal-500/25 flex items-center justify-center mx-auto shadow-2xs">
                       <MessageSquare className="w-6 h-6" />
                     </div>
-                    <h3 className="font-bold text-sm text-slate-800">
+                    <h3 className="font-bold text-sm text-foreground">
                       Start Clinical Conversation with {activePatient.name}
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed">
+                    <p className="text-xs text-muted-foreground leading-relaxed">
                       You can send treatment updates, medication instructions, or follow-up questions directly to the patient.
                     </p>
                   </div>
@@ -450,7 +450,7 @@ function DoctorMessagesContent() {
                             "w-7 h-7 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 mb-1",
                             isDoctorSender
                               ? "bg-teal-700 text-white"
-                              : "bg-slate-200 text-slate-700"
+                              : "bg-secondary text-secondary-foreground"
                           )}
                         >
                           {isDoctorSender ? "Psy" : "Pt"}
@@ -462,7 +462,7 @@ function DoctorMessagesContent() {
                               "p-3 rounded-2xl text-xs sm:text-[13px] leading-relaxed shadow-2xs break-words",
                               isDoctorSender
                                 ? "bg-teal-600 text-white rounded-br-xs font-normal"
-                                : "bg-white border border-slate-200 text-slate-800 rounded-bl-xs"
+                                : "bg-muted/80 border border-border text-foreground rounded-bl-xs"
                             )}
                           >
                             {msg.messageText}
@@ -471,18 +471,18 @@ function DoctorMessagesContent() {
                           <div
                             className={cn(
                               "flex items-center gap-1 text-[10px] font-mono px-1",
-                              isDoctorSender ? "justify-end text-slate-400" : "text-slate-400"
+                              isDoctorSender ? "justify-end text-muted-foreground" : "text-muted-foreground"
                             )}
                           >
                             <span>{formatMessageTime(msg.createdAt)}</span>
                             {isDoctorSender && (
                               msg.isRead ? (
                                 <span title="Read by patient">
-                                  <CheckCheck className="w-3.5 h-3.5 text-teal-600" />
+                                  <CheckCheck className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                                 </span>
                               ) : (
                                 <span title="Delivered">
-                                  <Check className="w-3.5 h-3.5 text-slate-400" />
+                                  <Check className="w-3.5 h-3.5 text-muted-foreground" />
                                 </span>
                               )
                             )}
@@ -496,16 +496,16 @@ function DoctorMessagesContent() {
               </div>
 
               {/* Quick Template Chips */}
-              <div className="p-2 border-t border-slate-100 bg-slate-50/70 overflow-x-auto flex items-center gap-1.5 scrollbar-none">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-1 shrink-0 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-teal-600" /> Templates:
+              <div className="p-2 border-t border-border/60 bg-muted/40 overflow-x-auto flex items-center gap-1.5 scrollbar-none">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-1 shrink-0 flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-teal-600 dark:text-teal-400" /> Templates:
                 </span>
                 {CLINICAL_QUICK_RESPONSES.map((tmpl, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setMessageInput(tmpl)}
-                    className="text-[11px] whitespace-nowrap px-2.5 py-1 rounded-full bg-white hover:bg-teal-50 hover:text-teal-700 border border-slate-200 text-slate-600 transition-colors shrink-0 cursor-pointer shadow-2xs"
+                    className="text-[11px] whitespace-nowrap px-2.5 py-1 rounded-full bg-card hover:bg-teal-500/12 hover:text-teal-700 dark:hover:text-teal-300 border border-border text-muted-foreground transition-colors shrink-0 cursor-pointer shadow-2xs"
                   >
                     {tmpl}
                   </button>
@@ -513,14 +513,14 @@ function DoctorMessagesContent() {
               </div>
 
               {/* Message Input Form */}
-              <form onSubmit={handleSendMessage} className="p-3 border-t border-slate-100 flex items-center gap-2 bg-white">
+              <form onSubmit={handleSendMessage} className="p-3 border-t border-border/60 flex items-center gap-2 bg-card">
                 <Input
                   type="text"
                   placeholder={`Send clinical message to ${activePatient.name}...`}
                   value={messageInput}
                   onChange={(e) => setMessageInput(e.target.value)}
                   disabled={sendMutation.isPending}
-                  className="h-10 text-xs sm:text-sm bg-slate-50 border-slate-200 rounded-xl focus-visible:ring-1 focus-visible:ring-teal-500"
+                  className="h-10 text-xs sm:text-sm bg-background border-input rounded-xl focus-visible:ring-1 focus-visible:ring-teal-500"
                 />
                 <Button
                   type="submit"
@@ -534,11 +534,11 @@ function DoctorMessagesContent() {
             </>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3">
-              <div className="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 border border-teal-100 flex items-center justify-center shadow-xs">
+              <div className="w-14 h-14 rounded-2xl bg-teal-500/12 text-teal-600 dark:text-teal-400 border border-teal-500/25 flex items-center justify-center shadow-xs">
                 <MessageSquare className="w-7 h-7" />
               </div>
-              <h2 className="text-base font-bold text-slate-900">Select a Patient to Chat</h2>
-              <p className="text-xs text-slate-500 max-w-sm">
+              <h2 className="text-base font-bold text-foreground">Select a Patient to Chat</h2>
+              <p className="text-xs text-muted-foreground max-w-sm">
                 Choose a patient from the left panel to review past clinical correspondence or send a direct message.
               </p>
             </div>
@@ -553,7 +553,7 @@ export default function DoctorMessagesPage() {
   return (
     <Suspense
       fallback={
-        <div className="p-12 text-center text-xs text-slate-400 animate-pulse">
+        <div className="p-12 text-center text-xs text-muted-foreground animate-pulse">
           Loading clinical messaging center...
         </div>
       }

@@ -101,9 +101,9 @@ export default function ResearcherReportsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#4a044e] flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200">
-              <FileText className="w-5 h-5 text-fuchsia-600" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25">
+              <FileText className="w-5 h-5 text-fuchsia-600 dark:text-fuchsia-400" />
             </span>
             Research Reports & IRB Compliance
           </h1>
@@ -115,9 +115,9 @@ export default function ResearcherReportsPage() {
           <Button 
             onClick={() => setPermModalOpen(true)}
             variant="outline"
-            className="border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50 text-xs cursor-pointer font-medium"
+            className="border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10 text-xs cursor-pointer font-medium"
           >
-            <ShieldCheck className="w-4 h-4 mr-1.5 text-fuchsia-600" />
+            <ShieldCheck className="w-4 h-4 mr-1.5 text-fuchsia-600 dark:text-fuchsia-400" />
             Request IRB Tier
           </Button>
           <Button 
@@ -133,30 +133,30 @@ export default function ResearcherReportsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Research Reports */}
         <div className="lg:col-span-2 space-y-4">
-          <h3 className="text-sm font-bold text-[#4a044e] uppercase tracking-wider">
+          <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">
             Study Publications & Interim Reports ({reports.length})
           </h3>
 
           {isLoading ? (
             <div className="space-y-3">
               {[1, 2].map((i) => (
-                <div key={i} className="h-32 rounded-xl bg-muted/40 animate-pulse border border-fuchsia-100" />
+                <div key={i} className="h-32 rounded-xl bg-muted/40 animate-pulse border border-border" />
               ))}
             </div>
           ) : reports.length === 0 ? (
-            <Card className="p-12 text-center text-muted-foreground border-dashed border-fuchsia-200">
-              <FileText className="w-10 h-10 mx-auto text-fuchsia-400 mb-2" />
-              <p className="font-semibold text-[#4a044e]">No Study Reports Generated Yet</p>
+            <Card className="p-12 text-center text-muted-foreground border-dashed border-fuchsia-500/30">
+              <FileText className="w-10 h-10 mx-auto text-fuchsia-500 mb-2" />
+              <p className="font-semibold text-foreground">No Study Reports Generated Yet</p>
               <p className="text-xs text-muted-foreground mt-1">
                 Compile study telemetry and analytics into an official research report.
               </p>
             </Card>
           ) : (
             reports.map((r: any) => (
-              <Card key={r.id} className="p-5 border-fuchsia-100 hover:border-fuchsia-300 transition-all space-y-3 shadow-2xs">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-fuchsia-100/80 pb-2.5">
+              <Card key={r.id} className="p-5 border-fuchsia-500/20 hover:border-fuchsia-500/40 transition-all space-y-3 shadow-2xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-2.5">
                   <div className="space-y-1">
-                    <h4 className="text-sm font-bold text-[#4a044e]">{r.reportTitle}</h4>
+                    <h4 className="text-sm font-bold text-foreground">{r.reportTitle}</h4>
                     <p className="text-[11px] text-muted-foreground flex items-center gap-1">
                       <Calendar className="w-3 h-3 text-fuchsia-500" />
                       Generated: {new Date(r.generatedDate).toLocaleDateString()}
@@ -174,9 +174,9 @@ export default function ResearcherReportsPage() {
                       a.click();
                       URL.revokeObjectURL(url);
                     }}
-                    className="text-xs h-7 cursor-pointer border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50"
+                    className="text-xs h-7 cursor-pointer border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10"
                   >
-                    <Download className="w-3.5 h-3.5 mr-1 text-fuchsia-600" />
+                    <Download className="w-3.5 h-3.5 mr-1 text-fuchsia-600 dark:text-fuchsia-400" />
                     Download Brief
                   </Button>
                 </div>
@@ -196,23 +196,23 @@ export default function ResearcherReportsPage() {
 
           <div className="space-y-3">
             {permissions.length === 0 ? (
-              <Card className="p-6 text-center text-muted-foreground text-xs border-dashed border-fuchsia-200">
+              <Card className="p-6 text-center text-muted-foreground text-xs border-dashed border-fuchsia-500/30">
                 No active IRB protocol submissions recorded.
               </Card>
             ) : (
               permissions.map((p: any) => (
-                <Card key={p.id} className="p-4 border-fuchsia-100 space-y-2 shadow-2xs">
+                <Card key={p.id} className="p-4 border-fuchsia-500/20 space-y-2 shadow-2xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#4a044e]">{p.dataAccessType}</span>
+                    <span className="text-xs font-semibold text-foreground">{p.dataAccessType}</span>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                       p.approvalStatus === 'Approved'
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
                     }`}>
                       {p.approvalStatus}
                     </span>
                   </div>
-                  <div className="text-[11px] text-muted-foreground flex items-center justify-between pt-1 border-t border-fuchsia-100/70">
+                  <div className="text-[11px] text-muted-foreground flex items-center justify-between pt-1 border-t border-border/60">
                     <span>Double-blind mode enforced</span>
                     <span>{p.approvedDate ? new Date(p.approvedDate).toLocaleDateString() : 'Under Review'}</span>
                   </div>
@@ -226,15 +226,15 @@ export default function ResearcherReportsPage() {
       {/* Generate Report Modal */}
       {reportModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-200 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
-            <div className="flex items-center justify-between border-b border-fuchsia-100 pb-3">
-              <h2 className="text-base font-bold text-[#4a044e] flex items-center gap-2">
-                <span className="p-1 rounded-lg bg-fuchsia-100 text-fuchsia-700">
-                  <FileText className="w-4 h-4 text-fuchsia-600" />
+          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-500/30 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
+                <span className="p-1 rounded-lg bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+                  <FileText className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
                 </span>
                 Generate Study Report
               </h2>
-              <button onClick={() => setReportModalOpen(false)} className="text-muted-foreground hover:text-[#4a044e] cursor-pointer">
+              <button onClick={() => setReportModalOpen(false)} className="text-muted-foreground hover:text-foreground cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -245,7 +245,7 @@ export default function ResearcherReportsPage() {
                 <select 
                   value={selectedProjectId} 
                   onChange={(e) => setSelectedProjectId(e.target.value)}
-                  className="w-full h-9 rounded-md border border-fuchsia-200 bg-card px-3 text-xs"
+                  className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs"
                 >
                   {projects.map((p: any) => (
                     <option key={p.id} value={p.id}>{p.projectTitle}</option>
@@ -259,7 +259,7 @@ export default function ResearcherReportsPage() {
                   value={reportTitle}
                   onChange={(e) => setReportTitle(e.target.value)}
                   placeholder="e.g. Interim Cohort 1 Analysis & Efficacy Milestone"
-                  className="text-xs border-fuchsia-200"
+                  className="text-xs border-input bg-background"
                   required
                 />
               </div>
@@ -271,13 +271,13 @@ export default function ResearcherReportsPage() {
                   onChange={(e) => setSummary(e.target.value)}
                   placeholder="Summarize key trial findings, subject adherence, statistical significance, and next steps..."
                   rows={4}
-                  className="w-full rounded-md border border-fuchsia-200 bg-card p-2.5 text-xs"
+                  className="w-full rounded-md border border-input bg-background text-foreground p-2.5 text-xs"
                   required
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-fuchsia-100">
-                <Button type="button" variant="outline" size="sm" onClick={() => setReportModalOpen(false)} className="border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50">
+              <div className="flex justify-end gap-2 pt-3 border-t border-border/60">
+                <Button type="button" variant="outline" size="sm" onClick={() => setReportModalOpen(false)} className="border-border text-foreground hover:bg-muted">
                   Cancel
                 </Button>
                 <Button type="submit" size="sm" disabled={reportMutation.isPending} className="bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 hover:to-pink-700 text-white font-semibold shadow-xs">
@@ -292,15 +292,15 @@ export default function ResearcherReportsPage() {
       {/* Request Permission Modal */}
       {permModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-200 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
-            <div className="flex items-center justify-between border-b border-fuchsia-100 pb-3">
-              <h2 className="text-base font-bold text-[#4a044e] flex items-center gap-2">
-                <span className="p-1 rounded-lg bg-fuchsia-100 text-fuchsia-700">
-                  <ShieldCheck className="w-4 h-4 text-fuchsia-600" />
+          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-500/30 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
+                <span className="p-1 rounded-lg bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+                  <ShieldCheck className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
                 </span>
                 Request IRB Data Tier
               </h2>
-              <button onClick={() => setPermModalOpen(false)} className="text-muted-foreground hover:text-[#4a044e] cursor-pointer">
+              <button onClick={() => setPermModalOpen(false)} className="text-muted-foreground hover:text-foreground cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -311,7 +311,7 @@ export default function ResearcherReportsPage() {
                 <select 
                   value={selectedProjectId} 
                   onChange={(e) => setSelectedProjectId(e.target.value)}
-                  className="w-full h-9 rounded-md border border-fuchsia-200 bg-card px-3 text-xs"
+                  className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs"
                 >
                   {projects.map((p: any) => (
                     <option key={p.id} value={p.id}>{p.projectTitle}</option>
@@ -324,7 +324,7 @@ export default function ResearcherReportsPage() {
                 <select 
                   value={dataAccessType} 
                   onChange={(e) => setDataAccessType(e.target.value)}
-                  className="w-full h-9 rounded-md border border-fuchsia-200 bg-card px-3 text-xs"
+                  className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs"
                 >
                   <option value="De-identified Telemetry">De-identified Telemetry (Tier 1)</option>
                   <option value="Aggregated Demographic Metrics">Aggregated Demographic Metrics (Tier 2)</option>
@@ -332,8 +332,8 @@ export default function ResearcherReportsPage() {
                 </select>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-fuchsia-100">
-                <Button type="button" variant="outline" size="sm" onClick={() => setPermModalOpen(false)} className="border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50">
+              <div className="flex justify-end gap-2 pt-3 border-t border-border/60">
+                <Button type="button" variant="outline" size="sm" onClick={() => setPermModalOpen(false)} className="border-border text-foreground hover:bg-muted">
                   Cancel
                 </Button>
                 <Button type="submit" size="sm" disabled={permMutation.isPending} className="bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 hover:to-pink-700 text-white font-semibold shadow-xs">

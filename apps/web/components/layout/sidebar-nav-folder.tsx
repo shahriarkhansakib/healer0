@@ -62,8 +62,8 @@ export function SidebarNavFolder({
           "relative flex items-center justify-between w-full rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer group text-left",
           isDoctorRoute
             ? isAnyChildActive
-              ? "text-teal-900 bg-teal-50/70 font-semibold"
-              : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900"
+              ? "text-teal-900 dark:text-teal-200 bg-teal-500/12 font-semibold"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
             : isAnyChildActive
               ? "text-foreground font-semibold bg-muted/50"
               : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -75,7 +75,7 @@ export function SidebarNavFolder({
             className={cn(
               "transition-transform duration-200 group-hover:scale-110 shrink-0",
               isDoctorRoute
-                ? isAnyChildActive ? "text-teal-600" : "text-slate-400 group-hover:text-slate-700"
+                ? isAnyChildActive ? "text-teal-600 dark:text-teal-400" : "text-muted-foreground group-hover:text-foreground"
                 : isAnyChildActive ? "text-primary" : "text-muted-foreground group-hover:text-foreground"
             )}
           >

@@ -85,32 +85,18 @@ export function MobileBottomNav({ role }: MobileBottomNavProps) {
   return (
     <nav 
       aria-label="Mobile Bottom Navigation"
-      className={cn(
-        "fixed bottom-0 inset-x-0 z-30 md:hidden border-t backdrop-blur-lg select-none",
-        isDoctor
-          ? "bg-[#f6fbf9]/95 border-emerald-200/80 text-slate-700 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]"
-          : isResearcher
-            ? "bg-white/95 border-fuchsia-100 text-[#4a044e] shadow-[0_-4px_16px_rgba(74,4,78,0.06)]"
-            : "bg-card/95 border-border text-card-foreground shadow-[0_-4px_16px_rgba(0,0,0,0.06)]"
-      )}
+      className="fixed bottom-0 inset-x-0 z-30 md:hidden border-t border-border bg-card/95 text-card-foreground backdrop-blur-lg select-none shadow-[0_-4px_16px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_16px_rgba(0,0,0,0.35)]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <div className="flex items-center justify-around h-15 px-2 max-w-lg mx-auto">
-        {tabs.map((tab, idx) => {
+        {tabs.map((tab) => {
           if (tab.isAction) {
             return (
               <button
                 key={tab.label}
                 type="button"
                 onClick={toggleMobile}
-                className={cn(
-                  "flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all cursor-pointer",
-                  isDoctor
-                    ? "text-slate-500 hover:text-slate-900 active:scale-95"
-                    : isResearcher
-                      ? "text-fuchsia-800/70 hover:text-[#4a044e] active:scale-95"
-                      : "text-muted-foreground hover:text-foreground active:scale-95"
-                )}
+                className="flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all cursor-pointer text-muted-foreground hover:text-foreground active:scale-95"
                 aria-label="Open full navigation menu"
               >
                 <div className="p-1 rounded-lg">
@@ -136,12 +122,12 @@ export function MobileBottomNav({ role }: MobileBottomNavProps) {
                 "flex flex-col items-center justify-center flex-1 py-1 px-1 rounded-xl transition-all cursor-pointer relative",
                 isDoctor
                   ? isActive
-                    ? "text-teal-700 font-bold"
-                    : "text-slate-500 hover:text-slate-800"
+                    ? "text-teal-700 dark:text-teal-300 font-bold"
+                    : "text-muted-foreground hover:text-foreground"
                   : isResearcher
                     ? isActive
-                      ? "text-fuchsia-700 font-bold"
-                      : "text-[#4a044e]/70 hover:text-[#4a044e]"
+                      ? "text-fuchsia-700 dark:text-fuchsia-300 font-bold"
+                      : "text-muted-foreground hover:text-foreground"
                     : isActive
                       ? "text-primary font-bold"
                       : "text-muted-foreground hover:text-foreground"
@@ -152,15 +138,15 @@ export function MobileBottomNav({ role }: MobileBottomNavProps) {
                 <span 
                   className={cn(
                     "absolute -top-1 w-6 h-1 rounded-full",
-                    isDoctor ? "bg-teal-600" : isResearcher ? "bg-fuchsia-600" : "bg-primary"
+                    isDoctor ? "bg-teal-600 dark:bg-teal-400" : isResearcher ? "bg-fuchsia-600 dark:bg-fuchsia-400" : "bg-primary"
                   )} 
                 />
               )}
               <div className={cn(
                 "p-1 rounded-lg transition-transform",
                 isActive && "scale-110",
-                isDoctor && isActive && "text-teal-600",
-                isResearcher && isActive && "text-fuchsia-600",
+                isDoctor && isActive && "text-teal-600 dark:text-teal-400",
+                isResearcher && isActive && "text-fuchsia-600 dark:text-fuchsia-400",
                 !isDoctor && !isResearcher && isActive && "text-primary"
               )}>
                 {tab.icon}

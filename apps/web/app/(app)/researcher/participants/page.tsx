@@ -125,9 +125,9 @@ export default function ResearcherParticipantsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#4a044e] flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200">
-              <Users className="w-5 h-5 text-fuchsia-600" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25">
+              <Users className="w-5 h-5 text-fuchsia-600 dark:text-fuchsia-400" />
             </span>
             Participants & Cohort Screening
           </h1>
@@ -139,9 +139,9 @@ export default function ResearcherParticipantsPage() {
           <Button 
             onClick={() => setMatchModalOpen(true)}
             variant="outline"
-            className="border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50 cursor-pointer text-xs"
+            className="border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10 cursor-pointer text-xs"
           >
-            <Sparkles className="w-4 h-4 mr-1.5 text-fuchsia-600" />
+            <Sparkles className="w-4 h-4 mr-1.5 text-fuchsia-600 dark:text-fuchsia-400" />
             AI Cohort Matching
           </Button>
           <Button 
@@ -155,13 +155,13 @@ export default function ResearcherParticipantsPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-fuchsia-100 gap-2">
+      <div className="flex border-b border-border gap-2">
         <button
           onClick={() => setActiveTab('cohort')}
           className={`px-4 py-2 text-xs font-semibold border-b-2 cursor-pointer transition-colors ${
             activeTab === 'cohort'
-              ? 'border-fuchsia-600 text-[#4a044e]'
-              : 'border-transparent text-muted-foreground hover:text-[#4a044e]'
+              ? 'border-fuchsia-600 dark:border-fuchsia-400 text-foreground'
+              : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
           Enrolled Cohort ({participants.length})
@@ -170,8 +170,8 @@ export default function ResearcherParticipantsPage() {
           onClick={() => setActiveTab('screening')}
           className={`px-4 py-2 text-xs font-semibold border-b-2 cursor-pointer transition-colors ${
             activeTab === 'screening'
-              ? 'border-fuchsia-600 text-[#4a044e]'
-              : 'border-transparent text-muted-foreground hover:text-[#4a044e]'
+              ? 'border-fuchsia-600 dark:border-fuchsia-400 text-foreground'
+              : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
           Clinical Screening Audits ({screeningRecords.length})
@@ -180,8 +180,8 @@ export default function ResearcherParticipantsPage() {
           onClick={() => setActiveTab('matching')}
           className={`px-4 py-2 text-xs font-semibold border-b-2 cursor-pointer transition-colors ${
             activeTab === 'matching'
-              ? 'border-fuchsia-600 text-[#4a044e]'
-              : 'border-transparent text-muted-foreground hover:text-[#4a044e]'
+              ? 'border-fuchsia-600 dark:border-fuchsia-400 text-foreground'
+              : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
           AI Match Requests ({matchingRequests.length})
@@ -234,7 +234,7 @@ export default function ResearcherParticipantsPage() {
                           </span>
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-200/80 uppercase tracking-wider">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25 uppercase tracking-wider">
                             {p.consentStatus}
                           </span>
                         </td>
@@ -321,18 +321,18 @@ export default function ResearcherParticipantsPage() {
                 </div>
               ) : (
                 matchedList.map((m: any) => (
-                  <div key={m.id} className="p-4 rounded-xl border border-fuchsia-100 bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div key={m.id} className="p-4 rounded-xl border border-fuchsia-500/20 bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-fuchsia-700 bg-fuchsia-50 border border-fuchsia-200/80 px-2 py-0.5 rounded-md font-mono text-xs">
+                        <span className="font-bold text-fuchsia-700 dark:text-fuchsia-300 bg-fuchsia-500/12 border border-fuchsia-500/25 px-2 py-0.5 rounded-md font-mono text-xs">
                           Score: {m.matchScore}
                         </span>
-                        <span className="font-semibold text-[#4a044e]">Candidate Alignment</span>
+                        <span className="font-semibold text-foreground">Candidate Alignment</span>
                       </div>
                       <p className="text-xs text-muted-foreground">{m.reason}</p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <Button size="sm" variant="outline" className="h-7 text-xs cursor-pointer border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50">
+                      <Button size="sm" variant="outline" className="h-7 text-xs cursor-pointer border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10">
                         View Criteria
                       </Button>
                       <Button size="sm" className="h-7 text-xs bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer font-semibold">
@@ -350,15 +350,15 @@ export default function ResearcherParticipantsPage() {
       {/* Enroll Modal */}
       {enrollModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-200 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
-            <div className="flex items-center justify-between border-b border-fuchsia-100 pb-3">
-              <h2 className="text-base font-bold text-[#4a044e] flex items-center gap-2">
-                <span className="p-1 rounded-lg bg-fuchsia-100 text-fuchsia-700">
-                  <UserPlus className="w-4 h-4 text-fuchsia-600" />
+          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-500/30 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
+                <span className="p-1 rounded-lg bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+                  <UserPlus className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
                 </span>
                 Enroll Clinical Subject
               </h2>
-              <button onClick={() => setEnrollModalOpen(false)} className="text-muted-foreground hover:text-[#4a044e] cursor-pointer">
+              <button onClick={() => setEnrollModalOpen(false)} className="text-muted-foreground hover:text-foreground cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -444,8 +444,8 @@ export default function ResearcherParticipantsPage() {
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-fuchsia-100">
-                <Button type="button" variant="outline" size="sm" onClick={() => setEnrollModalOpen(false)} className="border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50">
+              <div className="flex justify-end gap-2 pt-3 border-t border-border/60">
+                <Button type="button" variant="outline" size="sm" onClick={() => setEnrollModalOpen(false)} className="border-border text-foreground hover:bg-muted">
                   Cancel
                 </Button>
                 <Button type="submit" size="sm" disabled={enrollMutation.isPending} className="bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 hover:to-pink-700 text-white font-semibold shadow-xs">
@@ -460,15 +460,15 @@ export default function ResearcherParticipantsPage() {
       {/* Matching Modal */}
       {matchModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-200 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
-            <div className="flex items-center justify-between border-b border-fuchsia-100 pb-3">
-              <h2 className="text-base font-bold text-[#4a044e] flex items-center gap-2">
-                <span className="p-1 rounded-lg bg-fuchsia-100 text-fuchsia-700">
-                  <Sparkles className="w-4 h-4 text-fuchsia-600" />
+          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-500/30 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
+                <span className="p-1 rounded-lg bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+                  <Sparkles className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
                 </span>
                 Run AI Participant Matching
               </h2>
-              <button onClick={() => setMatchModalOpen(false)} className="text-muted-foreground hover:text-[#4a044e] cursor-pointer">
+              <button onClick={() => setMatchModalOpen(false)} className="text-muted-foreground hover:text-foreground cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -479,7 +479,7 @@ export default function ResearcherParticipantsPage() {
                 <select 
                   value={selectedProjectId} 
                   onChange={(e) => setSelectedProjectId(e.target.value)}
-                  className="w-full h-9 rounded-md border border-fuchsia-200 bg-card px-3 text-xs"
+                  className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs"
                 >
                   {projects.map((p: any) => (
                     <option key={p.id} value={p.id}>{p.projectTitle}</option>
@@ -493,7 +493,7 @@ export default function ResearcherParticipantsPage() {
                   value={matchingTargetGroup}
                   onChange={(e) => setMatchingTargetGroup(e.target.value)}
                   placeholder="e.g. Young adults with chronic sleep disturbances"
-                  className="text-xs border-fuchsia-200"
+                  className="text-xs border-input bg-background"
                 />
               </div>
 
@@ -504,12 +504,12 @@ export default function ResearcherParticipantsPage() {
                   onChange={(e) => setMatchingCriteria(e.target.value)}
                   placeholder="Specify symptom thresholds, therapy compliance, or wearable telemetry patterns..."
                   rows={3}
-                  className="w-full rounded-md border border-fuchsia-200 bg-card p-2 text-xs"
+                  className="w-full rounded-md border border-input bg-background text-foreground p-2 text-xs"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-fuchsia-100">
-                <Button type="button" variant="outline" size="sm" onClick={() => setMatchModalOpen(false)} className="border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50">
+              <div className="flex justify-end gap-2 pt-3 border-t border-border/60">
+                <Button type="button" variant="outline" size="sm" onClick={() => setMatchModalOpen(false)} className="border-border text-foreground hover:bg-muted">
                   Cancel
                 </Button>
                 <Button type="submit" size="sm" disabled={matchingMutation.isPending} className="bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 hover:to-pink-700 text-white font-semibold shadow-xs">

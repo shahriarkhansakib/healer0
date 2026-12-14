@@ -85,9 +85,9 @@ export default function ResearcherLiteraturePage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#4a044e] flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200">
-              <BookOpen className="w-5 h-5 text-fuchsia-600" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25">
+              <BookOpen className="w-5 h-5 text-fuchsia-600 dark:text-fuchsia-400" />
             </span>
             Medical Literature & Academic Repository
           </h1>
@@ -153,20 +153,20 @@ export default function ResearcherLiteraturePage() {
 
       {/* Academic Papers Library */}
       <div className="space-y-4">
-        <h3 className="text-sm font-bold text-[#4a044e] uppercase tracking-wider">
+        <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">
           Saved Publications & Bibliographies ({papers.length})
         </h3>
 
         {isLoading ? (
           <div className="space-y-3">
             {[1, 2].map((i) => (
-              <div key={i} className="h-32 rounded-xl bg-muted/40 animate-pulse border border-fuchsia-100" />
+              <div key={i} className="h-32 rounded-xl bg-muted/40 animate-pulse border border-border" />
             ))}
           </div>
         ) : papers.length === 0 ? (
-          <Card className="p-12 text-center text-muted-foreground border-dashed border-fuchsia-200">
-            <BookOpen className="w-10 h-10 mx-auto text-fuchsia-400 mb-2" />
-            <p className="font-semibold text-[#4a044e]">No Research Papers Added Yet</p>
+          <Card className="p-12 text-center text-muted-foreground border-dashed border-fuchsia-500/30">
+            <BookOpen className="w-10 h-10 mx-auto text-fuchsia-500 mb-2" />
+            <p className="font-semibold text-foreground">No Research Papers Added Yet</p>
             <p className="text-xs text-muted-foreground mt-1">
               Add publication citations or search the literature index to populate your library.
             </p>
@@ -174,17 +174,17 @@ export default function ResearcherLiteraturePage() {
         ) : (
           <div className="space-y-3">
             {papers.map((paper: any) => (
-              <Card key={paper.id} className="p-5 border-fuchsia-100 hover:border-fuchsia-300 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+              <Card key={paper.id} className="p-5 border-fuchsia-500/20 hover:border-fuchsia-500/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 border border-fuchsia-200/80">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25">
                       {paper.publicationYear}
                     </span>
-                    <span className="text-xs font-semibold text-fuchsia-700 truncate">
+                    <span className="text-xs font-semibold text-fuchsia-700 dark:text-fuchsia-300 truncate">
                       {paper.journalName}
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-[#4a044e] leading-snug">
+                  <h4 className="text-sm font-bold text-foreground leading-snug">
                     {paper.title}
                   </h4>
                   <p className="text-xs text-muted-foreground italic">
@@ -198,10 +198,10 @@ export default function ResearcherLiteraturePage() {
                       href={paper.paperUrl} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 border border-fuchsia-200 hover:bg-fuchsia-50 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 text-[#4a044e] transition-colors cursor-pointer"
+                      className="px-3 py-1.5 border border-fuchsia-500/30 hover:bg-fuchsia-500/10 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 text-foreground transition-colors cursor-pointer"
                     >
                       <span>Read Paper</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-fuchsia-600" />
+                      <ExternalLink className="w-3.5 h-3.5 text-fuchsia-600 dark:text-fuchsia-400" />
                     </a>
                   ) : (
                     <span className="text-xs text-muted-foreground">Indexed in Library</span>
@@ -216,15 +216,15 @@ export default function ResearcherLiteraturePage() {
       {/* Add Paper Modal */}
       {addModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-200 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
-            <div className="flex items-center justify-between border-b border-fuchsia-100 pb-3">
-              <h2 className="text-base font-bold text-[#4a044e] flex items-center gap-2">
-                <span className="p-1 rounded-lg bg-fuchsia-100 text-fuchsia-700">
-                  <Bookmark className="w-4 h-4 text-fuchsia-600" />
+          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-500/30 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
+                <span className="p-1 rounded-lg bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+                  <Bookmark className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
                 </span>
                 Add Publication Citation
               </h2>
-              <button onClick={() => setAddModalOpen(false)} className="text-muted-foreground hover:text-[#4a044e] cursor-pointer">
+              <button onClick={() => setAddModalOpen(false)} className="text-muted-foreground hover:text-foreground cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -236,7 +236,7 @@ export default function ResearcherLiteraturePage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Cognitive Behavioral Therapy for Adult Anxiety..."
-                  className="text-xs border-fuchsia-200"
+                  className="text-xs border-input bg-background"
                   required
                 />
               </div>
@@ -247,7 +247,7 @@ export default function ResearcherLiteraturePage() {
                   value={authors}
                   onChange={(e) => setAuthors(e.target.value)}
                   placeholder="e.g. Smith J., Doe A., Mahmud A."
-                  className="text-xs border-fuchsia-200"
+                  className="text-xs border-input bg-background"
                   required
                 />
               </div>
@@ -259,7 +259,7 @@ export default function ResearcherLiteraturePage() {
                     value={journal}
                     onChange={(e) => setJournal(e.target.value)}
                     placeholder="e.g. The Lancet Psychiatry"
-                    className="text-xs border-fuchsia-200"
+                    className="text-xs border-input bg-background"
                     required
                   />
                 </div>
@@ -269,7 +269,7 @@ export default function ResearcherLiteraturePage() {
                     type="number"
                     value={year}
                     onChange={(e) => setYear(Number(e.target.value))}
-                    className="text-xs border-fuchsia-200"
+                    className="text-xs border-input bg-background"
                     required
                   />
                 </div>
@@ -282,12 +282,12 @@ export default function ResearcherLiteraturePage() {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="https://doi.org/10.1016/..."
-                  className="text-xs border-fuchsia-200"
+                  className="text-xs border-input bg-background"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-fuchsia-100">
-                <Button type="button" variant="outline" size="sm" onClick={() => setAddModalOpen(false)} className="border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50">
+              <div className="flex justify-end gap-2 pt-3 border-t border-border/60">
+                <Button type="button" variant="outline" size="sm" onClick={() => setAddModalOpen(false)} className="border-border text-foreground hover:bg-muted">
                   Cancel
                 </Button>
                 <Button type="submit" size="sm" disabled={addPaperMutation.isPending} className="bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-700 hover:to-pink-700 text-white font-semibold shadow-xs">

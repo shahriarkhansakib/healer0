@@ -111,7 +111,9 @@ export function SignUpFlow() {
 
       if (!res.ok) {
         const errorData = await res.json().catch(() => ({}));
-        console.error("Profile setup error:", errorData);
+        toast.error(errorData.message || "Failed to provision account profile. Please try again.");
+        setLoading(false);
+        return;
       }
 
       toast.success(isDoctor ? "Psychologist account created!" : "Welcome to Healer!");

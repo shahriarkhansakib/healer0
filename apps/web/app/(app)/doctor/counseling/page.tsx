@@ -44,36 +44,36 @@ export default function CounselingPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Counseling Sessions</h1>
-          <p className="text-slate-500 text-sm mt-1">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Counseling Sessions</h1>
+          <p className="text-muted-foreground text-sm mt-1">
             Monitor and review assigned therapy & counseling consultations.
           </p>
         </div>
         <div className="flex items-center gap-2">
           <div className="relative flex-1 sm:w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="text"
               placeholder="Search patient or type..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+              className="w-full pl-9 pr-4 py-2 bg-card border border-input text-foreground placeholder:text-muted-foreground rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
             />
           </div>
         </div>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
+      <div className="flex items-center gap-2 border-b border-border pb-2">
         {["all", "scheduled", "completed", "canceled"].map((status) => (
           <button
             key={status}
             onClick={() => setFilterStatus(status)}
             className={cn(
-              "px-3 py-1.5 rounded-md text-xs font-semibold capitalize transition-colors",
+              "px-3 py-1.5 rounded-md text-xs font-semibold capitalize transition-colors cursor-pointer",
               filterStatus === status
-                ? "bg-teal-50 text-teal-700 border border-teal-200/80 shadow-2xs"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                ? "bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25 shadow-2xs"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted"
             )}
           >
             {status}
@@ -83,12 +83,12 @@ export default function CounselingPage() {
 
       {/* Sessions Grid */}
       {isLoading ? (
-        <div className="p-12 text-center text-slate-400">Loading counseling sessions...</div>
+        <div className="p-12 text-center text-muted-foreground">Loading counseling sessions...</div>
       ) : filteredSessions.length === 0 ? (
-        <div className="p-12 text-center bg-white border border-slate-200 rounded-xl">
-          <MessageSquare className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-          <p className="text-slate-600 font-medium">No counseling sessions found</p>
-          <p className="text-xs text-slate-400 mt-1">Try changing filter criteria</p>
+        <div className="p-12 text-center bg-card border border-border rounded-xl">
+          <MessageSquare className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
+          <p className="text-foreground font-medium">No counseling sessions found</p>
+          <p className="text-xs text-muted-foreground mt-1">Try changing filter criteria</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -99,60 +99,60 @@ export default function CounselingPage() {
             return (
               <div
                 key={session.id}
-                className="bg-white border border-slate-200/80 rounded-xl p-5 shadow-2xs space-y-4 hover:border-slate-300 transition-colors"
+                className="bg-card border border-border rounded-xl p-5 shadow-2xs space-y-4 hover:border-teal-500/40 transition-colors"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center font-bold text-teal-700">
+                    <div className="w-10 h-10 rounded-full bg-teal-500/12 border border-teal-500/25 flex items-center justify-center font-bold text-teal-700 dark:text-teal-300">
                       {patientName[0]}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-900 text-sm">{patientName}</h3>
-                      <p className="text-xs text-slate-500">{patientEmail}</p>
+                      <h3 className="font-semibold text-foreground text-sm">{patientName}</h3>
+                      <p className="text-xs text-muted-foreground">{patientEmail}</p>
                     </div>
                   </div>
                   <span
                     className={cn(
                       "px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider",
-                      session.status === "scheduled" && "bg-blue-50 text-blue-700 border border-blue-200",
-                      session.status === "completed" && "bg-emerald-50 text-emerald-700 border border-emerald-200",
-                      session.status === "canceled" && "bg-rose-50 text-rose-700 border border-rose-200"
+                      session.status === "scheduled" && "bg-blue-500/12 text-blue-700 dark:text-blue-300 border border-blue-500/25",
+                      session.status === "completed" && "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25",
+                      session.status === "canceled" && "bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/25"
                     )}
                   >
                     {session.status}
                   </span>
                 </div>
 
-                <div className="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
+                <div className="space-y-2 pt-2 border-t border-border/60 text-xs text-muted-foreground">
                   <div className="flex items-center gap-2">
-                    <MessageSquare className="w-3.5 h-3.5 text-slate-400" />
-                    <span className="font-medium">Type:</span> {session.sessionType || "General Counseling"}
+                    <MessageSquare className="w-3.5 h-3.5 text-muted-foreground" />
+                    <span className="font-medium text-foreground/80">Type:</span> {session.sessionType || "General Counseling"}
                   </div>
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                    <span className="font-medium">Start:</span>{" "}
+                    <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
+                    <span className="font-medium text-foreground/80">Start:</span>{" "}
                     {new Date(session.startTime).toLocaleString([], { dateStyle: "short", timeStyle: "short" })}
                   </div>
                   <div className="flex items-center gap-2">
-                    <Clock className="w-3.5 h-3.5 text-slate-400" />
-                    <span className="font-medium">End:</span>{" "}
+                    <Clock className="w-3.5 h-3.5 text-muted-foreground" />
+                    <span className="font-medium text-foreground/80">End:</span>{" "}
                     {new Date(session.endTime).toLocaleString([], { dateStyle: "short", timeStyle: "short" })}
                   </div>
                 </div>
 
                 {session.status === "scheduled" && (
-                  <div className="pt-3 border-t border-slate-100 flex items-center gap-2">
+                  <div className="pt-3 border-t border-border/60 flex items-center gap-2">
                     <button
                       onClick={() => updateStatusMutation.mutate({ id: session.id, status: "completed" })}
                       disabled={updateStatusMutation.isPending}
-                      className="flex-1 px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold transition-colors"
+                      className="flex-1 px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                     >
                       Mark Completed
                     </button>
                     <button
                       onClick={() => updateStatusMutation.mutate({ id: session.id, status: "canceled" })}
                       disabled={updateStatusMutation.isPending}
-                      className="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg text-xs font-semibold transition-colors"
+                      className="px-3 py-1.5 bg-rose-500/12 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                     >
                       Cancel
                     </button>

@@ -206,10 +206,10 @@ export async function submitVerificationHandler(c: Context) {
 export async function getVerificationFileHandler(c: Context) {
   const user = c.get('user');
   const verificationId = c.req.param('verificationId');
-  const docType = c.req.param('docType') as VerificationDocType;
+  const docType = c.req.param('docType') as VerificationDocType | undefined;
 
-  if (!['cv', 'bscMscCertificate', 'trainingCertificate'].includes(docType)) {
-    return c.json({ error: 'Bad Request', message: 'Invalid document type.' }, 400);
+  if (!verificationId || !docType || !['cv', 'bscMscCertificate', 'trainingCertificate'].includes(docType)) {
+    return c.json({ error: 'Bad Request', message: 'Invalid document request.' }, 400);
   }
 
   try {
@@ -259,6 +259,9 @@ export async function listAdminVerificationsHandler(c: Context) {
 export async function approveVerificationHandler(c: Context) {
   const user = c.get('user');
   const id = c.req.param('id');
+  if (!id) {
+    return c.json({ error: 'Bad Request', message: 'Verification ID is required.' }, 400);
+  }
   const updated = await approveDoctorVerificationService(id, user.id);
   if (!updated) {
     return c.json({ error: 'Not Found', message: 'Verification request not found.' }, 404);
@@ -269,6 +272,9 @@ export async function approveVerificationHandler(c: Context) {
 export async function rejectVerificationHandler(c: Context) {
   const user = c.get('user');
   const id = c.req.param('id');
+  if (!id) {
+    return c.json({ error: 'Bad Request', message: 'Verification ID is required.' }, 400);
+  }
   const body = await c.req.json().catch(() => ({} as { reason?: string }));
   const updated = await rejectDoctorVerificationService(id, user.id, body.reason);
   if (!updated) {

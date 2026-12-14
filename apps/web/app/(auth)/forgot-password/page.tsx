@@ -5,7 +5,6 @@ import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 import Link from "next/link";
 import {
-  Brain,
   ArrowLeft,
   Mail,
   KeyRound,
@@ -15,6 +14,7 @@ import {
   Send,
   RotateCcw,
 } from "lucide-react";
+import { HealerLogo } from "@/components/layout/healer-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -58,12 +58,10 @@ export default function ForgotPasswordPage() {
       <div className="flex justify-center mb-6">
         <Link
           href="/"
-          className="flex items-center gap-2 hover:opacity-85 transition-opacity"
+          aria-label="Go to Healer landing page"
+          className="flex items-center hover:opacity-85 transition-opacity"
         >
-          <Brain className="w-8 h-8 text-primary" />
-          <span className="text-2xl font-bold tracking-tight text-foreground">
-            Healer
-          </span>
+          <HealerLogo size="lg" />
         </Link>
       </div>
 

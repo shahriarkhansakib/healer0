@@ -162,9 +162,9 @@ export default function ResearcherDataPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#4a044e] flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200">
-              <Database className="w-5 h-5 text-fuchsia-600" />
+          <h1 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-fuchsia-500/12 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-500/25">
+              <Database className="w-5 h-5 text-fuchsia-600 dark:text-fuchsia-400" />
             </span>
             Research Data Collection Repository
           </h1>
@@ -176,17 +176,17 @@ export default function ResearcherDataPage() {
           <Button 
             onClick={handleExportJSON}
             variant="outline"
-            className="text-xs cursor-pointer border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50"
+            className="text-xs cursor-pointer border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10"
           >
-            <Download className="w-4 h-4 mr-1.5 text-fuchsia-600" />
+            <Download className="w-4 h-4 mr-1.5 text-fuchsia-600 dark:text-fuchsia-400" />
             Export JSON
           </Button>
           <Button 
             onClick={handleExportCSV}
             variant="outline"
-            className="text-xs cursor-pointer border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50"
+            className="text-xs cursor-pointer border-fuchsia-500/30 text-foreground hover:bg-fuchsia-500/10"
           >
-            <Download className="w-4 h-4 mr-1.5 text-fuchsia-600" />
+            <Download className="w-4 h-4 mr-1.5 text-fuchsia-600 dark:text-fuchsia-400" />
             Export CSV
           </Button>
           <Button 
@@ -208,7 +208,7 @@ export default function ResearcherDataPage() {
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-all ${
               typeFilter === f 
                 ? 'bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white shadow-xs' 
-                : 'bg-card border border-fuchsia-100/80 text-muted-foreground hover:bg-fuchsia-50/60 hover:text-[#4a044e]'
+                : 'bg-card border border-border text-muted-foreground hover:bg-fuchsia-500/10 hover:text-foreground'
             }`}
           >
             {f === 'All' ? 'All Telemetry' : `${f} Telemetry`}
@@ -220,13 +220,13 @@ export default function ResearcherDataPage() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="h-48 rounded-xl bg-muted/40 animate-pulse border border-fuchsia-100/50" />
+            <div key={i} className="h-48 rounded-xl bg-muted/40 animate-pulse border border-border" />
           ))}
         </div>
       ) : filteredRecords.length === 0 ? (
-        <Card className="p-12 text-center text-muted-foreground border-dashed border-fuchsia-200">
-          <Database className="w-10 h-10 mx-auto text-fuchsia-400 mb-2" />
-          <p className="font-semibold text-[#4a044e]">No Research Telemetry Ingested</p>
+        <Card className="p-12 text-center text-muted-foreground border-dashed border-fuchsia-500/30">
+          <Database className="w-10 h-10 mx-auto text-fuchsia-500 mb-2" />
+          <p className="font-semibold text-foreground">No Research Telemetry Ingested</p>
           <p className="text-xs text-muted-foreground mt-1">
             Data collected from mobile, sensor, and clinical activities will populate here in real time.
           </p>
@@ -241,11 +241,11 @@ export default function ResearcherDataPage() {
             return (
               <Card 
                 key={r.id} 
-                className="border-fuchsia-100 hover:border-fuchsia-300 transition-all flex flex-col justify-between shadow-xs hover:shadow-md bg-card"
+                className="border-fuchsia-500/20 hover:border-fuchsia-500/40 transition-all flex flex-col justify-between shadow-xs hover:shadow-md bg-card"
               >
                 <CardHeader className="pb-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-800 uppercase tracking-wider flex items-center gap-1.5 border border-fuchsia-200/80">
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 uppercase tracking-wider flex items-center gap-1.5 border border-fuchsia-500/25">
                       {getCategoryIcon(r.dataType)}
                       {r.dataType}
                     </span>
@@ -254,7 +254,7 @@ export default function ResearcherDataPage() {
                       {new Date(r.collectedDate).toLocaleDateString()}
                     </span>
                   </div>
-                  <CardTitle className="text-sm font-semibold text-[#4a044e] pt-2 flex items-center justify-between">
+                  <CardTitle className="text-sm font-semibold text-foreground pt-2 flex items-center justify-between">
                     <span>Clinical Stream #{r.id.slice(0, 8)}</span>
                   </CardTitle>
                 </CardHeader>
@@ -263,7 +263,7 @@ export default function ResearcherDataPage() {
                   {/* Clean Structured Metric Grid */}
                   <div className="grid grid-cols-2 gap-2 min-h-[90px]">
                     {metrics.length === 0 ? (
-                      <div className="col-span-2 p-3 rounded-lg bg-fuchsia-50/50 text-xs text-muted-foreground text-center">
+                      <div className="col-span-2 p-3 rounded-lg bg-fuchsia-500/8 text-xs text-muted-foreground text-center">
                         Standard clinical observation recorded
                       </div>
                     ) : (
@@ -273,12 +273,12 @@ export default function ResearcherDataPage() {
                           return (
                             <div 
                               key={key} 
-                              className="col-span-2 p-2.5 rounded-lg bg-fuchsia-50/70 border border-fuchsia-100"
+                              className="col-span-2 p-2.5 rounded-lg bg-fuchsia-500/10 border border-fuchsia-500/20"
                             >
-                              <span className="text-[10px] uppercase font-bold text-fuchsia-700 tracking-wider block">
+                              <span className="text-[10px] uppercase font-bold text-fuchsia-700 dark:text-fuchsia-300 tracking-wider block">
                                 Clinical Notes
                               </span>
-                              <p className="text-xs text-[#4a044e] mt-0.5 leading-relaxed">
+                              <p className="text-xs text-foreground mt-0.5 leading-relaxed">
                                 {formatTelemetryValue(value)}
                               </p>
                             </div>
@@ -287,12 +287,12 @@ export default function ResearcherDataPage() {
                         return (
                           <div 
                             key={key} 
-                            className="p-2.5 rounded-lg bg-fuchsia-50/50 hover:bg-fuchsia-50 border border-fuchsia-100/80 transition-colors"
+                            className="p-2.5 rounded-lg bg-fuchsia-500/8 hover:bg-fuchsia-500/12 border border-fuchsia-500/20 transition-colors"
                           >
-                            <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider block truncate">
+                            <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider block truncate">
                               {formatTelemetryKey(key)}
                             </span>
-                            <span className="text-xs font-bold text-[#4a044e] mt-0.5 block truncate">
+                            <span className="text-xs font-bold text-foreground mt-0.5 block truncate">
                               {formatTelemetryValue(value)}
                             </span>
                           </div>
@@ -301,11 +301,11 @@ export default function ResearcherDataPage() {
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-emerald-600 font-semibold pt-2 border-t border-fuchsia-100/80">
+                  <div className="flex items-center justify-between text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold pt-2 border-t border-border/60">
                     <span className="flex items-center gap-1">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> De-identified Telemetry
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> De-identified Telemetry
                     </span>
-                    <span className="text-fuchsia-700/80 font-medium">
+                    <span className="text-fuchsia-700 dark:text-fuchsia-300 font-medium">
                       Protocol Verified
                     </span>
                   </div>
@@ -319,17 +319,17 @@ export default function ResearcherDataPage() {
       {/* Record Ingestion Modal — Structured Telemetry Input */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-200 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
-            <div className="flex items-center justify-between border-b border-fuchsia-100 pb-3">
-              <h2 className="text-base font-bold text-[#4a044e] flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-fuchsia-100 text-fuchsia-700">
-                  <Database className="w-4 h-4 text-fuchsia-600" />
+          <div className="bg-popover text-popover-foreground rounded-2xl max-w-md w-full border border-fuchsia-500/30 shadow-2xl p-6 space-y-4 animate-in fade-in-0 zoom-in-95">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
+                <span className="p-1.5 rounded-lg bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300">
+                  <Database className="w-4 h-4 text-fuchsia-600 dark:text-fuchsia-400" />
                 </span>
                 Ingest Research Telemetry Record
               </h2>
               <button 
                 onClick={() => setModalOpen(false)} 
-                className="text-muted-foreground hover:text-[#4a044e] cursor-pointer"
+                className="text-muted-foreground hover:text-foreground cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -341,7 +341,7 @@ export default function ResearcherDataPage() {
                 <select 
                   value={selectedProjectId} 
                   onChange={(e) => setSelectedProjectId(e.target.value)}
-                  className="w-full h-9 rounded-md border border-fuchsia-200 bg-card px-3 text-xs focus:ring-2 focus:ring-fuchsia-500"
+                  className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs focus:ring-2 focus:ring-fuchsia-500"
                 >
                   {projects.map((p: any) => (
                     <option key={p.id} value={p.id}>{p.projectTitle}</option>
@@ -354,7 +354,7 @@ export default function ResearcherDataPage() {
                 <select 
                   value={dataType} 
                   onChange={(e) => setDataType(e.target.value)}
-                  className="w-full h-9 rounded-md border border-fuchsia-200 bg-card px-3 text-xs focus:ring-2 focus:ring-fuchsia-500"
+                  className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs focus:ring-2 focus:ring-fuchsia-500"
                 >
                   <option value="Mood Telemetry">Mood Telemetry</option>
                   <option value="Sleep Telemetry">Sleep Telemetry</option>
@@ -363,9 +363,9 @@ export default function ResearcherDataPage() {
                 </select>
               </div>
 
-              <div className="p-3 bg-fuchsia-50/50 rounded-xl border border-fuchsia-100 space-y-3">
-                <p className="text-[11px] font-semibold text-fuchsia-900 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-fuchsia-600" /> Clinical Metric Parameters
+              <div className="p-3 bg-fuchsia-500/8 rounded-xl border border-fuchsia-500/20 space-y-3">
+                <p className="text-[11px] font-semibold text-foreground flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-fuchsia-600 dark:text-fuchsia-400" /> Clinical Metric Parameters
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
@@ -374,7 +374,7 @@ export default function ResearcherDataPage() {
                       value={primaryMetricLabel}
                       onChange={(e) => setPrimaryMetricLabel(e.target.value)}
                       placeholder="e.g. Heart Rate"
-                      className="h-8 text-xs bg-white border-fuchsia-200"
+                      className="h-8 text-xs bg-background border-input"
                       required
                     />
                   </div>
@@ -384,7 +384,7 @@ export default function ResearcherDataPage() {
                       value={primaryMetricValue}
                       onChange={(e) => setPrimaryMetricValue(e.target.value)}
                       placeholder="e.g. 72 bpm"
-                      className="h-8 text-xs bg-white border-fuchsia-200"
+                      className="h-8 text-xs bg-background border-input"
                       required
                     />
                   </div>
@@ -397,7 +397,7 @@ export default function ResearcherDataPage() {
                       value={secondaryMetricLabel}
                       onChange={(e) => setSecondaryMetricLabel(e.target.value)}
                       placeholder="e.g. HRV (SDNN)"
-                      className="h-8 text-xs bg-white border-fuchsia-200"
+                      className="h-8 text-xs bg-background border-input"
                     />
                   </div>
                   <div className="space-y-1">
@@ -406,7 +406,7 @@ export default function ResearcherDataPage() {
                       value={secondaryMetricValue}
                       onChange={(e) => setSecondaryMetricValue(e.target.value)}
                       placeholder="e.g. 54 ms"
-                      className="h-8 text-xs bg-white border-fuchsia-200"
+                      className="h-8 text-xs bg-background border-input"
                     />
                   </div>
                 </div>
@@ -417,18 +417,18 @@ export default function ResearcherDataPage() {
                     value={clinicalNotes}
                     onChange={(e) => setClinicalNotes(e.target.value)}
                     placeholder="e.g. Normal sinus rhythm, active compliance"
-                    className="h-8 text-xs bg-white border-fuchsia-200"
+                    className="h-8 text-xs bg-background border-input"
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-fuchsia-100">
+              <div className="flex justify-end gap-2 pt-3 border-t border-border/60">
                 <Button 
                   type="button" 
                   variant="outline" 
                   size="sm" 
                   onClick={() => setModalOpen(false)}
-                  className="border-fuchsia-200 text-[#4a044e] hover:bg-fuchsia-50"
+                  className="border-border text-foreground hover:bg-muted"
                 >
                   Cancel
                 </Button>

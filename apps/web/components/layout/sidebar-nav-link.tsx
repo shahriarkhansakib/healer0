@@ -36,13 +36,13 @@ export function SidebarNavLink({ href, icon, label, isCollapsed, isSubItem, lock
         "relative flex items-center gap-3 rounded-xl transition-all duration-200 group cursor-pointer",
         isSubItem ? "px-3 pl-8 py-2 text-[13px] font-medium" : "px-3 py-2.5 text-sm font-medium",
         isDoctorRoute
-          ? isActive 
-            ? "bg-teal-50/90 text-teal-800 font-semibold shadow-xs" 
-            : "text-slate-600 hover:bg-slate-100/80 hover:text-slate-900"
+          ? isActive
+            ? "bg-teal-500/12 text-teal-800 dark:text-teal-300 font-semibold shadow-xs border border-teal-500/20"
+            : "text-muted-foreground hover:bg-muted hover:text-foreground"
           : isResearcherRoute
             ? isActive
-              ? "bg-fuchsia-50 text-fuchsia-950 font-semibold shadow-xs border border-fuchsia-200/80"
-              : "text-slate-600 hover:bg-fuchsia-50/70 hover:text-fuchsia-950"
+              ? "bg-fuchsia-500/12 text-fuchsia-900 dark:text-fuchsia-200 font-semibold shadow-xs border border-fuchsia-500/25"
+              : "text-muted-foreground hover:bg-fuchsia-500/8 hover:text-foreground"
             : isActive
               ? "bg-secondary text-secondary-foreground font-semibold"
               : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -54,15 +54,15 @@ export function SidebarNavLink({ href, icon, label, isCollapsed, isSubItem, lock
       {isActive && (
         <span className={cn(
           "absolute left-0 top-2 bottom-2 w-1 rounded-r-full shadow-xs",
-          isDoctorRoute ? "bg-teal-600" : isResearcherRoute ? "bg-fuchsia-600" : "bg-primary"
+          isDoctorRoute ? "bg-teal-600 dark:bg-teal-400" : isResearcherRoute ? "bg-fuchsia-600 dark:bg-fuchsia-400" : "bg-primary"
         )} />
       )}
       <span className={cn(
         "transition-transform duration-200 group-hover:scale-110 shrink-0",
         isDoctorRoute
-          ? isActive ? "text-teal-600" : "text-slate-400 group-hover:text-slate-700"
+          ? isActive ? "text-teal-600 dark:text-teal-400" : "text-muted-foreground group-hover:text-foreground"
           : isResearcherRoute
-            ? isActive ? "text-fuchsia-600" : "text-slate-400 group-hover:text-fuchsia-600"
+            ? isActive ? "text-fuchsia-600 dark:text-fuchsia-400" : "text-muted-foreground group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400"
             : isActive ? "text-primary" : "text-muted-foreground group-hover:text-foreground"
       )}>
         {icon}

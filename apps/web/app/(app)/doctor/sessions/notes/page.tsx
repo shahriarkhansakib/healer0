@@ -55,8 +55,8 @@ export default function SessionNotesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Clinical Session Notes</h1>
-          <p className="text-slate-500 text-sm mt-1">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Clinical Session Notes</h1>
+          <p className="text-muted-foreground text-sm mt-1">
             Log diagnostic impressions, post-consultation observations, and patient progress notes.
           </p>
         </div>
@@ -71,12 +71,12 @@ export default function SessionNotesPage() {
 
       {/* Notes List */}
       {isLoadingNotes ? (
-        <div className="p-12 text-center text-slate-400">Loading session notes...</div>
+        <div className="p-12 text-center text-muted-foreground">Loading session notes...</div>
       ) : notes.length === 0 ? (
-        <div className="p-12 text-center bg-white border border-slate-200 rounded-xl">
-          <FileText className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-          <p className="text-slate-600 font-medium">No session notes recorded yet</p>
-          <p className="text-xs text-slate-400 mt-1">Click "Add Session Note" to create one</p>
+        <div className="p-12 text-center bg-card border border-border rounded-xl">
+          <FileText className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
+          <p className="text-foreground font-medium">No session notes recorded yet</p>
+          <p className="text-xs text-muted-foreground mt-1">Click &ldquo;Add Session Note&rdquo; to create one</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -86,26 +86,26 @@ export default function SessionNotesPage() {
             return (
               <div
                 key={note.id}
-                className="bg-white border border-slate-200/80 rounded-xl p-5 shadow-2xs space-y-3 hover:border-slate-300 transition-colors"
+                className="bg-card border border-border rounded-xl p-5 shadow-2xs space-y-3 hover:border-teal-500/40 transition-colors"
               >
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center justify-between border-b border-border/60 pb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center font-bold text-teal-700 text-xs">
+                    <div className="w-7 h-7 rounded-full bg-teal-500/12 border border-teal-500/25 flex items-center justify-center font-bold text-teal-700 dark:text-teal-300 text-xs">
                       {patientName[0]}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-900 text-sm">{patientName}</h3>
-                      <p className="text-[11px] text-slate-400">
+                      <h3 className="font-semibold text-foreground text-sm">{patientName}</h3>
+                      <p className="text-[11px] text-muted-foreground">
                         Appointment ID: {note.appointmentId.slice(0, 8)}...
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs text-slate-500 font-medium">
+                  <span className="text-xs text-muted-foreground font-medium">
                     {new Date(note.createdAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}
                   </span>
                 </div>
 
-                <div className="text-xs text-slate-700 whitespace-pre-wrap bg-slate-50/60 p-3.5 rounded-lg border border-slate-200/60">
+                <div className="text-xs text-foreground/90 whitespace-pre-wrap bg-muted/55 p-3.5 rounded-lg border border-border/60">
                   {note.sessionSummary}
                 </div>
               </div>
@@ -116,13 +116,13 @@ export default function SessionNotesPage() {
 
       {/* Add Note Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900">New Clinical Session Note</h2>
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-card text-card-foreground rounded-xl max-w-lg w-full p-6 shadow-xl border border-border space-y-4 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
+              <h2 className="text-base font-bold text-foreground">New Clinical Session Note</h2>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-slate-400 hover:text-slate-600 font-bold"
+                className="text-muted-foreground hover:text-foreground font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -130,13 +130,13 @@ export default function SessionNotesPage() {
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-foreground/90 mb-1">
                   Select Patient Appointment
                 </label>
                 <select
                   value={appointmentId}
                   onChange={(e) => setAppointmentId(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+                  className="w-full p-2.5 bg-background border border-input rounded-lg text-xs text-foreground focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
                 >
                   <option value="">-- Choose appointment --</option>
                   {appointments.map((app: any) => {
@@ -152,7 +152,7 @@ export default function SessionNotesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-foreground/90 mb-1">
                   Clinical Impressions & Session Summary
                 </label>
                 <textarea
@@ -160,15 +160,15 @@ export default function SessionNotesPage() {
                   placeholder="Enter detailed observations, diagnostic conclusions, and plan..."
                   value={sessionSummary}
                   onChange={(e) => setSessionSummary(e.target.value)}
-                  className="w-full p-3 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+                  className="w-full p-3 bg-background border border-input rounded-lg text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
                 />
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+            <div className="pt-3 border-t border-border/60 flex items-center justify-end gap-2">
               <button
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold transition-colors"
+                className="px-4 py-2 bg-secondary hover:bg-muted text-secondary-foreground rounded-lg text-xs font-semibold transition-colors cursor-pointer"
               >
                 Cancel
               </button>

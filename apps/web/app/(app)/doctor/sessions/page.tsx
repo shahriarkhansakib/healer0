@@ -50,21 +50,21 @@ export default function SessionsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Clinical Sessions</h1>
-        <p className="text-slate-500 mt-1">Manage all your past, present, and future consultation sessions.</p>
+        <h1 className="text-2xl font-bold text-foreground">Clinical Sessions</h1>
+        <p className="text-muted-foreground mt-1">Manage all your past, present, and future consultation sessions.</p>
       </div>
 
       {/* Time Filter Tabs */}
-      <div className="flex gap-1 bg-slate-100 p-1 rounded-lg w-fit">
+      <div className="flex gap-1 bg-muted p-1 rounded-lg w-fit border border-border/60">
         {["all", "today", "past", "future"].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={cn(
-              "px-4 py-1.5 text-sm font-medium rounded-md transition-colors capitalize",
+              "px-4 py-1.5 text-sm font-medium rounded-md transition-colors capitalize cursor-pointer",
               activeTab === tab
-                ? "bg-white text-teal-700 shadow-sm"
-                : "text-slate-500 hover:text-slate-700"
+                ? "bg-card text-teal-700 dark:text-teal-300 shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
             )}
           >
             {tab}
@@ -76,11 +76,11 @@ export default function SessionsPage() {
       {isLoading ? (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-24 bg-slate-100 rounded-xl animate-pulse" />
+            <div key={i} className="h-24 bg-card border border-border rounded-xl animate-pulse" />
           ))}
         </div>
       ) : filteredSessions.length === 0 ? (
-        <div className="text-center py-16 text-slate-400">
+        <div className="text-center py-16 text-muted-foreground">
           <Calendar className="w-10 h-10 mx-auto mb-3 opacity-50" />
           <p>No sessions found for this timeframe.</p>
         </div>
@@ -90,36 +90,36 @@ export default function SessionsPage() {
             <Link
               key={session.id}
               href={`/doctor/sessions/${session.id}`}
-              className="bg-white border border-slate-200/80 rounded-xl p-5 flex items-center justify-between gap-4 hover:border-teal-300 hover:shadow-sm transition-all group block"
+              className="bg-card border border-border rounded-xl p-5 flex items-center justify-between gap-4 hover:border-teal-500/40 hover:shadow-sm transition-all group block"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <User className="w-4 h-4 text-slate-400" />
-                  <p className="font-semibold text-slate-800">{session.patientName}</p>
+                  <User className="w-4 h-4 text-muted-foreground" />
+                  <p className="font-semibold text-foreground">{session.patientName}</p>
                 </div>
-                <p className="text-sm text-slate-500">{session.reason || session.consultationReason}</p>
-                <div className="flex items-center gap-4 mt-2 text-xs text-slate-400">
+                <p className="text-sm text-muted-foreground">{session.reason || session.consultationReason}</p>
+                <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
                     {formatDateTime(session.appointmentDate)}
                   </span>
-                  <span className="font-medium text-slate-500">{session.consultationType}</span>
+                  <span className="font-medium text-muted-foreground">{session.consultationType}</span>
                 </div>
               </div>
               <div className="flex items-center gap-4 shrink-0">
                 <span
                   className={cn(
                     "text-xs px-2.5 py-1 rounded-full border font-medium capitalize",
-                    session.status === "scheduled" && "bg-teal-50 text-teal-700 border-teal-200",
-                    session.status === "in-progress" && "bg-amber-50 text-amber-700 border-amber-200",
-                    session.status === "completed" && "bg-emerald-50 text-emerald-700 border-emerald-200",
-                    session.status === "canceled" && "bg-red-50 text-red-700 border-red-200"
+                    session.status === "scheduled" && "bg-teal-500/12 text-teal-700 dark:text-teal-300 border-teal-500/25",
+                    session.status === "in-progress" && "bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/25",
+                    session.status === "completed" && "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/25",
+                    session.status === "canceled" && "bg-red-500/12 text-red-700 dark:text-red-300 border-red-500/25"
                   )}
                 >
                   {session.status.replace("-", " ")}
                 </span>
-                <div className="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal-50 flex items-center justify-center transition-colors">
-                  <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-teal-600" />
+                <div className="w-8 h-8 rounded-full bg-muted group-hover:bg-teal-500/12 flex items-center justify-center transition-colors">
+                  <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-teal-600 dark:group-hover:text-teal-400" />
                 </div>
               </div>
             </Link>

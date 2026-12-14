@@ -1149,43 +1149,43 @@ export default function CommunityPage() {
             - Elevated floating chat dock with supportive reactions and quick reply
             - Integrated Room Details, safe guidelines & peer roster
             ========================================================================= */
-        <div className="relative rounded-[2rem] border border-white/10 bg-slate-950/80 backdrop-blur-2xl text-slate-100 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.7)] overflow-hidden flex flex-col h-full min-h-0 select-none animate-in fade-in-50 duration-300">
+        <div className="relative rounded-[2rem] border border-border dark:border-white/10 bg-card/90 dark:bg-slate-950/80 backdrop-blur-2xl text-foreground dark:text-slate-100 shadow-xl dark:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.7)] overflow-hidden flex flex-col h-full min-h-0 select-none animate-in fade-in-50 duration-300">
           {/* Ambient luminous glow orbs */}
-          <div className="absolute -top-32 -left-32 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[38rem] h-[38rem] bg-cyan-600/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-32 -left-32 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[38rem] h-[38rem] bg-cyan-500/5 dark:bg-cyan-600/5 rounded-full blur-3xl pointer-events-none" />
 
           {/* Top Stage Navigation Ribbon (matching top bar in reference) */}
-          <header className="relative z-10 h-14 px-5 border-b border-white/10 bg-slate-950/60 backdrop-blur-xl flex items-center justify-between text-xs flex-shrink-0">
+          <header className="relative z-10 h-14 px-5 border-b border-border dark:border-white/10 bg-card/70 dark:bg-slate-950/60 backdrop-blur-xl flex items-center justify-between text-xs flex-shrink-0">
             {/* Left: Brand Cadence & Hub Switcher */}
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500/20 via-teal-500/30 to-indigo-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500/20 via-teal-500/30 to-indigo-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]">
                   <Activity className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-extrabold tracking-wider text-sm bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+                  <span className="font-extrabold tracking-wider text-sm bg-gradient-to-r from-foreground via-foreground/85 to-muted-foreground dark:from-white dark:via-slate-200 dark:to-slate-400 bg-clip-text text-transparent">
                     Healer Space
                   </span>
-                  <span className="hidden sm:inline-block ml-2 text-[10px] text-emerald-400 font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                  <span className="hidden sm:inline-block ml-2 text-[10px] text-emerald-700 dark:text-emerald-400 font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
                     Live Peer Network
                   </span>
                 </div>
               </div>
 
               {/* Navigation Pill Switcher */}
-              <div className="hidden md:flex items-center p-1 rounded-full bg-slate-900/80 border border-white/10 text-xs">
+              <div className="hidden md:flex items-center p-1 rounded-full bg-muted/80 dark:bg-slate-900/80 border border-border dark:border-white/10 text-xs">
                 <button
                   type="button"
-                  className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/30 shadow-xs flex items-center gap-1.5"
+                  className="px-3 py-1 rounded-full bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30 shadow-xs flex items-center gap-1.5"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
                   <span>Chat Rooms</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode("directory")}
-                  className="px-3 py-1 rounded-full text-slate-400 hover:text-white transition-colors flex items-center gap-1.5"
+                  className="px-3 py-1 rounded-full text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <Compass className="w-3.5 h-3.5" />
                   <span>Directory Hub</span>
@@ -1200,7 +1200,7 @@ export default function CommunityPage() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setViewMode("directory")}
-                className="md:hidden h-8 px-2.5 text-xs text-slate-300 hover:bg-white/10"
+                className="md:hidden h-8 px-2.5 text-xs text-muted-foreground hover:text-foreground dark:text-slate-300 dark:hover:bg-white/10"
               >
                 <ArrowLeft className="w-3.5 h-3.5 mr-1" /> All Groups
               </Button>
@@ -1212,8 +1212,8 @@ export default function CommunityPage() {
                 onClick={() => setShowRightPanel((prev) => !prev)}
                 className={`h-8 px-3 rounded-full border text-xs gap-1.5 transition-all shadow-xs ${
                   showRightPanel
-                    ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
-                    : "bg-slate-900/80 hover:bg-white/10 border-white/10 text-slate-300 hover:text-white"
+                    ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
+                    : "bg-muted/80 dark:bg-slate-900/80 hover:bg-accent dark:hover:bg-white/10 border-border dark:border-white/10 text-muted-foreground hover:text-foreground dark:text-slate-300 dark:hover:text-white"
                 }`}
                 title={showRightPanel ? "Hide room details" : "Show room details"}
               >
@@ -1235,26 +1235,26 @@ export default function CommunityPage() {
             {/* =========================================================================
                 COLUMN 1: CHANNELS & ROOMS RAIL (Left Panel)
                 ========================================================================= */}
-            <aside className="w-72 xl:w-80 border-r border-white/10 flex flex-col bg-slate-950/50 backdrop-blur-xl flex-shrink-0 min-h-0">
+            <aside className="w-72 xl:w-80 border-r border-border dark:border-white/10 flex flex-col bg-muted/35 dark:bg-slate-950/50 backdrop-blur-xl flex-shrink-0 min-h-0">
               {/* Search Channels & + New Room Button */}
-              <div className="p-3.5 border-b border-white/10 flex items-center gap-2 flex-shrink-0">
+              <div className="p-3.5 border-b border-border dark:border-white/10 flex items-center gap-2 flex-shrink-0">
                 <div className="relative flex-1">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+                  <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-muted-foreground dark:text-slate-400" />
                   <Input
                     value={chatSearchFilter}
                     onChange={(e) => setChatSearchFilter(e.target.value)}
                     placeholder="Search rooms..."
-                    className="pl-8 h-8 text-xs bg-slate-900/80 border-white/10 text-slate-100 placeholder:text-slate-500 rounded-full focus-visible:ring-emerald-500"
+                    className="pl-8 h-8 text-xs bg-card dark:bg-slate-900/80 border-border dark:border-white/10 text-foreground dark:text-slate-100 placeholder:text-muted-foreground dark:placeholder:text-slate-500 rounded-full focus-visible:ring-emerald-500"
                   />
                 </div>
                 <Button
                   size="sm"
                   variant="outline"
                   onClick={() => setIsCreateGroupOpen(true)}
-                  className="h-8 px-2.5 rounded-full border-white/15 bg-slate-900/80 hover:bg-white/10 text-slate-200 hover:text-white text-xs gap-1 font-semibold shadow-xs"
+                  className="h-8 px-2.5 rounded-full border-border dark:border-white/15 bg-card dark:bg-slate-900/80 hover:bg-accent dark:hover:bg-white/10 text-foreground dark:text-slate-200 dark:hover:text-white text-xs gap-1 font-semibold shadow-xs"
                   title="Create new room"
                 >
-                  <Plus className="w-3 h-3 text-emerald-400" />
+                  <Plus className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                   <span>Add</span>
                 </Button>
               </div>
@@ -1272,29 +1272,29 @@ export default function CommunityPage() {
                       }}
                       className={`group relative flex items-center gap-3 p-3 rounded-2xl cursor-pointer transition-all duration-200 ${
                         isActive
-                          ? "bg-slate-900/95 border border-emerald-500/40 shadow-lg shadow-emerald-500/10 text-white"
-                          : "hover:bg-white/5 border border-transparent text-slate-300 hover:text-white"
+                          ? "bg-card dark:bg-slate-900/95 border border-emerald-500/40 shadow-md dark:shadow-lg shadow-emerald-500/10 text-foreground dark:text-white"
+                          : "hover:bg-accent/60 dark:hover:bg-white/5 border border-transparent text-muted-foreground hover:text-foreground dark:text-slate-300 dark:hover:text-white"
                       }`}
                     >
                       {/* Avatar Circle with Online Glow */}
-                      <div className="relative flex-shrink-0 w-11 h-11 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center text-xl shadow-inner group-hover:scale-105 transition-transform">
+                      <div className="relative flex-shrink-0 w-11 h-11 rounded-full bg-muted dark:bg-slate-800 border border-border dark:border-white/10 flex items-center justify-center text-xl shadow-inner group-hover:scale-105 transition-transform">
                         {g.avatarEmoji || "💬"}
                         {g.isMember && (
-                          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-slate-950 rounded-full shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+                          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-card dark:border-slate-950 rounded-full shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
                         )}
                         {g.isPending && (
-                          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-amber-400 border-2 border-slate-950 rounded-full" />
+                          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-amber-400 border-2 border-card dark:border-slate-950 rounded-full" />
                         )}
                       </div>
 
                       {/* Room Info */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-1">
-                          <h3 className={`text-xs font-semibold truncate ${isActive ? "text-white" : "text-slate-200"}`}>
+                          <h3 className={`text-xs font-semibold truncate ${isActive ? "text-foreground dark:text-white" : "text-foreground/90 dark:text-slate-200"}`}>
                             {g.groupName}
                           </h3>
                           {g.latestMessage && (
-                            <span className="text-[9px] text-slate-400 flex-shrink-0">
+                            <span className="text-[9px] text-muted-foreground dark:text-slate-400 flex-shrink-0">
                               {new Date(g.latestMessage.createdAt).toLocaleTimeString([], {
                                 hour: "2-digit",
                                 minute: "2-digit",
@@ -1302,7 +1302,7 @@ export default function CommunityPage() {
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-400 truncate mt-0.5">
+                        <p className="text-[11px] text-muted-foreground dark:text-slate-400 truncate mt-0.5">
                           {g.isPending
                             ? "⏳ Approval pending"
                             : g.latestMessage
@@ -1313,7 +1313,7 @@ export default function CommunityPage() {
 
                       {/* Active Indicator Pill */}
                       {isActive && (
-                        <div className="w-1.5 h-6 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)] flex-shrink-0" />
+                        <div className="w-1.5 h-6 rounded-full bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)] flex-shrink-0" />
                       )}
                     </div>
                   );
@@ -1324,25 +1324,25 @@ export default function CommunityPage() {
             {/* =========================================================================
                 COLUMN 2: MAIN CHAT STAGE (Center Box)
                 ========================================================================= */}
-            <section className="flex-1 flex flex-col min-w-0 min-h-0 bg-slate-950/20 backdrop-blur-xs relative">
+            <section className="flex-1 flex flex-col min-w-0 min-h-0 bg-background/40 dark:bg-slate-950/20 backdrop-blur-xs relative">
               {activeGroup ? (
                 <>
                   {/* Chat Stage Header Bar */}
-                  <div className="py-2.5 px-4 flex items-center justify-between border-b border-white/10 bg-slate-950/40 backdrop-blur-md flex-shrink-0">
+                  <div className="py-2.5 px-4 flex items-center justify-between border-b border-border dark:border-white/10 bg-card/50 dark:bg-slate-950/40 backdrop-blur-md flex-shrink-0">
                     {/* Room Identity Left */}
                     <div
                       onClick={() => setShowRightPanel((prev) => !prev)}
                       className="flex items-center gap-2.5 min-w-0 cursor-pointer select-none group"
                       title="Click to toggle room details"
                     >
-                      <div className="w-9 h-9 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-lg flex-shrink-0 shadow-inner group-hover:scale-105 transition-transform">
+                      <div className="w-9 h-9 rounded-full bg-muted dark:bg-slate-900 border border-border dark:border-white/10 flex items-center justify-center text-lg flex-shrink-0 shadow-inner group-hover:scale-105 transition-transform">
                         {activeGroup.avatarEmoji || "💬"}
                       </div>
                       <div className="min-w-0">
-                        <h2 className="text-sm font-bold text-white truncate group-hover:text-emerald-300 transition-colors">
+                        <h2 className="text-sm font-bold text-foreground dark:text-white truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
                           {activeGroup.groupName}
                         </h2>
-                        <p className="text-[11px] text-slate-400 truncate">
+                        <p className="text-[11px] text-muted-foreground dark:text-slate-400 truncate">
                           {members?.length || activeGroup.memberCount} members • {activeGroup.topic}
                         </p>
                       </div>
@@ -1351,15 +1351,15 @@ export default function CommunityPage() {
 
                   {/* Crisis Guidance Banner */}
                   {crisisAlert && (
-                    <div className="p-3 bg-rose-500/15 border-b border-rose-500/30 text-xs flex items-center justify-between gap-3 text-rose-200 backdrop-blur-md">
+                    <div className="p-3 bg-rose-500/15 border-b border-rose-500/30 text-xs flex items-center justify-between gap-3 text-rose-700 dark:text-rose-200 backdrop-blur-md">
                       <div className="flex items-center gap-2">
-                        <AlertTriangle className="w-4 h-4 flex-shrink-0 text-rose-400" />
+                        <AlertTriangle className="w-4 h-4 flex-shrink-0 text-rose-600 dark:text-rose-400" />
                         <span>{crisisAlert}</span>
                       </div>
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-6 px-2 text-xs text-rose-200 hover:bg-rose-500/30"
+                        className="h-6 px-2 text-xs text-rose-700 dark:text-rose-200 hover:bg-rose-500/20"
                         onClick={() => setCrisisAlert(null)}
                       >
                         Dismiss
@@ -1370,12 +1370,12 @@ export default function CommunityPage() {
                   {/* Room State Handling */}
                   {activeGroup.isPending ? (
                     <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-4">
-                      <div className="w-16 h-16 rounded-3xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center shadow-lg">
+                      <div className="w-16 h-16 rounded-3xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 flex items-center justify-center shadow-lg">
                         <Clock className="w-8 h-8 animate-pulse" />
                       </div>
                       <div className="max-w-md space-y-1.5">
-                        <h3 className="text-base font-bold text-white">Membership Request Under Review</h3>
-                        <p className="text-xs text-slate-400 leading-relaxed">
+                        <h3 className="text-base font-bold text-foreground dark:text-white">Membership Request Under Review</h3>
+                        <p className="text-xs text-muted-foreground dark:text-slate-400 leading-relaxed">
                           This support room is protected and requires administrator approval before new members can enter. Your request has been queued for moderation.
                         </p>
                       </div>
@@ -1384,7 +1384,7 @@ export default function CommunityPage() {
                           variant="outline"
                           size="sm"
                           onClick={() => setViewMode("directory")}
-                          className="text-xs rounded-full border-white/15 bg-white/5 hover:bg-white/10 text-white"
+                          className="text-xs rounded-full border-border dark:border-white/15 bg-card dark:bg-white/5 hover:bg-accent dark:hover:bg-white/10 text-foreground dark:text-white"
                         >
                           Explore Other Groups
                         </Button>
@@ -1392,7 +1392,7 @@ export default function CommunityPage() {
                           variant="ghost"
                           size="sm"
                           onClick={() => leaveGroupMutation.mutate(activeGroup.id)}
-                          className="text-xs text-rose-400 hover:bg-rose-500/10 rounded-full"
+                          className="text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 rounded-full"
                         >
                           Cancel Request
                         </Button>
@@ -1400,12 +1400,12 @@ export default function CommunityPage() {
                     </div>
                   ) : !activeGroup.isMember ? (
                     <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-4">
-                      <div className="w-16 h-16 rounded-3xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-3xl shadow-lg">
+                      <div className="w-16 h-16 rounded-3xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-3xl shadow-lg">
                         {activeGroup.avatarEmoji || "💬"}
                       </div>
                       <div className="max-w-md space-y-1.5">
-                        <h3 className="text-base font-bold text-white">Join #{activeGroup.groupName}</h3>
-                        <p className="text-xs text-slate-400 leading-relaxed">
+                        <h3 className="text-base font-bold text-foreground dark:text-white">Join #{activeGroup.groupName}</h3>
+                        <p className="text-xs text-muted-foreground dark:text-slate-400 leading-relaxed">
                           {activeGroup.description || "Join this room to participate in safe, anonymous peer conversations."}
                         </p>
                       </div>
@@ -1420,7 +1420,7 @@ export default function CommunityPage() {
                           }
                         }}
                         disabled={joinGroupMutation.isPending}
-                        className="text-xs px-6 h-9 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold shadow-lg shadow-emerald-500/20"
+                        className="text-xs px-6 h-9 rounded-full bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white font-semibold shadow-lg shadow-emerald-500/20"
                       >
                         {activeGroup.isInviteOnly
                           ? "Enter Invite Code to Join"
@@ -1438,8 +1438,8 @@ export default function CommunityPage() {
                       >
                         {/* Centered Date / Safe Space Divider Pill */}
                         <div className="flex justify-center my-2">
-                          <div className="px-4 py-1 rounded-full bg-slate-900/90 border border-white/10 text-[10px] font-semibold text-slate-400 uppercase tracking-widest flex items-center gap-2 shadow-sm">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                          <div className="px-4 py-1 rounded-full bg-muted/90 dark:bg-slate-900/90 border border-border dark:border-white/10 text-[10px] font-semibold text-muted-foreground dark:text-slate-400 uppercase tracking-widest flex items-center gap-2 shadow-sm">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
                             <span>Confidential Peer Sanctuary</span>
                             <span className="opacity-40">•</span>
                             <span>{new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span>
@@ -1447,7 +1447,7 @@ export default function CommunityPage() {
                         </div>
 
                         {loadingMessages ? (
-                          <div className="flex items-center justify-center py-16 text-xs text-slate-400">
+                          <div className="flex items-center justify-center py-16 text-xs text-muted-foreground dark:text-slate-400">
                             Loading secure messages...
                           </div>
                         ) : messages && messages.length > 0 ? (
@@ -1455,10 +1455,10 @@ export default function CommunityPage() {
                             if (msg.messageType === "system") {
                               return (
                                 <div key={msg.id} className="flex justify-center my-3 animate-in fade-in-50">
-                                  <div className="px-4 py-1.5 rounded-full bg-slate-900/80 border border-white/10 text-[11px] text-slate-300 flex items-center gap-2 shadow-xs">
-                                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                                  <div className="px-4 py-1.5 rounded-full bg-muted/80 dark:bg-slate-900/80 border border-border dark:border-white/10 text-[11px] text-foreground/85 dark:text-slate-300 flex items-center gap-2 shadow-xs">
+                                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                                     <span>{msg.messageText}</span>
-                                    <span className="text-[10px] text-slate-500 border-l border-white/10 pl-2">
+                                    <span className="text-[10px] text-muted-foreground dark:text-slate-500 border-l border-border dark:border-white/10 pl-2">
                                       {new Date(msg.createdAt).toLocaleTimeString([], {
                                         hour: "2-digit",
                                         minute: "2-digit",
@@ -1483,7 +1483,7 @@ export default function CommunityPage() {
                                 {/* Left Avatar for Peer Messages */}
                                 {!isMe && (
                                   <div
-                                    className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold border border-white/10 flex-shrink-0 shadow-sm ${colorStyle.bg} ${colorStyle.text}`}
+                                    className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold border border-border dark:border-white/10 flex-shrink-0 shadow-sm ${colorStyle.bg} ${colorStyle.text}`}
                                     title={msg.anonymousName}
                                   >
                                     {msg.anonymousName.charAt(0)}
@@ -1494,8 +1494,8 @@ export default function CommunityPage() {
                                 <div
                                   className={`relative max-w-[80%] sm:max-w-[70%] rounded-2xl px-4 py-3 text-xs shadow-md space-y-1.5 transition-all ${
                                     isMe
-                                      ? "bg-gradient-to-br from-emerald-600/90 to-teal-700/90 text-white border border-emerald-400/30 rounded-br-xs"
-                                      : "bg-slate-900/85 border border-white/10 text-slate-100 rounded-bl-xs"
+                                      ? "bg-gradient-to-br from-emerald-600/95 to-teal-700/95 text-white border border-emerald-400/30 rounded-br-xs"
+                                      : "bg-card dark:bg-slate-900/85 border border-border dark:border-white/10 text-foreground dark:text-slate-100 rounded-bl-xs"
                                   }`}
                                 >
                                   {/* Peer Header Row */}
@@ -1505,11 +1505,11 @@ export default function CommunityPage() {
                                         {msg.anonymousName}
                                       </span>
                                       {senderMember?.isCreator ? (
-                                        <span className="text-[9px] px-1.5 py-0.2 rounded-full font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-0.5">
+                                        <span className="text-[9px] px-1.5 py-0.2 rounded-full font-semibold bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex items-center gap-0.5">
                                           <Crown className="w-2 h-2" /> Creator
                                         </span>
                                       ) : senderMember?.role === "admin" ? (
-                                        <span className="text-[9px] px-1.5 py-0.2 rounded-full font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-0.5">
+                                        <span className="text-[9px] px-1.5 py-0.2 rounded-full font-semibold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-0.5">
                                           <ShieldCheck className="w-2 h-2" /> Admin
                                         </span>
                                       ) : null}
@@ -1522,7 +1522,7 @@ export default function CommunityPage() {
                                       className={`p-2 rounded-xl text-[11px] border-l-2 mb-1.5 ${
                                         isMe
                                           ? "bg-white/15 border-white/60 text-white/95"
-                                          : "bg-slate-950/60 border-emerald-400/60 text-slate-300"
+                                          : "bg-muted/80 dark:bg-slate-950/60 border-emerald-500/60 text-muted-foreground dark:text-slate-300"
                                       }`}
                                     >
                                       <span className="font-semibold block truncate">
@@ -1538,7 +1538,7 @@ export default function CommunityPage() {
                                   {/* Timestamp & Delivery Status */}
                                   <div
                                     className={`flex items-center justify-end gap-1 text-[10px] pt-0.5 ${
-                                      isMe ? "text-white/80" : "text-slate-400"
+                                      isMe ? "text-white/80" : "text-muted-foreground dark:text-slate-400"
                                     }`}
                                   >
                                     <span>
@@ -1547,7 +1547,7 @@ export default function CommunityPage() {
                                         minute: "2-digit",
                                       })}
                                     </span>
-                                    {isMe && <CheckCheck className="w-3 h-3 text-emerald-300" />}
+                                    {isMe && <CheckCheck className="w-3 h-3 text-emerald-200 dark:text-emerald-300" />}
                                   </div>
                                 </div>
 
@@ -1570,7 +1570,7 @@ export default function CommunityPage() {
                                   <button
                                     type="button"
                                     onClick={() => setReplyingTo(msg)}
-                                    className="p-1.5 rounded-full bg-slate-900/80 border border-white/10 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors"
+                                    className="p-1.5 rounded-full bg-card dark:bg-slate-900/80 border border-border dark:border-white/10 hover:bg-accent dark:hover:bg-slate-800 text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white transition-colors"
                                     title="Reply to message"
                                   >
                                     <Reply className="w-3 h-3" />
@@ -1582,10 +1582,10 @@ export default function CommunityPage() {
                                         <button
                                           type="button"
                                           onClick={() => setMemberToPromote(senderMember)}
-                                          className="p-1.5 rounded-full bg-slate-900/80 border border-white/10 hover:bg-amber-500/20 text-slate-400 hover:text-amber-300 transition-colors"
+                                          className="p-1.5 rounded-full bg-card dark:bg-slate-900/80 border border-border dark:border-white/10 hover:bg-amber-500/20 text-muted-foreground hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-300 transition-colors"
                                           title={`Promote ${senderMember.anonymousName} to Admin`}
                                         >
-                                          <Crown className="w-3 h-3 text-amber-400" />
+                                          <Crown className="w-3 h-3 text-amber-500 dark:text-amber-400" />
                                         </button>
                                       )}
 
@@ -1593,10 +1593,10 @@ export default function CommunityPage() {
                                         <button
                                           type="button"
                                           onClick={() => setMemberToKick(senderMember)}
-                                          className="p-1.5 rounded-full bg-slate-900/80 border border-white/10 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 transition-colors"
+                                          className="p-1.5 rounded-full bg-card dark:bg-slate-900/80 border border-border dark:border-white/10 hover:bg-rose-500/20 text-muted-foreground hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 transition-colors"
                                           title={`Kick ${senderMember.anonymousName}`}
                                         >
-                                          <UserX className="w-3 h-3 text-rose-400" />
+                                          <UserX className="w-3 h-3 text-rose-500 dark:text-rose-400" />
                                         </button>
                                       )}
                                     </>
@@ -1606,10 +1606,10 @@ export default function CommunityPage() {
                             );
                           })
                         ) : (
-                          <div className="text-center py-20 text-slate-400 text-xs space-y-2">
-                            <MessageSquare className="w-10 h-10 mx-auto opacity-30 text-emerald-400" />
-                            <p className="text-sm font-semibold text-slate-300">Quiet room so far</p>
-                            <p className="text-xs text-slate-500 max-w-xs mx-auto">
+                          <div className="text-center py-20 text-muted-foreground dark:text-slate-400 text-xs space-y-2">
+                            <MessageSquare className="w-10 h-10 mx-auto opacity-30 text-emerald-500 dark:text-emerald-400" />
+                            <p className="text-sm font-semibold text-foreground/80 dark:text-slate-300">Quiet room so far</p>
+                            <p className="text-xs text-muted-foreground dark:text-slate-500 max-w-xs mx-auto">
                               Be the first to share an anonymous message, question, or gentle check-in.
                             </p>
                           </div>
@@ -1618,20 +1618,20 @@ export default function CommunityPage() {
                       </div>
 
                       {/* Floating Bottom Chat Dock (Matching reference design) */}
-                      <div className="p-4 border-t border-white/10 bg-slate-950/70 backdrop-blur-xl flex-shrink-0 space-y-2.5">
+                      <div className="p-4 border-t border-border dark:border-white/10 bg-card/70 dark:bg-slate-950/70 backdrop-blur-xl flex-shrink-0 space-y-2.5">
                         {/* Replying banner */}
                         {replyingTo && (
-                          <div className="flex items-center justify-between p-2 rounded-xl bg-slate-900/90 border border-white/10 text-xs text-slate-300 shadow-sm animate-in fade-in-50">
+                          <div className="flex items-center justify-between p-2 rounded-xl bg-muted/80 dark:bg-slate-900/90 border border-border dark:border-white/10 text-xs text-foreground/90 dark:text-slate-300 shadow-sm animate-in fade-in-50">
                             <div className="flex items-center gap-2 truncate">
-                              <Reply className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                              <Reply className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
                               <span className="truncate">
-                                Replying to <strong className="text-white">{replyingTo.anonymousName}</strong>: &ldquo;{replyingTo.messageText}&rdquo;
+                                Replying to <strong className="text-foreground dark:text-white">{replyingTo.anonymousName}</strong>: &ldquo;{replyingTo.messageText}&rdquo;
                               </span>
                             </div>
                             <button
                               type="button"
                               onClick={() => setReplyingTo(null)}
-                              className="p-1 hover:bg-white/10 rounded-full text-slate-400 hover:text-white"
+                              className="p-1 hover:bg-accent dark:hover:bg-white/10 rounded-full text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
@@ -1640,15 +1640,15 @@ export default function CommunityPage() {
 
                         {/* Quick Supportive Reactions Strip */}
                         <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-sm scrollbar-none">
-                          <span className="text-[10px] uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1 font-semibold">
-                            <Smile className="w-3 h-3 text-emerald-400" /> Support:
+                          <span className="text-[10px] uppercase tracking-wider text-muted-foreground dark:text-slate-400 mr-1 flex items-center gap-1 font-semibold">
+                            <Smile className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> Support:
                           </span>
                           {SUPPORTIVE_EMOJIS.map((emoji) => (
                             <button
                               key={emoji}
                               type="button"
                               onClick={() => setInputText((prev) => `${prev} ${emoji}`.trim())}
-                              className="px-2 py-0.5 rounded-lg bg-slate-900/60 hover:bg-white/10 border border-white/5 transition-transform active:scale-90 text-sm"
+                              className="px-2 py-0.5 rounded-lg bg-muted/70 dark:bg-slate-900/60 hover:bg-accent dark:hover:bg-white/10 border border-border dark:border-white/5 transition-transform active:scale-90 text-sm"
                             >
                               {emoji}
                             </button>
@@ -1658,17 +1658,17 @@ export default function CommunityPage() {
                         {/* Elevated Capsule Dock */}
                         <form
                           onSubmit={handleSendMessage}
-                          className="flex items-center gap-2 p-1.5 rounded-2xl bg-slate-900/90 border border-white/15 shadow-xl shadow-black/40"
+                          className="flex items-center gap-2 p-1.5 rounded-2xl bg-background/80 dark:bg-slate-900/90 border border-border dark:border-white/15 shadow-md dark:shadow-xl dark:shadow-black/40"
                         >
-                          <div className="pl-2 pr-1 text-slate-400">
-                            <MessageCircle className="w-4 h-4 text-emerald-400" />
+                          <div className="pl-2 pr-1 text-muted-foreground dark:text-slate-400">
+                            <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                           </div>
                           <Input
                             value={inputText}
                             onChange={(e) => setInputText(e.target.value)}
                             onKeyDown={handleKeyDown}
                             placeholder={`Message #${activeGroup.groupName}...`}
-                            className="flex-1 h-9 text-xs bg-transparent border-0 focus-visible:ring-0 focus-visible:outline-none text-white placeholder:text-slate-500 shadow-none"
+                            className="flex-1 h-9 text-xs bg-transparent border-0 focus-visible:ring-0 focus-visible:outline-none text-foreground dark:text-white placeholder:text-muted-foreground dark:placeholder:text-slate-500 shadow-none"
                             disabled={sendMessageMutation.isPending}
                           />
                           <Button
@@ -1686,7 +1686,7 @@ export default function CommunityPage() {
                   )}
                 </>
               ) : (
-                <div className="flex-1 flex items-center justify-center text-xs text-slate-400">
+                <div className="flex-1 flex items-center justify-center text-xs text-muted-foreground dark:text-slate-400">
                   Select a chat group to start messaging.
                 </div>
               )}
@@ -1696,17 +1696,17 @@ export default function CommunityPage() {
                 COLUMN 3: ROOM DETAILS & ACTIVE MEMBERS (Profile / Details Panel)
                 ========================================================================= */}
             {activeGroup && showRightPanel && (
-              <aside className="w-72 xl:w-80 border-l border-white/10 flex flex-col bg-slate-950/40 backdrop-blur-xl flex-shrink-0 min-h-0 animate-in fade-in duration-200">
-                <div className="p-3.5 border-b border-white/10 flex items-center justify-between flex-shrink-0">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-                    <Info className="w-3.5 h-3.5 text-emerald-400" />
+              <aside className="w-72 xl:w-80 border-l border-border dark:border-white/10 flex flex-col bg-muted/30 dark:bg-slate-950/40 backdrop-blur-xl flex-shrink-0 min-h-0 animate-in fade-in duration-200">
+                <div className="p-3.5 border-b border-border dark:border-white/10 flex items-center justify-between flex-shrink-0">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-foreground/85 dark:text-slate-300 flex items-center gap-2">
+                    <Info className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     <span>Room Details</span>
                   </h3>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setShowRightPanel(false)}
-                    className="h-7 w-7 p-0 rounded-full hover:bg-white/10 text-slate-400"
+                    className="h-7 w-7 p-0 rounded-full hover:bg-accent dark:hover:bg-white/10 text-muted-foreground dark:text-slate-400"
                     title="Collapse details"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -1715,28 +1715,28 @@ export default function CommunityPage() {
 
                 <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-5 scrollbar-thin scrollbar-thumb-white/10">
                   {/* Room Profile Card */}
-                  <div className="text-center p-4 rounded-2xl bg-slate-900/70 border border-white/10 shadow-inner space-y-2.5">
+                  <div className="text-center p-4 rounded-2xl bg-card/80 dark:bg-slate-900/70 border border-border dark:border-white/10 shadow-inner space-y-2.5">
                     <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-500/20 to-teal-500/30 border border-emerald-500/30 mx-auto flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(16,185,129,0.2)]">
                       {activeGroup.avatarEmoji || "💬"}
                     </div>
                     <div>
-                      <h4 className="font-bold text-sm text-white">{activeGroup.groupName}</h4>
-                      <p className="text-[11px] text-emerald-400 font-medium mt-0.5">{activeGroup.topic}</p>
+                      <h4 className="font-bold text-sm text-foreground dark:text-white">{activeGroup.groupName}</h4>
+                      <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">{activeGroup.topic}</p>
                     </div>
                     <div className="flex items-center justify-center gap-1.5 flex-wrap">
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 border border-white/10 text-[10px] text-slate-400">
-                        <Lock className="w-3 h-3 text-emerald-400" />
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted/80 dark:bg-slate-950/80 border border-border dark:border-white/10 text-[10px] text-muted-foreground dark:text-slate-400">
+                        <Lock className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                         <span>Anonymous</span>
                       </div>
                       {activeGroup.isHidden && (
-                        <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-500/30 text-[10px] text-purple-300">
-                          <EyeOff className="w-3 h-3 text-purple-400" />
+                        <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-purple-500/15 dark:bg-purple-500/20 border border-purple-500/30 text-[10px] text-purple-700 dark:text-purple-300">
+                          <EyeOff className="w-3 h-3 text-purple-600 dark:text-purple-400" />
                           <span>Hidden Room</span>
                         </div>
                       )}
                       {activeGroup.isInviteOnly && (
-                        <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-[10px] text-indigo-300">
-                          <Key className="w-3 h-3 text-indigo-400" />
+                        <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-500/15 dark:bg-indigo-500/20 border border-indigo-500/30 text-[10px] text-indigo-700 dark:text-indigo-300">
+                          <Key className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
                           <span>Invite Only</span>
                         </div>
                       )}
@@ -1745,7 +1745,7 @@ export default function CommunityPage() {
 
                   {/* Action Capsules Cluster (Members, Persona, Approvals, Settings, Leave) */}
                   <div className="space-y-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block px-0.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground dark:text-slate-400 block px-0.5">
                       Room Controls & Actions
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
@@ -1753,12 +1753,12 @@ export default function CommunityPage() {
                       <button
                         type="button"
                         onClick={() => setIsMembersDialogOpen(true)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-white/10 text-slate-200 hover:text-white transition-all text-xs font-medium shadow-sm hover:border-emerald-500/30"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card dark:bg-slate-900/90 hover:bg-accent dark:hover:bg-slate-800 border border-border dark:border-white/10 text-foreground dark:text-slate-200 dark:hover:text-white transition-all text-xs font-medium shadow-sm hover:border-emerald-500/30"
                         title="View active room members"
                       >
-                        <Users className="w-3.5 h-3.5 text-emerald-400" />
+                        <Users className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                         <span>Members</span>
-                        <span className="px-1.5 py-0.2 rounded-full bg-white/10 text-[10px] font-bold text-slate-300">
+                        <span className="px-1.5 py-0.2 rounded-full bg-muted dark:bg-white/10 text-[10px] font-bold text-foreground/80 dark:text-slate-300">
                           {members?.length || activeGroup.memberCount}
                         </span>
                       </button>
@@ -1768,10 +1768,10 @@ export default function CommunityPage() {
                         <button
                           type="button"
                           onClick={handleOpenProfileModal}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-white/10 text-slate-200 hover:text-white transition-all text-xs font-medium shadow-sm hover:border-indigo-500/30"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card dark:bg-slate-900/90 hover:bg-accent dark:hover:bg-slate-800 border border-border dark:border-white/10 text-foreground dark:text-slate-200 dark:hover:text-white transition-all text-xs font-medium shadow-sm hover:border-indigo-500/30"
                           title="Customize your anonymous persona"
                         >
-                          <UserCheck className="w-3.5 h-3.5 text-indigo-400" />
+                          <UserCheck className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                           <span>Persona</span>
                         </button>
                       )}
@@ -1781,10 +1781,10 @@ export default function CommunityPage() {
                         <button
                           type="button"
                           onClick={() => setIsPendingRequestsDialogOpen(true)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-white/10 text-slate-200 hover:text-white transition-all text-xs font-medium shadow-sm"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card dark:bg-slate-900/90 hover:bg-accent dark:hover:bg-slate-800 border border-border dark:border-white/10 text-foreground dark:text-slate-200 dark:hover:text-white transition-all text-xs font-medium shadow-sm"
                           title="Review pending member requests"
                         >
-                          <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
+                          <ShieldAlert className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
                           <span>Approvals</span>
                           {activeGroup.pendingRequestsCount > 0 && (
                             <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold animate-pulse">
@@ -1799,10 +1799,10 @@ export default function CommunityPage() {
                         <button
                           type="button"
                           onClick={handleOpenGroupSettings}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-white/10 text-slate-200 hover:text-white transition-all text-xs font-medium shadow-sm hover:border-slate-400/40"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card dark:bg-slate-900/90 hover:bg-accent dark:hover:bg-slate-800 border border-border dark:border-white/10 text-foreground dark:text-slate-200 dark:hover:text-white transition-all text-xs font-medium shadow-sm hover:border-slate-400/40"
                           title="Configure room visibility & settings"
                         >
-                          <Settings className="w-3.5 h-3.5 text-slate-400" />
+                          <Settings className="w-3.5 h-3.5 text-muted-foreground dark:text-slate-400" />
                           <span>Settings</span>
                         </button>
                       )}
@@ -1812,10 +1812,10 @@ export default function CommunityPage() {
                         <button
                           type="button"
                           onClick={() => setIsLeaveGroupDialogOpen(true)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-rose-500/20 border border-white/10 text-slate-400 hover:text-rose-300 transition-all text-xs font-medium shadow-sm hover:border-rose-500/30"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card dark:bg-slate-900/90 hover:bg-rose-500/15 dark:hover:bg-rose-500/20 border border-border dark:border-white/10 text-muted-foreground hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-300 transition-all text-xs font-medium shadow-sm hover:border-rose-500/30"
                           title="Leave this group"
                         >
-                          <LogOut className="w-3.5 h-3.5 text-rose-400" />
+                          <LogOut className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400" />
                           <span>Leave</span>
                         </button>
                       )}
@@ -1824,31 +1824,31 @@ export default function CommunityPage() {
 
                   {/* Private Invite Link & Access Code Card */}
                   {activeGroup.inviteCode && (
-                    <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-2.5">
+                    <div className="p-3.5 rounded-2xl bg-card/80 dark:bg-slate-900/70 border border-border dark:border-white/10 space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                          <Key className="w-3 h-3 text-amber-400" /> Invite Access Code
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground dark:text-slate-400 flex items-center gap-1.5">
+                          <Key className="w-3 h-3 text-amber-500 dark:text-amber-400" /> Invite Access Code
                         </span>
                         {activeGroup.isGroupAdmin && (
                           <button
                             type="button"
                             onClick={() => setIsRegenerateCodeOpen(true)}
-                            className="text-[10px] text-slate-400 hover:text-amber-300 transition-colors"
+                            className="text-[10px] text-muted-foreground dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-300 transition-colors"
                             title="Regenerate invite code"
                           >
                             Reset Code
                           </button>
                         )}
                       </div>
-                      <div className="p-2 rounded-xl bg-slate-950/80 border border-white/10 flex items-center justify-between gap-2">
-                        <code className="font-mono text-xs font-bold text-amber-300 tracking-wider">
+                      <div className="p-2 rounded-xl bg-muted/80 dark:bg-slate-950/80 border border-border dark:border-white/10 flex items-center justify-between gap-2">
+                        <code className="font-mono text-xs font-bold text-amber-700 dark:text-amber-300 tracking-wider">
                           {activeGroup.inviteCode}
                         </code>
                         <div className="flex items-center gap-1">
                           <button
                             type="button"
                             onClick={() => handleCopyInviteCode(activeGroup.inviteCode!)}
-                            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+                            className="p-1.5 rounded-lg hover:bg-accent dark:hover:bg-white/10 text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white transition-colors"
                             title="Copy invite code"
                           >
                             <Copy className="w-3.5 h-3.5" />
@@ -1856,14 +1856,14 @@ export default function CommunityPage() {
                           <button
                             type="button"
                             onClick={() => handleCopyInviteLink(activeGroup.inviteCode!)}
-                            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+                            className="p-1.5 rounded-lg hover:bg-accent dark:hover:bg-white/10 text-muted-foreground hover:text-foreground dark:text-slate-400 dark:hover:text-white transition-colors"
                             title="Copy invite link"
                           >
                             <Share2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
                       </div>
-                      <p className="text-[10px] text-slate-400 leading-relaxed">
+                      <p className="text-[10px] text-muted-foreground dark:text-slate-400 leading-relaxed">
                         {activeGroup.isHidden
                           ? "This room is hidden from the directory. Peers can only discover and join using this invite code."
                           : activeGroup.isInviteOnly
@@ -1876,13 +1876,13 @@ export default function CommunityPage() {
                   {/* Connected Peers Stack */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground dark:text-slate-400">
                         Peers Connected ({members?.length || activeGroup.memberCount})
                       </span>
                       <button
                         type="button"
                         onClick={() => setIsMembersDialogOpen(true)}
-                        className="text-[10px] text-emerald-400 hover:underline"
+                        className="text-[10px] text-emerald-600 dark:text-emerald-400 hover:underline"
                       >
                         View All
                       </button>
@@ -1894,7 +1894,7 @@ export default function CommunityPage() {
                         return (
                           <div
                             key={m.id}
-                            className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold border border-white/10 ${style.bg} ${style.text}`}
+                            className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold border border-border dark:border-white/10 ${style.bg} ${style.text}`}
                             title={`${m.anonymousName} (${m.role})`}
                           >
                             {m.anonymousName.charAt(0)}
@@ -1902,7 +1902,7 @@ export default function CommunityPage() {
                         );
                       })}
                       {(members?.length || 0) > 8 && (
-                        <div className="w-8 h-8 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-[10px] font-bold text-slate-400">
+                        <div className="w-8 h-8 rounded-full bg-muted dark:bg-slate-900 border border-border dark:border-white/10 flex items-center justify-center text-[10px] font-bold text-muted-foreground dark:text-slate-400">
                           +{(members?.length || 0) - 8}
                         </div>
                       )}
@@ -1910,39 +1910,39 @@ export default function CommunityPage() {
                   </div>
 
                   {/* Room Topic & Description Card */}
-                  <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-white/10 space-y-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  <div className="p-3.5 rounded-2xl bg-card/80 dark:bg-slate-900/70 border border-border dark:border-white/10 space-y-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground dark:text-slate-400 block">
                       Community Objective
                     </span>
-                    <p className="text-xs text-slate-300 leading-relaxed italic">
+                    <p className="text-xs text-foreground/85 dark:text-slate-300 leading-relaxed italic">
                       &ldquo;{activeGroup.description || "A safe haven to chat with peers, share coping strategies, and heal together."}&rdquo;
                     </p>
                   </div>
 
                   {/* Safe Space Safeguards */}
-                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-950/40 to-slate-950/80 border border-indigo-500/20 space-y-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-500/10 to-card dark:from-indigo-950/40 dark:to-slate-950/80 border border-indigo-500/20 space-y-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
                       <ShieldCheck className="w-3.5 h-3.5" /> Peer Space Safeguards
                     </span>
-                    <ul className="text-[11px] text-slate-400 space-y-1.5 leading-normal">
+                    <ul className="text-[11px] text-muted-foreground dark:text-slate-400 space-y-1.5 leading-normal">
                       <li className="flex items-start gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
                         <span>Real-time AI toxicity & crisis moderation</span>
                       </li>
                       <li className="flex items-start gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
                         <span>No personal identifying records revealed</span>
                       </li>
                       <li className="flex items-start gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
                         <span>Supportive peer dialogue only</span>
                       </li>
                     </ul>
                   </div>
 
                   {/* Other Available Rooms (matching bottom "Groups" in reference image) */}
-                  <div className="space-y-2 pt-2 border-t border-white/10">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  <div className="space-y-2 pt-2 border-t border-border dark:border-white/10">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground dark:text-slate-400 block">
                       Other Rooms
                     </span>
                     <div className="space-y-1.5">
@@ -1956,16 +1956,16 @@ export default function CommunityPage() {
                               setSelectedGroupId(g.id);
                               setReplyingTo(null);
                             }}
-                            className="p-2.5 rounded-xl bg-slate-900/50 hover:bg-white/10 border border-white/5 flex items-center justify-between cursor-pointer transition-colors"
+                            className="p-2.5 rounded-xl bg-card/70 dark:bg-slate-900/50 hover:bg-accent dark:hover:bg-white/10 border border-border dark:border-white/5 flex items-center justify-between cursor-pointer transition-colors"
                           >
                             <div className="flex items-center gap-2 truncate">
                               <span className="text-base">{g.avatarEmoji || "💬"}</span>
                               <div className="truncate">
-                                <p className="text-xs font-semibold text-slate-200 truncate">{g.groupName}</p>
-                                <p className="text-[10px] text-slate-400 truncate">{g.topic}</p>
+                                <p className="text-xs font-semibold text-foreground dark:text-slate-200 truncate">{g.groupName}</p>
+                                <p className="text-[10px] text-muted-foreground dark:text-slate-400 truncate">{g.topic}</p>
                               </div>
                             </div>
-                            <ArrowRight className="w-3 h-3 text-slate-400 flex-shrink-0" />
+                            <ArrowRight className="w-3 h-3 text-muted-foreground dark:text-slate-400 flex-shrink-0" />
                           </div>
                         ))}
                     </div>

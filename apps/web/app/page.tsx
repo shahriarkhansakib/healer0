@@ -4,13 +4,42 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { ArrowRight, Brain, Heart, Shield, Users } from "lucide-react";
-import { Topbar } from "@/components/layout/topbar";
+import { ArrowRight, Heart, Shield, Users } from "lucide-react";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { HealerLogo } from "@/components/layout/healer-logo";
+import { useSession } from "@/lib/auth-client";
 
 const words = ["Peace", "Clarity", "Support", "Healing", "Connection"];
 
+function getUserRole(user: unknown): string | undefined {
+  if (typeof user === "object" && user !== null && "role" in user) {
+    const role = (user as { role?: unknown }).role;
+    return typeof role === "string" ? role : undefined;
+  }
+  return undefined;
+}
+
+function getDashboardPath(role?: string): string {
+  switch (role) {
+    case "super_admin":
+      return "/super-admin";
+    case "admin":
+      return "/admin";
+    case "doctor":
+      return "/doctor";
+    case "researcher":
+      return "/researcher";
+    default:
+      return "/patient";
+  }
+}
+
 export default function LandingPage() {
   const [index, setIndex] = useState(0);
+  const { data: session } = useSession();
+
+  const isSignedIn = Boolean(session?.user);
+  const dashboardHref = getDashboardPath(getUserRole(session?.user));
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -27,19 +56,31 @@ export default function LandingPage() {
 
       {/* Navigation */}
       <header className="absolute top-0 w-full z-50 px-4 sm:px-6 lg:px-12 py-4 sm:py-6 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <Brain className="w-7 h-7 sm:w-8 sm:h-8 text-primary shrink-0" />
-          <span className="text-lg sm:text-xl font-bold tracking-tight">Healer</span>
-        </div>
-        <nav className="flex items-center gap-3 sm:gap-4">
-          <Link href="/sign-in" className="text-xs sm:text-sm font-medium hover:text-primary transition-colors">
-            Log In
-          </Link>
-          <Link href="/sign-up">
-            <Button className="rounded-full shadow-lg shadow-primary/20 h-9 sm:h-10 px-4 sm:px-6 text-xs sm:text-sm font-semibold cursor-pointer">
-              Get Started
-            </Button>
-          </Link>
+        <Link href="/" aria-label="Healer home" className="flex items-center hover:opacity-90 transition-opacity">
+          <HealerLogo size="md" />
+        </Link>
+        <nav className="flex items-center gap-2.5 sm:gap-4 min-h-9 sm:min-h-10">
+          <ThemeToggle />
+          {isSignedIn ? (
+            <Link href={dashboardHref}>
+              <Button className="rounded-full shadow-lg shadow-primary/20 h-9 sm:h-10 px-4 sm:px-6 text-xs sm:text-sm font-semibold gap-1.5 cursor-pointer">
+                <span className="hidden sm:inline">My Dashboard</span>
+                <span className="sm:hidden">Dashboard</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Button>
+            </Link>
+          ) : (
+            <>
+              <Link href="/sign-in" className="text-xs sm:text-sm font-medium hover:text-primary transition-colors">
+                Sign In
+              </Link>
+              <Link href="/sign-up">
+                <Button className="rounded-full shadow-lg shadow-primary/20 h-9 sm:h-10 px-4 sm:px-6 text-xs sm:text-sm font-semibold cursor-pointer">
+                  Get Started
+                </Button>
+              </Link>
+            </>
+          )}
         </nav>
       </header>
 
@@ -54,20 +95,22 @@ export default function LandingPage() {
             <span>Now open for clinical research groups</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tighter text-foreground leading-[1.15] mb-6 sm:mb-8">
-            Find your path to <br className="hidden md:block" />
-            <span className="relative inline-block w-[130px] sm:w-[220px] md:w-[320px] text-primary text-left">
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tighter text-foreground leading-[1.15] mb-6 sm:mb-8 flex flex-col items-center text-center">
+            <span>Find your path to</span>
+            <span className="relative flex justify-center w-full text-primary">
+              <span className="invisible select-none" aria-hidden="true">
+                Connection
+              </span>
               <motion.span
                 key={index}
                 initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                className="absolute left-0"
+                className="absolute inset-x-0 text-center"
               >
                 {words[index]}
               </motion.span>
-              &nbsp;
             </span>
           </h1>
 
@@ -75,17 +118,27 @@ export default function LandingPage() {
             A unified, secure, and profoundly human platform connecting patients, therapists, and clinical researchers in a safe digital space.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto">
-            <Link href="/sign-up" className="w-full sm:w-auto">
-              <Button size="lg" className="w-full sm:w-auto rounded-full shadow-xl shadow-primary/20 h-12 sm:h-14 px-6 sm:px-8 text-base sm:text-lg font-semibold gap-2 cursor-pointer">
-                Join the platform <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
-              </Button>
-            </Link>
-            <Link href="/sign-in" className="w-full sm:w-auto">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto rounded-full bg-background/80 backdrop-blur-md h-12 sm:h-14 px-6 sm:px-8 text-base sm:text-lg font-medium border-border/50 cursor-pointer">
-                Sign in to space
-              </Button>
-            </Link>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto min-h-12 sm:min-h-14">
+            {isSignedIn ? (
+              <Link href={dashboardHref} className="w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto rounded-full shadow-xl shadow-primary/20 h-12 sm:h-14 px-6 sm:px-8 text-base sm:text-lg font-semibold gap-2 cursor-pointer">
+                  My Dashboard <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                </Button>
+              </Link>
+            ) : (
+              <>
+                <Link href="/sign-up" className="w-full sm:w-auto">
+                  <Button size="lg" className="w-full sm:w-auto rounded-full shadow-xl shadow-primary/20 h-12 sm:h-14 px-6 sm:px-8 text-base sm:text-lg font-semibold gap-2 cursor-pointer">
+                    Get Started <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </Button>
+                </Link>
+                <Link href="/sign-in" className="w-full sm:w-auto">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto rounded-full bg-background/80 backdrop-blur-md h-12 sm:h-14 px-6 sm:px-8 text-base sm:text-lg font-medium border-border/50 cursor-pointer">
+                    Sign In
+                  </Button>
+                </Link>
+              </>
+            )}
           </div>
         </div>
 

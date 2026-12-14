@@ -1060,14 +1060,14 @@ export default function TherapyPage() {
         </div>
 
         {/* Hub Tabs & View Mode Switcher */}
-        <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-[#111c1d]/90 border border-white/[0.08] shadow-inner backdrop-blur-md shrink-0 max-w-full overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-muted/90 dark:bg-[#111c1d]/90 border border-border dark:border-white/[0.08] shadow-inner backdrop-blur-md shrink-0 max-w-full overflow-x-auto scrollbar-none">
           <button
             type="button"
             onClick={() => setActiveTab("programs")}
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
               activeTab === "programs"
                 ? "bg-teal-600 text-white shadow-xs"
-                : "text-zinc-400 hover:text-white hover:bg-white/[0.06]"
+                : "text-muted-foreground hover:text-foreground hover:bg-card/70 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.06]"
             }`}
           >
             <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -1076,7 +1076,7 @@ export default function TherapyPage() {
               className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold leading-none ${
                 activeTab === "programs"
                   ? "bg-white/20 text-white"
-                  : "bg-white/[0.08] text-zinc-400"
+                  : "bg-background/70 text-muted-foreground dark:bg-white/[0.08] dark:text-zinc-400"
               }`}
             >
               {programs?.length || 8}
@@ -1089,7 +1089,7 @@ export default function TherapyPage() {
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
               activeTab === "breathing"
                 ? "bg-teal-600 text-white shadow-xs"
-                : "text-zinc-400 hover:text-white hover:bg-white/[0.06]"
+                : "text-muted-foreground hover:text-foreground hover:bg-card/70 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.06]"
             }`}
           >
             <Wind className="w-3.5 h-3.5 shrink-0" />
@@ -1102,7 +1102,7 @@ export default function TherapyPage() {
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${
               activeTab === "soundscapes"
                 ? "bg-teal-600 text-white shadow-xs"
-                : "text-zinc-400 hover:text-white hover:bg-white/[0.06]"
+                : "text-muted-foreground hover:text-foreground hover:bg-card/70 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.06]"
             }`}
           >
             <Headphones className="w-3.5 h-3.5 shrink-0" />
@@ -1111,18 +1111,18 @@ export default function TherapyPage() {
 
           {activeTab === "programs" && (
             <>
-              <div className="h-4 w-px bg-white/10 mx-1 shrink-0" />
+              <div className="h-4 w-px bg-border dark:bg-white/10 mx-1 shrink-0" />
               <button
                 type="button"
                 onClick={() => setProgramDisplayMode((prev) => (prev === "grid" ? "orbital" : "grid"))}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer shrink-0 border ${
                   programDisplayMode === "orbital"
-                    ? "bg-teal-500/20 text-teal-300 border-teal-500/50 shadow-xs"
-                    : "border-white/10 text-zinc-400 hover:text-zinc-100 hover:border-white/20 hover:bg-white/[0.04]"
+                    ? "bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/40 shadow-xs"
+                    : "border-border text-muted-foreground hover:text-foreground hover:bg-card/70 dark:border-white/10 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-white/20 dark:hover:bg-white/[0.04]"
                 }`}
                 title={programDisplayMode === "grid" ? "Switch to Orbital Spotlight view" : "Switch to Default Grid view"}
               >
-                <Layers className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                <Layers className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
                 <span>{programDisplayMode === "grid" ? "Orbital View" : "Grid View"}</span>
               </button>
             </>
@@ -1152,7 +1152,7 @@ export default function TherapyPage() {
                       className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                         isSelected
                           ? "bg-teal-600 text-white font-semibold shadow-xs"
-                          : "bg-[#131f20] hover:bg-[#1a2d2f] text-zinc-400 hover:text-zinc-100 border border-teal-950/40"
+                          : "bg-card hover:bg-accent text-muted-foreground hover:text-foreground border border-border dark:bg-[#131f20] dark:hover:bg-[#1a2d2f] dark:text-zinc-400 dark:hover:text-zinc-100 dark:border-teal-950/40"
                       }`}
                     >
                       {cat}
@@ -1165,7 +1165,7 @@ export default function TherapyPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {loadingPrograms ? (
                   [1, 2, 3, 4, 5, 6].map((i) => (
-                    <div key={i} className="h-80 rounded-3xl bg-[#121c1d] border border-[#1c2d2f] animate-pulse" />
+                    <div key={i} className="h-80 rounded-3xl bg-card border border-border dark:bg-[#121c1d] dark:border-[#1c2d2f] animate-pulse" />
                   ))
                 ) : filteredPrograms && filteredPrograms.length > 0 ? (
                   filteredPrograms.map((prog) => {
@@ -1180,7 +1180,7 @@ export default function TherapyPage() {
                       <div
                         key={prog.id}
                         onClick={() => handleOpenProgram(prog)}
-                        className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#1c2d2f] bg-[#121c1d] shadow-xs hover:border-teal-500/50 hover:shadow-lg transition-all duration-200 cursor-pointer"
+                        className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card dark:border-[#1c2d2f] dark:bg-[#121c1d] shadow-xs hover:border-teal-500/50 hover:shadow-lg transition-all duration-200 cursor-pointer"
                       >
                         <div
                           className={`relative h-36 bg-linear-to-r ${gradientClass} p-5 flex items-center justify-between overflow-hidden select-none`}
@@ -1202,29 +1202,29 @@ export default function TherapyPage() {
                         <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                           <div className="space-y-2">
                             <div className="flex items-center justify-between gap-2">
-                              <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-teal-400 transition-colors">
+                              <h3 className="text-base sm:text-lg font-bold text-foreground dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                                 {prog.title}
                               </h3>
-                              <span className="text-xs font-medium text-teal-400 bg-teal-950/60 border border-teal-800/40 px-2.5 py-0.5 rounded-full select-none shrink-0">
+                              <span className="text-xs font-medium text-teal-700 bg-teal-500/12 border border-teal-500/25 dark:text-teal-400 dark:bg-teal-950/60 dark:border-teal-800/40 px-2.5 py-0.5 rounded-full select-none shrink-0">
                                 {prog.category}
                               </span>
                             </div>
-                            <p className="text-xs text-zinc-400/90 leading-relaxed line-clamp-3 min-h-[44px]">
+                            <p className="text-xs text-muted-foreground dark:text-zinc-400/90 leading-relaxed line-clamp-3 min-h-[44px]">
                               {prog.description}
                             </p>
                           </div>
 
                           <div className="space-y-3 pt-2">
-                            <div className="flex items-center justify-between text-xs text-zinc-400 flex-wrap gap-2">
+                            <div className="flex items-center justify-between text-xs text-muted-foreground dark:text-zinc-400 flex-wrap gap-2">
                               <span className="flex items-center gap-1.5 font-medium">
-                                <Clock className="w-3.5 h-3.5 text-zinc-400" />
+                                <Clock className="w-3.5 h-3.5 text-muted-foreground dark:text-zinc-400" />
                                 <span>{prog.durationWeeks || 8} weeks</span>
                               </span>
                               <span className="flex items-center gap-1.5 font-medium">
-                                <Calendar className="w-3.5 h-3.5 text-zinc-400" />
+                                <Calendar className="w-3.5 h-3.5 text-muted-foreground dark:text-zinc-400" />
                                 <span>{prog.dailyMinutes || 25} min/day</span>
                               </span>
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-950/50 text-teal-400 border border-teal-800/30">
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-500/12 text-teal-700 border border-teal-500/25 dark:bg-teal-950/50 dark:text-teal-400 dark:border-teal-800/30">
                                 {prog.difficultyLevel || "Beginner"}
                               </span>
                             </div>
@@ -1232,12 +1232,12 @@ export default function TherapyPage() {
                             {progress && (
                               <div className="space-y-1.5 pt-1">
                                 <div className="flex justify-between text-xs">
-                                  <span className="text-zinc-400 font-medium">Your Progress</span>
-                                  <span className="font-bold text-white">
+                                  <span className="text-muted-foreground dark:text-zinc-400 font-medium">Your Progress</span>
+                                  <span className="font-bold text-foreground dark:text-white">
                                     {progress.progressPercentage}%
                                   </span>
                                 </div>
-                                <div className="w-full bg-[#1b2b2d] rounded-full h-1.5 overflow-hidden">
+                                <div className="w-full bg-muted dark:bg-[#1b2b2d] rounded-full h-1.5 overflow-hidden">
                                   <div
                                     className="bg-emerald-500 h-full rounded-full transition-all duration-300"
                                     style={{ width: `${progress.progressPercentage}%` }}
@@ -1246,8 +1246,8 @@ export default function TherapyPage() {
                               </div>
                             )}
 
-                            <div className="pt-2 flex items-center justify-between border-t border-[#1c2d2f]">
-                              <span className="text-xs sm:text-sm font-semibold text-teal-400 flex items-center gap-1.5 group-hover:gap-2 transition-all">
+                            <div className="pt-2 flex items-center justify-between border-t border-border dark:border-[#1c2d2f]">
+                              <span className="text-xs sm:text-sm font-semibold text-teal-600 dark:text-teal-400 flex items-center gap-1.5 group-hover:gap-2 transition-all">
                                 <span>
                                   {isCompleted
                                     ? "Review Program"
@@ -1267,7 +1267,7 @@ export default function TherapyPage() {
                                       e.stopPropagation();
                                       setProgramToReset(prog);
                                     }}
-                                    className="px-2 py-1 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors text-xs flex items-center gap-1 font-medium border border-transparent hover:border-rose-500/20"
+                                    className="px-2 py-1 rounded-lg text-muted-foreground dark:text-zinc-400 hover:text-rose-500 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-colors text-xs flex items-center gap-1 font-medium border border-transparent hover:border-rose-500/20"
                                   >
                                     <RotateCcw className="w-3.5 h-3.5" />
                                     <span className="text-[11px]">Reset</span>
@@ -1281,7 +1281,7 @@ export default function TherapyPage() {
                     );
                   })
                 ) : (
-                  <div className="col-span-3 p-8 text-center text-muted-foreground text-sm rounded-3xl bg-[#121c1d] border border-[#1c2d2f]">
+                  <div className="col-span-3 p-8 text-center text-muted-foreground text-sm rounded-3xl bg-card border border-border dark:bg-[#121c1d] dark:border-[#1c2d2f]">
                     No programs found matching category &ldquo;{selectedCategory}&rdquo;.
                   </div>
                 )}

@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { ThemeProvider } from '@/components/providers/theme-provider';
+import { ThemeProvider, ThemedToaster } from '@/components/providers/theme-provider';
 import { QueryProvider } from '@/components/providers/query-provider';
-import { Toaster } from 'sonner';
 
 export const metadata: Metadata = {
   title: 'Healer - Healthcare, Connected',
@@ -15,8 +14,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#090d16' },
+    { media: '(prefers-color-scheme: light)', color: '#d9dce1' },
+    { media: '(prefers-color-scheme: dark)', color: '#111a1c' },
   ],
 };
 
@@ -26,12 +25,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body className="antialiased min-h-dvh">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           <QueryProvider>
             {children}
-            <Toaster position="top-right" richColors />
+            <ThemedToaster />
           </QueryProvider>
         </ThemeProvider>
       </body>

@@ -186,9 +186,9 @@ export default function PrescriptionsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">E-Prescriptions Management</h1>
-          <p className="text-slate-500 text-sm mt-1">
-            Issue structured digital prescriptions, track dosage schedules, and manage clinical regimens that sync directly to the patient's dashboard.
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">E-Prescriptions Management</h1>
+          <p className="text-muted-foreground text-sm mt-1">
+            Issue structured digital prescriptions, track dosage schedules, and manage clinical regimens that sync directly to the patient&apos;s dashboard.
           </p>
         </div>
         <button
@@ -202,12 +202,12 @@ export default function PrescriptionsPage() {
 
       {/* Prescriptions Grid */}
       {isLoading ? (
-        <div className="p-12 text-center text-slate-400">Loading prescription logs...</div>
+        <div className="p-12 text-center text-muted-foreground">Loading prescription logs...</div>
       ) : prescriptions.length === 0 ? (
-        <div className="p-12 text-center bg-white border border-slate-200 rounded-xl">
-          <Pill className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-          <p className="text-slate-600 font-medium">No prescriptions issued yet</p>
-          <p className="text-xs text-slate-400 mt-1">Click "Issue New Prescription" to prescribe a regimen for a patient</p>
+        <div className="p-12 text-center bg-card border border-border rounded-xl">
+          <Pill className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
+          <p className="text-foreground font-medium">No prescriptions issued yet</p>
+          <p className="text-xs text-muted-foreground mt-1">Click &ldquo;Issue New Prescription&rdquo; to prescribe a regimen for a patient</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -232,20 +232,20 @@ export default function PrescriptionsPage() {
             return (
               <div
                 key={rx.id}
-                className="bg-white border border-slate-200/80 rounded-xl p-5 shadow-2xs space-y-4 hover:border-slate-300 transition-colors"
+                className="bg-card border border-border rounded-xl p-5 shadow-2xs space-y-4 hover:border-teal-500/40 transition-colors"
               >
-                <div className="flex items-start justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-start justify-between border-b border-border/60 pb-3">
                   <div>
-                    <h3 className="font-bold text-slate-900 text-sm">{rx.title || "Prescription Protocol"}</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Patient: <span className="font-semibold text-slate-800">{patientDisplayName}</span>
+                    <h3 className="font-bold text-foreground text-sm">{rx.title || "Prescription Protocol"}</h3>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Patient: <span className="font-semibold text-foreground">{patientDisplayName}</span>
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] text-slate-400 font-medium block">
+                    <span className="text-[11px] text-muted-foreground font-medium block">
                       {new Date(rx.createdAt).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" })}
                     </span>
-                    <span className="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-200">
+                    <span className="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25">
                       Active Rx
                     </span>
                   </div>
@@ -254,23 +254,23 @@ export default function PrescriptionsPage() {
                 {medsList.length > 0 ? (
                   <div className="space-y-2.5">
                     {medsList.map((m: any, idx: number) => (
-                      <div key={idx} className="text-xs bg-teal-50/40 p-3.5 rounded-lg border border-teal-100/80 text-slate-700 space-y-1.5">
+                      <div key={idx} className="text-xs bg-teal-500/8 p-3.5 rounded-lg border border-teal-500/20 text-foreground/90 space-y-1.5">
                         <div className="flex justify-between items-center">
-                          <span className="font-bold text-teal-950 text-sm flex items-center gap-1.5">
-                            <Pill className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                          <span className="font-bold text-teal-900 dark:text-teal-200 text-sm flex items-center gap-1.5">
+                            <Pill className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
                             {m.medicationName}
                           </span>
-                          <span className="font-mono font-semibold px-2 py-0.5 bg-teal-600/10 text-teal-800 rounded text-[11px]">
+                          <span className="font-mono font-semibold px-2 py-0.5 bg-teal-500/15 text-teal-800 dark:text-teal-200 rounded text-[11px]">
                             {m.dosage}
                           </span>
                         </div>
-                        <div className="flex justify-between text-slate-500 text-[11px] pt-1">
-                          <span>Frequency: <strong className="text-slate-700">{m.frequency}</strong></span>
-                          {m.duration && <span>Duration: <strong className="text-slate-700">{m.duration}</strong></span>}
+                        <div className="flex justify-between text-muted-foreground text-[11px] pt-1">
+                          <span>Frequency: <strong className="text-foreground">{m.frequency}</strong></span>
+                          {m.duration && <span>Duration: <strong className="text-foreground">{m.duration}</strong></span>}
                         </div>
                         {m.instructions && (
-                          <div className="pt-1.5 border-t border-teal-200/50 text-[11px] text-slate-600">
-                            <span className="font-semibold text-slate-700">Instructions: </span>
+                          <div className="pt-1.5 border-t border-teal-500/20 text-[11px] text-muted-foreground">
+                            <span className="font-semibold text-foreground">Instructions: </span>
                             {m.instructions}
                           </div>
                         )}
@@ -278,18 +278,18 @@ export default function PrescriptionsPage() {
                     ))}
                   </div>
                 ) : (
-                  <div className="text-xs text-slate-400 p-3 bg-slate-50 rounded-lg">
+                  <div className="text-xs text-muted-foreground p-3 bg-muted/60 rounded-lg">
                     Standard regimen issued.
                   </div>
                 )}
 
                 {rx.notes && (
-                  <div className="text-xs bg-slate-50/80 p-3 rounded-lg border border-slate-200/60 text-slate-600 space-y-1">
-                    <span className="font-semibold text-slate-800 flex items-center gap-1">
-                      <FileText className="w-3.5 h-3.5 text-teal-600" />
+                  <div className="text-xs bg-muted/60 p-3 rounded-lg border border-border/60 text-muted-foreground space-y-1">
+                    <span className="font-semibold text-foreground flex items-center gap-1">
+                      <FileText className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                       Clinical Precautions & Review:
                     </span>
-                    <p className="text-slate-600 text-[11px] leading-relaxed">{rx.notes}</p>
+                    <p className="text-muted-foreground text-[11px] leading-relaxed">{rx.notes}</p>
                   </div>
                 )}
               </div>
@@ -300,18 +300,18 @@ export default function PrescriptionsPage() {
 
       {/* Add Prescription Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-xl border border-slate-200 space-y-4 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-card text-card-foreground rounded-xl max-w-lg w-full p-6 shadow-xl border border-border space-y-4 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between border-b border-border/60 pb-3">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-teal-50 text-teal-600 rounded-lg">
+                <div className="p-1.5 bg-teal-500/12 text-teal-600 dark:text-teal-400 rounded-lg">
                   <Pill className="w-4 h-4" />
                 </div>
-                <h2 className="text-base font-bold text-slate-900">Issue E-Prescription</h2>
+                <h2 className="text-base font-bold text-foreground">Issue E-Prescription</h2>
               </div>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-slate-400 hover:text-slate-600 font-bold p-1 cursor-pointer"
+                className="text-muted-foreground hover:text-foreground font-bold p-1 cursor-pointer"
               >
                 ✕
               </button>
@@ -320,13 +320,13 @@ export default function PrescriptionsPage() {
             <div className="space-y-3.5 text-xs">
               {/* Patient / Appointment Selector */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-foreground/90 mb-1">
                   Select Patient (Booked Patients)
                 </label>
                 <select
                   value={selectedTargetKey}
                   onChange={(e) => setSelectedTargetKey(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+                  className="w-full p-2.5 bg-background border border-input rounded-lg text-xs text-foreground focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
                 >
                   <option value="">
                     {bookedPatients.length > 0
@@ -399,7 +399,7 @@ export default function PrescriptionsPage() {
                   )}
                 </select>
                 {bookedPatients.length === 0 && (
-                  <p className="text-[11px] text-amber-600 mt-1 flex items-center gap-1">
+                  <p className="text-[11px] text-amber-600 dark:text-amber-400 mt-1 flex items-center gap-1">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     No patients have booked with your psychologist account yet. Only patients who book a consultation or appointment with you will appear here.
                   </p>
@@ -408,78 +408,78 @@ export default function PrescriptionsPage() {
 
               {/* Title */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Prescription Title</label>
+                <label className="block text-xs font-semibold text-foreground/90 mb-1">Prescription Title</label>
                 <input
                   type="text"
                   placeholder="e.g. Daily Antibiotic & Therapy Rx"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+                  className="w-full p-2.5 bg-background border border-input rounded-lg text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
                 />
               </div>
 
               {/* Medication, Dosage, Frequency, Duration */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div className="col-span-1">
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Medication</label>
+                  <label className="block text-xs font-semibold text-foreground/90 mb-1">Medication</label>
                   <input
                     type="text"
                     placeholder="Amoxicillin"
                     value={medication}
                     onChange={(e) => setMedication(e.target.value)}
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+                    className="w-full p-2 bg-background border border-input rounded-lg text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
                   />
                 </div>
                 <div className="col-span-1">
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Dosage</label>
+                  <label className="block text-xs font-semibold text-foreground/90 mb-1">Dosage</label>
                   <input
                     type="text"
                     placeholder="500mg"
                     value={dosage}
                     onChange={(e) => setDosage(e.target.value)}
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+                    className="w-full p-2 bg-background border border-input rounded-lg text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
                   />
                 </div>
                 <div className="col-span-1">
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Frequency</label>
+                  <label className="block text-xs font-semibold text-foreground/90 mb-1">Frequency</label>
                   <input
                     type="text"
                     placeholder="2x daily"
                     value={frequency}
                     onChange={(e) => setFrequency(e.target.value)}
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+                    className="w-full p-2 bg-background border border-input rounded-lg text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
                   />
                 </div>
                 <div className="col-span-1">
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Duration</label>
+                  <label className="block text-xs font-semibold text-foreground/90 mb-1">Duration</label>
                   <input
                     type="text"
                     placeholder="7 days"
                     value={duration}
                     onChange={(e) => setDuration(e.target.value)}
-                    className="w-full p-2 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+                    className="w-full p-2 bg-background border border-input rounded-lg text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
                   />
                 </div>
               </div>
 
               {/* Special Instructions */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Special Instructions & Precautions</label>
+                <label className="block text-xs font-semibold text-foreground/90 mb-1">Special Instructions & Precautions</label>
                 <textarea
                   rows={3}
                   placeholder="Take after meals for 7 days. Avoid alcohol and maintain hydration..."
                   value={instructions}
                   onChange={(e) => setInstructions(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
+                  className="w-full p-2.5 bg-background border border-input rounded-lg text-xs text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500"
                 />
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+            <div className="pt-3 border-t border-border/60 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                className="px-4 py-2 bg-secondary hover:bg-muted text-secondary-foreground rounded-lg text-xs font-semibold transition-colors cursor-pointer"
               >
                 Cancel
               </button>

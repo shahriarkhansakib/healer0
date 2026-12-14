@@ -208,15 +208,15 @@ export default function ClinicalStudiesPage() {
   const getStatusBadge = (studyStatus: string) => {
     switch (studyStatus) {
       case "recruiting":
-        return "bg-emerald-50 text-emerald-700 border-emerald-200/80";
+        return "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/25";
       case "data_collection":
-        return "bg-indigo-50 text-indigo-700 border-indigo-200/80";
+        return "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/25";
       case "in_progress":
-        return "bg-amber-50 text-amber-700 border-amber-200/80";
+        return "bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/25";
       case "completed":
-        return "bg-blue-50 text-blue-700 border-blue-200/80";
+        return "bg-blue-500/12 text-blue-700 dark:text-blue-300 border-blue-500/25";
       default:
-        return "bg-zinc-100 text-zinc-700 border-zinc-200";
+        return "bg-muted text-muted-foreground border-border";
     }
   };
 
@@ -349,18 +349,18 @@ export default function ClinicalStudiesPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200/80 pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-6">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200/80">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25">
               Protocol Directory
             </span>
-            <span className="text-zinc-400 text-xs">Clinical Trials & Studies</span>
+            <span className="text-muted-foreground text-xs">Clinical Trials & Studies</span>
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-zinc-900 mt-2">
+          <h1 className="text-2xl font-extrabold tracking-tight text-foreground mt-2">
             Clinical Studies Management
           </h1>
-          <p className="text-zinc-500 text-sm mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             Track multi-arm clinical trials, monitor cohort recruitment velocity, inspect study datasets, and export anonymized telemetry.
           </p>
         </div>
@@ -374,17 +374,17 @@ export default function ClinicalStudiesPage() {
           </DialogTrigger>
           <DialogContent className="max-w-xl">
             <DialogHeader>
-              <DialogTitle className="text-lg font-bold text-zinc-900 flex items-center gap-2">
-                <FlaskConical className="w-5 h-5 text-indigo-600" /> Register New Clinical Study
+              <DialogTitle className="text-lg font-bold text-foreground flex items-center gap-2">
+                <FlaskConical className="w-5 h-5 text-indigo-600 dark:text-indigo-400" /> Register New Clinical Study
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-500">
+              <DialogDescription className="text-xs text-muted-foreground">
                 Register a new trial or research study into PostgreSQL.
               </DialogDescription>
             </DialogHeader>
 
             <form onSubmit={handleCreateSubmit} className="space-y-4 pt-3">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-zinc-700">Study Title *</label>
+                <label className="text-xs font-semibold text-foreground/90">Study Title *</label>
                 <Input
                   placeholder="e.g. Cognitive Reappraisal in Adolescent Social Anxiety"
                   value={title}
@@ -395,7 +395,7 @@ export default function ClinicalStudiesPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700">Research Domain *</label>
+                  <label className="text-xs font-semibold text-foreground/90">Research Domain *</label>
                   <Input
                     placeholder="e.g. Behavioral Science"
                     value={researchArea}
@@ -404,7 +404,7 @@ export default function ClinicalStudiesPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700">Protocol Number</label>
+                  <label className="text-xs font-semibold text-foreground/90">Protocol Number</label>
                   <Input
                     placeholder="e.g. HLR-COG-2026-005"
                     value={protocolNumber}
@@ -415,7 +415,7 @@ export default function ClinicalStudiesPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700">Target Sample Size</label>
+                  <label className="text-xs font-semibold text-foreground/90">Target Sample Size</label>
                   <Input
                     type="number"
                     min="1"
@@ -424,9 +424,9 @@ export default function ClinicalStudiesPage() {
                   />
                 </div>
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="text-xs font-semibold text-zinc-700">Study Phase / Status</label>
+                  <label className="text-xs font-semibold text-foreground/90">Study Phase / Status</label>
                   <select
-                    className="w-full h-9 rounded-md border border-input bg-card px-3 text-xs"
+                    className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs"
                     value={status}
                     onChange={(e) => setStatus(e.target.value as any)}
                   >
@@ -441,7 +441,7 @@ export default function ClinicalStudiesPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700">Start Date</label>
+                  <label className="text-xs font-semibold text-foreground/90">Start Date</label>
                   <Input
                     type="date"
                     value={startDate}
@@ -449,7 +449,7 @@ export default function ClinicalStudiesPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-semibold text-zinc-700">Estimated End Date</label>
+                  <label className="text-xs font-semibold text-foreground/90">Estimated End Date</label>
                   <Input
                     type="date"
                     value={endDate}
@@ -459,17 +459,17 @@ export default function ClinicalStudiesPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-zinc-700">Description & Abstract</label>
+                <label className="text-xs font-semibold text-foreground/90">Description & Abstract</label>
                 <textarea
                   rows={3}
-                  className="w-full rounded-md border border-input bg-card p-2.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none"
+                  className="w-full rounded-md border border-input bg-background text-foreground p-2.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none"
                   placeholder="Primary study aims, intervention details..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t">
+              <div className="flex justify-end gap-2 pt-2 border-t border-border/60">
                 <Button
                   type="button"
                   variant="outline"
@@ -494,7 +494,7 @@ export default function ClinicalStudiesPage() {
 
       {/* Filter Tabs & Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-1.5 p-1 bg-zinc-100 rounded-xl">
+        <div className="flex flex-wrap gap-1.5 p-1 bg-muted rounded-xl border border-border/60">
           {[
             { id: "all" as const, label: "All Studies" },
             { id: "recruiting" as const, label: "Recruiting" },
@@ -508,8 +508,8 @@ export default function ClinicalStudiesPage() {
               className={cn(
                 "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
                 activeFilter === tab.id
-                  ? "bg-white text-zinc-900 shadow-2xs"
-                  : "text-zinc-600 hover:text-zinc-900"
+                  ? "bg-card text-foreground shadow-2xs"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               {tab.label}
@@ -518,20 +518,20 @@ export default function ClinicalStudiesPage() {
         </div>
 
         <div className="relative sm:w-72">
-          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-2.5" />
           <Input
             placeholder="Search by title or protocol..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 h-9 text-xs bg-white"
+            className="pl-9 h-9 text-xs bg-card"
           />
         </div>
       </div>
 
       {/* Studies Grid */}
       {isLoading ? (
-        <div className="p-16 text-center text-zinc-400 bg-white border border-zinc-200/80 rounded-xl">
-          <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-indigo-600" />
+        <div className="p-16 text-center text-muted-foreground bg-card border border-border rounded-xl">
+          <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-indigo-600 dark:text-indigo-400" />
           Loading clinical studies from database...
         </div>
       ) : isError ? (
@@ -540,10 +540,10 @@ export default function ClinicalStudiesPage() {
           Failed to load studies: {(error as Error)?.message}
         </div>
       ) : filteredProjects.length === 0 ? (
-        <div className="p-12 text-center bg-white border border-zinc-200/80 rounded-xl">
-          <FlaskConical className="w-10 h-10 text-indigo-300 mx-auto mb-3" />
-          <h3 className="text-sm font-semibold text-zinc-900">No Studies Found</h3>
-          <p className="text-xs text-zinc-500 mt-1">
+        <div className="p-12 text-center bg-card border border-border rounded-xl">
+          <FlaskConical className="w-10 h-10 text-indigo-400 mx-auto mb-3" />
+          <h3 className="text-sm font-semibold text-foreground">No Studies Found</h3>
+          <p className="text-xs text-muted-foreground mt-1">
             {searchQuery ? "No studies match your current search query." : "No studies in this filter category."}
           </p>
         </div>
@@ -557,7 +557,7 @@ export default function ClinicalStudiesPage() {
             return (
               <Card
                 key={project.id}
-                className="bg-white border-zinc-200/80 hover:border-indigo-300 transition-all p-5 shadow-2xs hover:shadow-xs flex flex-col justify-between"
+                className="bg-card border-border hover:border-indigo-500/40 transition-all p-5 shadow-2xs hover:shadow-xs flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -571,7 +571,7 @@ export default function ClinicalStudiesPage() {
                         {formatStatus(project.status)}
                       </span>
                       {project.protocolNumber && (
-                        <span className="text-[11px] font-mono text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded">
+                        <span className="text-[11px] font-mono text-muted-foreground bg-muted px-2 py-0.5 rounded">
                           {project.protocolNumber}
                         </span>
                       )}
@@ -579,7 +579,7 @@ export default function ClinicalStudiesPage() {
 
                     {/* Quick status dropdown on card */}
                     <select
-                      className="text-[11px] h-7 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded px-2 text-zinc-700 cursor-pointer font-medium outline-none focus:ring-1 focus:ring-indigo-500"
+                      className="text-[11px] h-7 bg-muted/60 hover:bg-muted border border-border rounded px-2 text-foreground cursor-pointer font-medium outline-none focus:ring-1 focus:ring-indigo-500"
                       value={project.status}
                       disabled={updateStatusMutation.isPending}
                       onChange={(e) => {
@@ -601,31 +601,31 @@ export default function ClinicalStudiesPage() {
                   <div>
                     <h3
                       onClick={() => handleOpenDetail(project)}
-                      className="text-base font-bold text-zinc-900 leading-snug hover:text-indigo-600 transition-colors cursor-pointer"
+                      className="text-base font-bold text-foreground leading-snug hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
                     >
                       {project.title}
                     </h3>
-                    <p className="text-xs text-indigo-600 font-medium mt-0.5">
+                    <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-0.5">
                       {project.researchArea}
                     </p>
                   </div>
 
                   {project.description && (
-                    <p className="text-xs text-zinc-600 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                       {project.description}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-zinc-100 space-y-3">
+                <div className="mt-5 pt-4 border-t border-border/60 space-y-3">
                   {/* Recruitment Progress Bar */}
                   {project.targetSampleSize > 0 && (
                     <div className="space-y-1">
-                      <div className="flex justify-between text-[11px] text-zinc-500 font-medium">
+                      <div className="flex justify-between text-[11px] text-muted-foreground font-medium">
                         <span>Cohort Enrollment</span>
                         <span>{enrolled} / {project.targetSampleSize} subjects ({progressPercent}%)</span>
                       </div>
-                      <div className="w-full bg-zinc-100 rounded-full h-1.5 overflow-hidden">
+                      <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
                         <div
                           className="bg-indigo-600 h-1.5 rounded-full transition-all duration-300"
                           style={{ width: `${progressPercent}%` }}
@@ -635,17 +635,17 @@ export default function ClinicalStudiesPage() {
                   )}
 
                   {/* Metadata and Quick Actions */}
-                  <div className="flex items-center justify-between text-xs text-zinc-500 pt-1">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-1">
                     <div className="flex items-center gap-3">
                       {project.surveys && project.surveys.length > 0 && (
                         <span className="flex items-center gap-1">
-                          <ClipboardList className="w-3.5 h-3.5 text-zinc-400" />
+                          <ClipboardList className="w-3.5 h-3.5 text-muted-foreground" />
                           {project.surveys.length} {project.surveys.length === 1 ? "Survey" : "Surveys"}
                         </span>
                       )}
                       {project.startDate && (
                         <span className="flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-zinc-400" />
+                          <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
                           {new Date(project.startDate).toLocaleDateString()}
                         </span>
                       )}
@@ -656,7 +656,7 @@ export default function ClinicalStudiesPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => exportStudyAsCsv(project)}
-                        className="h-7 px-2 text-[11px] font-medium text-zinc-700 hover:text-indigo-600 hover:border-indigo-200 cursor-pointer"
+                        className="h-7 px-2 text-[11px] font-medium text-foreground hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/40 cursor-pointer"
                         title="Download Anonymized CSV Dataset"
                       >
                         <Download className="w-3 h-3 mr-1" />
@@ -665,7 +665,7 @@ export default function ClinicalStudiesPage() {
                       <Button
                         size="sm"
                         onClick={() => handleOpenDetail(project)}
-                        className="h-7 px-2.5 text-[11px] font-medium bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 cursor-pointer"
+                        className="h-7 px-2.5 text-[11px] font-medium bg-indigo-500/12 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 cursor-pointer"
                       >
                         <Eye className="w-3 h-3 mr-1" />
                         Inspect
@@ -686,11 +686,11 @@ export default function ClinicalStudiesPage() {
           if (!open) setSelectedStudyId(null);
         }}
       >
-        <DialogContent className="max-w-4xl max-h-[88vh] overflow-y-auto p-0 gap-0 bg-white">
+        <DialogContent className="max-w-4xl max-h-[88vh] overflow-y-auto p-0 gap-0 bg-card text-card-foreground">
           {activeStudy ? (
             <div>
               {/* Modal Header */}
-              <div className="p-6 bg-gradient-to-r from-zinc-50 to-indigo-50/30 border-b border-zinc-200">
+              <div className="p-6 bg-gradient-to-r from-muted/60 to-indigo-500/10 border-b border-border">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -703,16 +703,16 @@ export default function ClinicalStudiesPage() {
                         {formatStatus(activeStudy.status)}
                       </span>
                       {activeStudy.protocolNumber && (
-                        <span className="text-xs font-mono font-semibold bg-white border border-zinc-200/80 text-zinc-700 px-2 py-0.5 rounded">
+                        <span className="text-xs font-mono font-semibold bg-background border border-border text-foreground px-2 py-0.5 rounded">
                           {activeStudy.protocolNumber}
                         </span>
                       )}
-                      <span className="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200/60 px-2 py-0.5 rounded">
+                      <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-500/12 border border-indigo-500/25 px-2 py-0.5 rounded">
                         {activeStudy.researchArea}
                       </span>
                     </div>
 
-                    <h2 className="text-xl font-extrabold text-zinc-900 leading-snug">
+                    <h2 className="text-xl font-extrabold text-foreground leading-snug">
                       {activeStudy.title}
                     </h2>
                   </div>
@@ -720,7 +720,7 @@ export default function ClinicalStudiesPage() {
                   {/* Header Actions */}
                   <div className="flex flex-wrap items-center gap-2">
                     <select
-                      className="h-8 bg-white border border-zinc-300 rounded-md px-2.5 text-xs font-semibold text-zinc-800 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-2xs"
+                      className="h-8 bg-background border border-input rounded-md px-2.5 text-xs font-semibold text-foreground outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-2xs"
                       value={activeStudy.status}
                       disabled={updateStatusMutation.isPending}
                       onChange={(e) => {
@@ -741,9 +741,9 @@ export default function ClinicalStudiesPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => exportStudyAsCsv(activeStudy)}
-                      className="h-8 text-xs font-semibold text-zinc-700 hover:text-indigo-700 border-zinc-300 bg-white cursor-pointer"
+                      className="h-8 text-xs font-semibold text-foreground hover:text-indigo-600 dark:hover:text-indigo-400 border-input bg-background cursor-pointer"
                     >
-                      <FileSpreadsheet className="w-3.5 h-3.5 mr-1 text-emerald-600" />
+                      <FileSpreadsheet className="w-3.5 h-3.5 mr-1 text-emerald-600 dark:text-emerald-400" />
                       Export CSV
                     </Button>
 
@@ -751,16 +751,16 @@ export default function ClinicalStudiesPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => exportStudyAsJson(activeStudy)}
-                      className="h-8 text-xs font-semibold text-zinc-700 hover:text-indigo-700 border-zinc-300 bg-white cursor-pointer"
+                      className="h-8 text-xs font-semibold text-foreground hover:text-indigo-600 dark:hover:text-indigo-400 border-input bg-background cursor-pointer"
                     >
-                      <FileJson className="w-3.5 h-3.5 mr-1 text-indigo-600" />
+                      <FileJson className="w-3.5 h-3.5 mr-1 text-indigo-600 dark:text-indigo-400" />
                       JSON
                     </Button>
                   </div>
                 </div>
 
                 {/* Sub Tab Navigation */}
-                <div className="flex items-center gap-2 mt-6 border-b border-zinc-200 overflow-x-auto pb-px">
+                <div className="flex items-center gap-2 mt-6 border-b border-border overflow-x-auto pb-px">
                   {[
                     { id: "overview" as const, label: "Overview & Protocol", icon: FileText },
                     {
@@ -789,11 +789,11 @@ export default function ClinicalStudiesPage() {
                         className={cn(
                           "flex items-center gap-1.5 px-3 py-2 text-xs font-semibold border-b-2 transition-all cursor-pointer whitespace-nowrap",
                           isActive
-                            ? "border-indigo-600 text-indigo-700 bg-white/80 rounded-t-md"
-                            : "border-transparent text-zinc-600 hover:text-zinc-900"
+                            ? "border-indigo-600 dark:border-indigo-400 text-indigo-700 dark:text-indigo-300 bg-card/80 rounded-t-md"
+                            : "border-transparent text-muted-foreground hover:text-foreground"
                         )}
                       >
-                        <Icon className={cn("w-3.5 h-3.5", isActive ? "text-indigo-600" : "text-zinc-400")} />
+                        <Icon className={cn("w-3.5 h-3.5", isActive ? "text-indigo-600 dark:text-indigo-400" : "text-muted-foreground")} />
                         {tab.label}
                       </button>
                     );
@@ -804,26 +804,26 @@ export default function ClinicalStudiesPage() {
               {/* Tab Contents */}
               <div className="p-6">
                 {isDetailLoading && !detailedStudy ? (
-                  <div className="p-12 text-center text-zinc-400">
-                    <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-indigo-600" />
+                  <div className="p-12 text-center text-muted-foreground">
+                    <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-indigo-600 dark:text-indigo-400" />
                     Fetching longitudinal study data...
                   </div>
                 ) : detailTab === "overview" ? (
                   <div className="space-y-6">
                     {/* Bento KPI Row */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                      <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-2">
-                        <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
+                      <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-2">
+                        <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
                           <span>Cohort Target</span>
-                          <Users className="w-4 h-4 text-indigo-600" />
+                          <Users className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                         </div>
-                        <div className="text-2xl font-extrabold text-zinc-900">
+                        <div className="text-2xl font-extrabold text-foreground">
                           {activeStudy.participants?.length || 0}{" "}
-                          <span className="text-sm font-normal text-zinc-400">
+                          <span className="text-sm font-normal text-muted-foreground">
                             / {activeStudy.targetSampleSize || 0}
                           </span>
                         </div>
-                        <div className="w-full bg-zinc-200 rounded-full h-1.5 overflow-hidden">
+                        <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
                           <div
                             className="bg-indigo-600 h-1.5 rounded-full"
                             style={{
@@ -840,30 +840,30 @@ export default function ClinicalStudiesPage() {
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-2">
-                        <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
+                      <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-2">
+                        <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
                           <span>Psychometrics</span>
-                          <ClipboardList className="w-4 h-4 text-emerald-600" />
+                          <ClipboardList className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                         </div>
-                        <div className="text-2xl font-extrabold text-zinc-900">
+                        <div className="text-2xl font-extrabold text-foreground">
                           {activeStudy.surveys?.length || 0}
-                          <span className="text-xs font-normal text-zinc-500 ml-1.5">active scales</span>
+                          <span className="text-xs font-normal text-muted-foreground ml-1.5">active scales</span>
                         </div>
-                        <p className="text-[11px] text-zinc-500">
+                        <p className="text-[11px] text-muted-foreground">
                           Standardized psychometric batteries attached
                         </p>
                       </div>
 
-                      <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-2">
-                        <div className="flex items-center justify-between text-xs font-semibold text-zinc-500">
+                      <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-2">
+                        <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
                           <span>Observations</span>
-                          <Activity className="w-4 h-4 text-amber-600" />
+                          <Activity className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                         </div>
-                        <div className="text-2xl font-extrabold text-zinc-900">
+                        <div className="text-2xl font-extrabold text-foreground">
                           {activeStudy.dataCollection?.length || 0}
-                          <span className="text-xs font-normal text-zinc-500 ml-1.5">telemetry pts</span>
+                          <span className="text-xs font-normal text-muted-foreground ml-1.5">telemetry pts</span>
                         </div>
-                        <p className="text-[11px] text-zinc-500">
+                        <p className="text-[11px] text-muted-foreground">
                           Biomarker, HRV & psychometric data points
                         </p>
                       </div>
@@ -871,12 +871,12 @@ export default function ClinicalStudiesPage() {
 
                     {/* Abstract & Description */}
                     <div className="space-y-2">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                         Study Abstract & Protocol Scope
                       </h3>
-                      <div className="p-4 rounded-xl bg-white border border-zinc-200/80 text-sm text-zinc-700 leading-relaxed">
+                      <div className="p-4 rounded-xl bg-background/60 border border-border text-sm text-foreground/90 leading-relaxed">
                         {activeStudy.description || (
-                          <span className="italic text-zinc-400">
+                          <span className="italic text-muted-foreground">
                             No study abstract provided. You can add one via the Edit Protocol tab.
                           </span>
                         )}
@@ -885,54 +885,54 @@ export default function ClinicalStudiesPage() {
 
                     {/* Protocol Specifications & Governance */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-3">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
-                          <CalendarRange className="w-3.5 h-3.5 text-indigo-600" /> Timeline & Milestones
+                      <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-3">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+                          <CalendarRange className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" /> Timeline & Milestones
                         </h4>
                         <div className="space-y-2 text-xs">
-                          <div className="flex justify-between py-1 border-b border-zinc-200">
-                            <span className="text-zinc-500">Start Date:</span>
-                            <span className="font-semibold text-zinc-900">
+                          <div className="flex justify-between py-1 border-b border-border/60">
+                            <span className="text-muted-foreground">Start Date:</span>
+                            <span className="font-semibold text-foreground">
                               {activeStudy.startDate
                                 ? new Date(activeStudy.startDate).toLocaleDateString()
                                 : "Not specified"}
                             </span>
                           </div>
-                          <div className="flex justify-between py-1 border-b border-zinc-200">
-                            <span className="text-zinc-500">Estimated Completion:</span>
-                            <span className="font-semibold text-zinc-900">
+                          <div className="flex justify-between py-1 border-b border-border/60">
+                            <span className="text-muted-foreground">Estimated Completion:</span>
+                            <span className="font-semibold text-foreground">
                               {activeStudy.endDate
                                 ? new Date(activeStudy.endDate).toLocaleDateString()
                                 : "Ongoing"}
                             </span>
                           </div>
                           <div className="flex justify-between py-1">
-                            <span className="text-zinc-500">Registered On:</span>
-                            <span className="font-semibold text-zinc-900">
+                            <span className="text-muted-foreground">Registered On:</span>
+                            <span className="font-semibold text-foreground">
                               {new Date(activeStudy.createdAt).toLocaleDateString()}
                             </span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 space-y-3">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
-                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Ethics & Governance
+                      <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-3">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Ethics & Governance
                         </h4>
                         <div className="space-y-2 text-xs">
-                          <div className="flex justify-between py-1 border-b border-zinc-200">
-                            <span className="text-zinc-500">Ethical Oversight:</span>
-                            <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
+                          <div className="flex justify-between py-1 border-b border-border/60">
+                            <span className="text-muted-foreground">Ethical Oversight:</span>
+                            <span className="font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 px-2 py-0.5 rounded border border-emerald-500/25">
                               IRB Approved
                             </span>
                           </div>
-                          <div className="flex justify-between py-1 border-b border-zinc-200">
-                            <span className="text-zinc-500">Cohort De-identification:</span>
-                            <span className="font-semibold text-zinc-900">Zero-PII Tokenized</span>
+                          <div className="flex justify-between py-1 border-b border-border/60">
+                            <span className="text-muted-foreground">Cohort De-identification:</span>
+                            <span className="font-semibold text-foreground">Zero-PII Tokenized</span>
                           </div>
                           <div className="flex justify-between py-1">
-                            <span className="text-zinc-500">Regulatory Framework:</span>
-                            <span className="font-semibold text-zinc-900">45 CFR 46 / HIPAA Safe</span>
+                            <span className="text-muted-foreground">Regulatory Framework:</span>
+                            <span className="font-semibold text-foreground">45 CFR 46 / HIPAA Safe</span>
                           </div>
                         </div>
                       </div>
@@ -942,10 +942,10 @@ export default function ClinicalStudiesPage() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h3 className="text-sm font-bold text-zinc-900">
+                        <h3 className="text-sm font-bold text-foreground">
                           Cohort Registry ({activeStudy.participants?.length || 0} Subjects)
                         </h3>
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-muted-foreground">
                           Pseudonymized patient tokens enrolled under IRB protocol.
                         </p>
                       </div>
@@ -960,17 +960,17 @@ export default function ClinicalStudiesPage() {
                     </div>
 
                     {(!activeStudy.participants || activeStudy.participants.length === 0) ? (
-                      <div className="p-12 text-center bg-zinc-50 border border-dashed border-zinc-200 rounded-xl">
-                        <Users className="w-8 h-8 text-zinc-300 mx-auto mb-2" />
-                        <h4 className="text-xs font-semibold text-zinc-700">No Participants Enrolled Yet</h4>
-                        <p className="text-[11px] text-zinc-400 mt-1">
+                      <div className="p-12 text-center bg-muted/40 border border-dashed border-border rounded-xl">
+                        <Users className="w-8 h-8 text-muted-foreground/40 mx-auto mb-2" />
+                        <h4 className="text-xs font-semibold text-foreground">No Participants Enrolled Yet</h4>
+                        <p className="text-[11px] text-muted-foreground mt-1">
                           When subjects consent via the patient portal, they appear here automatically.
                         </p>
                       </div>
                     ) : (
-                      <div className="border border-zinc-200 rounded-xl overflow-hidden">
+                      <div className="border border-border rounded-xl overflow-hidden">
                         <table className="w-full text-left text-xs">
-                          <thead className="bg-zinc-50 text-zinc-600 font-semibold border-b border-zinc-200">
+                          <thead className="bg-muted/50 text-muted-foreground font-semibold border-b border-border">
                             <tr>
                               <th className="py-2.5 px-4">Subject Code</th>
                               <th className="py-2.5 px-4">Demographics</th>
@@ -979,13 +979,13 @@ export default function ClinicalStudiesPage() {
                               <th className="py-2.5 px-4">Enrolled Date</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-zinc-100">
+                          <tbody className="divide-y divide-border/50">
                             {activeStudy.participants.map((p) => (
-                              <tr key={p.id} className="hover:bg-zinc-50/60">
-                                <td className="py-2.5 px-4 font-mono font-bold text-indigo-700">
+                              <tr key={p.id} className="hover:bg-muted/30">
+                                <td className="py-2.5 px-4 font-mono font-bold text-indigo-700 dark:text-indigo-300">
                                   {p.participantCode}
                                 </td>
-                                <td className="py-2.5 px-4 text-zinc-600">
+                                <td className="py-2.5 px-4 text-muted-foreground">
                                   {p.ageGroup || "Adult"} • {p.gender || "Unspecified"}
                                 </td>
                                 <td className="py-2.5 px-4">
@@ -993,8 +993,8 @@ export default function ClinicalStudiesPage() {
                                     className={cn(
                                       "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase",
                                       p.consentStatus === "consented"
-                                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
-                                        : "bg-zinc-100 text-zinc-600"
+                                        ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25"
+                                        : "bg-muted text-muted-foreground"
                                     )}
                                   >
                                     {p.consentStatus}
@@ -1005,14 +1005,14 @@ export default function ClinicalStudiesPage() {
                                     className={cn(
                                       "px-2 py-0.5 rounded-full text-[10px] font-semibold",
                                       p.eligibilityStatus === "eligible"
-                                        ? "bg-indigo-50 text-indigo-700 border border-indigo-200/60"
-                                        : "bg-zinc-100 text-zinc-600"
+                                        ? "bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25"
+                                        : "bg-muted text-muted-foreground"
                                     )}
                                   >
                                     {p.eligibilityStatus}
                                   </span>
                                 </td>
-                                <td className="py-2.5 px-4 text-zinc-500">
+                                <td className="py-2.5 px-4 text-muted-foreground">
                                   {p.joinedDate ? new Date(p.joinedDate).toLocaleDateString() : "—"}
                                 </td>
                               </tr>
@@ -1026,20 +1026,20 @@ export default function ClinicalStudiesPage() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h3 className="text-sm font-bold text-zinc-900">
+                        <h3 className="text-sm font-bold text-foreground">
                           Psychometric Instruments & Surveys ({activeStudy.surveys?.length || 0})
                         </h3>
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-muted-foreground">
                           Standardized clinical inventories linked to this trial protocol.
                         </p>
                       </div>
                     </div>
 
                     {(!activeStudy.surveys || activeStudy.surveys.length === 0) ? (
-                      <div className="p-12 text-center bg-zinc-50 border border-dashed border-zinc-200 rounded-xl">
-                        <ClipboardList className="w-8 h-8 text-zinc-300 mx-auto mb-2" />
-                        <h4 className="text-xs font-semibold text-zinc-700">No Surveys Linked</h4>
-                        <p className="text-[11px] text-zinc-400 mt-1">
+                      <div className="p-12 text-center bg-muted/40 border border-dashed border-border rounded-xl">
+                        <ClipboardList className="w-8 h-8 text-muted-foreground/40 mx-auto mb-2" />
+                        <h4 className="text-xs font-semibold text-foreground">No Surveys Linked</h4>
+                        <p className="text-[11px] text-muted-foreground mt-1">
                           You can attach psychometric scales in the Psychometrics tab.
                         </p>
                       </div>
@@ -1048,32 +1048,32 @@ export default function ClinicalStudiesPage() {
                         {activeStudy.surveys.map((survey) => (
                           <div
                             key={survey.id}
-                            className="p-4 rounded-xl border border-zinc-200/80 bg-zinc-50/40 space-y-3"
+                            className="p-4 rounded-xl border border-border bg-muted/30 space-y-3"
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div>
-                                <h4 className="text-sm font-bold text-zinc-900">{survey.title}</h4>
+                                <h4 className="text-sm font-bold text-foreground">{survey.title}</h4>
                                 {survey.description && (
-                                  <p className="text-xs text-zinc-500 mt-0.5">{survey.description}</p>
+                                  <p className="text-xs text-muted-foreground mt-0.5">{survey.description}</p>
                                 )}
                               </div>
-                              <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/60 shrink-0">
+                              <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 shrink-0">
                                 {survey.questionCount} Questions
                               </span>
                             </div>
 
                             {survey.questions && survey.questions.length > 0 && (
-                              <div className="pt-2 border-t border-zinc-200/60 space-y-2">
-                                <span className="text-[11px] font-bold text-zinc-600 uppercase tracking-wider">
+                              <div className="pt-2 border-t border-border/60 space-y-2">
+                                <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                                   Sample Question Items:
                                 </span>
                                 <div className="space-y-1.5">
                                   {survey.questions.slice(0, 3).map((q, idx) => (
                                     <div
                                       key={q.id || idx}
-                                      className="text-xs text-zinc-700 flex items-start gap-2 bg-white p-2 rounded border border-zinc-200/60"
+                                      className="text-xs text-foreground flex items-start gap-2 bg-card p-2 rounded border border-border/60"
                                     >
-                                      <span className="font-bold text-indigo-600 shrink-0">{idx + 1}.</span>
+                                      <span className="font-bold text-indigo-600 dark:text-indigo-400 shrink-0">{idx + 1}.</span>
                                       <span>{q.questionText}</span>
                                     </div>
                                   ))}
@@ -1089,10 +1089,10 @@ export default function ClinicalStudiesPage() {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h3 className="text-sm font-bold text-zinc-900">
+                        <h3 className="text-sm font-bold text-foreground">
                           Telemetry & Data Points ({activeStudy.dataCollection?.length || 0})
                         </h3>
-                        <p className="text-xs text-zinc-500">
+                        <p className="text-xs text-muted-foreground">
                           Longitudinal observations captured from participants.
                         </p>
                       </div>
@@ -1102,22 +1102,22 @@ export default function ClinicalStudiesPage() {
                         onClick={() => exportStudyAsCsv(activeStudy)}
                         className="text-xs h-8 cursor-pointer"
                       >
-                        <Download className="w-3.5 h-3.5 mr-1 text-emerald-600" /> Export All Observations
+                        <Download className="w-3.5 h-3.5 mr-1 text-emerald-600 dark:text-emerald-400" /> Export All Observations
                       </Button>
                     </div>
 
                     {(!activeStudy.dataCollection || activeStudy.dataCollection.length === 0) ? (
-                      <div className="p-12 text-center bg-zinc-50 border border-dashed border-zinc-200 rounded-xl">
-                        <Activity className="w-8 h-8 text-zinc-300 mx-auto mb-2" />
-                        <h4 className="text-xs font-semibold text-zinc-700">No Data Points Recorded Yet</h4>
-                        <p className="text-[11px] text-zinc-400 mt-1">
+                      <div className="p-12 text-center bg-muted/40 border border-dashed border-border rounded-xl">
+                        <Activity className="w-8 h-8 text-muted-foreground/40 mx-auto mb-2" />
+                        <h4 className="text-xs font-semibold text-foreground">No Data Points Recorded Yet</h4>
+                        <p className="text-[11px] text-muted-foreground mt-1">
                           As cohort participants submit journals and assessments, observations populate here.
                         </p>
                       </div>
                     ) : (
-                      <div className="border border-zinc-200 rounded-xl overflow-hidden max-h-96 overflow-y-auto">
+                      <div className="border border-border rounded-xl overflow-hidden max-h-96 overflow-y-auto">
                         <table className="w-full text-left text-xs">
-                          <thead className="bg-zinc-50 text-zinc-600 font-semibold border-b border-zinc-200 sticky top-0">
+                          <thead className="bg-muted/60 text-muted-foreground font-semibold border-b border-border sticky top-0">
                             <tr>
                               <th className="py-2.5 px-4">Collected Date</th>
                               <th className="py-2.5 px-4">Data Type</th>
@@ -1125,24 +1125,24 @@ export default function ClinicalStudiesPage() {
                               <th className="py-2.5 px-4">Observation Payload</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-zinc-100">
+                          <tbody className="divide-y divide-border/50">
                             {activeStudy.dataCollection.map((row) => (
-                              <tr key={row.id} className="hover:bg-zinc-50/60">
-                                <td className="py-2 px-4 text-zinc-500 whitespace-nowrap">
+                              <tr key={row.id} className="hover:bg-muted/30">
+                                <td className="py-2 px-4 text-muted-foreground whitespace-nowrap">
                                   {row.collectedDate
                                     ? new Date(row.collectedDate).toLocaleDateString()
                                     : "—"}
                                 </td>
-                                <td className="py-2 px-4 font-mono font-semibold text-indigo-700">
+                                <td className="py-2 px-4 font-mono font-semibold text-indigo-700 dark:text-indigo-300">
                                   {row.dataType}
                                 </td>
-                                <td className="py-2 px-4 text-zinc-600 font-mono text-[11px]">
+                                <td className="py-2 px-4 text-muted-foreground font-mono text-[11px]">
                                   {activeStudy.participants?.find((p) => p.id === row.participantId)
                                     ?.participantCode ||
                                     row.participantId?.slice(0, 8) ||
                                     "ANON"}
                                 </td>
-                                <td className="py-2 px-4 font-mono text-[11px] text-zinc-700 truncate max-w-xs">
+                                <td className="py-2 px-4 font-mono text-[11px] text-foreground truncate max-w-xs">
                                   {typeof row.dataValue === "object"
                                     ? JSON.stringify(row.dataValue)
                                     : String(row.dataValue)}
@@ -1158,7 +1158,7 @@ export default function ClinicalStudiesPage() {
                   /* Edit Tab */
                   <form onSubmit={handleEditSubmit} className="space-y-4">
                     <div className="space-y-1">
-                      <label className="text-xs font-semibold text-zinc-700">Study Title *</label>
+                      <label className="text-xs font-semibold text-foreground/90">Study Title *</label>
                       <Input
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
@@ -1168,7 +1168,7 @@ export default function ClinicalStudiesPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <label className="text-xs font-semibold text-zinc-700">Research Domain *</label>
+                        <label className="text-xs font-semibold text-foreground/90">Research Domain *</label>
                         <Input
                           value={editArea}
                           onChange={(e) => setEditArea(e.target.value)}
@@ -1176,7 +1176,7 @@ export default function ClinicalStudiesPage() {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs font-semibold text-zinc-700">Protocol Code</label>
+                        <label className="text-xs font-semibold text-foreground/90">Protocol Code</label>
                         <Input
                           value={editProtocol}
                           onChange={(e) => setEditProtocol(e.target.value)}
@@ -1186,7 +1186,7 @@ export default function ClinicalStudiesPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div className="space-y-1">
-                        <label className="text-xs font-semibold text-zinc-700">Target Sample Size</label>
+                        <label className="text-xs font-semibold text-foreground/90">Target Sample Size</label>
                         <Input
                           type="number"
                           min="1"
@@ -1195,9 +1195,9 @@ export default function ClinicalStudiesPage() {
                         />
                       </div>
                       <div className="space-y-1 sm:col-span-2">
-                        <label className="text-xs font-semibold text-zinc-700">Study Phase</label>
+                        <label className="text-xs font-semibold text-foreground/90">Study Phase</label>
                         <select
-                          className="w-full h-9 rounded-md border border-input bg-card px-3 text-xs"
+                          className="w-full h-9 rounded-md border border-input bg-background text-foreground px-3 text-xs"
                           value={editStatus}
                           onChange={(e) => setEditStatus(e.target.value as any)}
                         >
@@ -1212,7 +1212,7 @@ export default function ClinicalStudiesPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <label className="text-xs font-semibold text-zinc-700">Start Date</label>
+                        <label className="text-xs font-semibold text-foreground/90">Start Date</label>
                         <Input
                           type="date"
                           value={editStartDate}
@@ -1220,7 +1220,7 @@ export default function ClinicalStudiesPage() {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs font-semibold text-zinc-700">Estimated End Date</label>
+                        <label className="text-xs font-semibold text-foreground/90">Estimated End Date</label>
                         <Input
                           type="date"
                           value={editEndDate}
@@ -1230,16 +1230,16 @@ export default function ClinicalStudiesPage() {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-xs font-semibold text-zinc-700">Abstract / Description</label>
+                      <label className="text-xs font-semibold text-foreground/90">Abstract / Description</label>
                       <textarea
                         rows={4}
-                        className="w-full rounded-md border border-input bg-card p-2.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none"
+                        className="w-full rounded-md border border-input bg-background text-foreground p-2.5 text-xs focus:ring-1 focus:ring-indigo-500 outline-none"
                         value={editDescription}
                         onChange={(e) => setEditDescription(e.target.value)}
                       />
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-3 border-t">
+                    <div className="flex justify-end gap-2 pt-3 border-t border-border/60">
                       <Button
                         type="button"
                         variant="outline"
@@ -1262,7 +1262,7 @@ export default function ClinicalStudiesPage() {
               </div>
             </div>
           ) : (
-            <div className="p-12 text-center text-zinc-400">Study not found.</div>
+            <div className="p-12 text-center text-muted-foreground">Study not found.</div>
           )}
         </DialogContent>
       </Dialog>
