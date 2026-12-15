@@ -16,6 +16,9 @@ export const MessagesController = {
     if (!user?.id) {
       return c.json({ error: 'Unauthorized', message: 'Authentication required.' }, 401);
     }
+    if (user.role === 'super_admin') {
+      return c.json({ data: [] }, 200);
+    }
 
     try {
       const conversations = await MessagesService.listConversationsForUser(user.id, user.role || 'patient');
@@ -31,6 +34,9 @@ export const MessagesController = {
     const user = c.get('user');
     if (!user?.id) {
       return c.json({ error: 'Unauthorized', message: 'Authentication required.' }, 401);
+    }
+    if (user.role === 'super_admin') {
+      return c.json({ data: [] }, 200);
     }
 
     const otherUserId = c.req.param('otherUserId');
@@ -52,6 +58,15 @@ export const MessagesController = {
     const user = c.get('user');
     if (!user?.id) {
       return c.json({ error: 'Unauthorized', message: 'Authentication required.' }, 401);
+    }
+    if (user.role === 'super_admin') {
+      return c.json(
+        {
+          error: 'DemoModeRestricted',
+          message: 'Super Admin demo mode cannot send direct messages to patients or psychologists.',
+        },
+        403
+      );
     }
 
     try {
@@ -88,6 +103,9 @@ export const MessagesController = {
     const user = c.get('user');
     if (!user?.id) {
       return c.json({ error: 'Unauthorized', message: 'Authentication required.' }, 401);
+    }
+    if (user.role === 'super_admin') {
+      return c.json({ data: { unreadCount: 0 } }, 200);
     }
 
     try {

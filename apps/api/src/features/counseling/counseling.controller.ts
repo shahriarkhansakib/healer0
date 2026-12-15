@@ -46,7 +46,11 @@ export const CounselingController = {
       return c.json({ error: 'Bad Request', message: parsed.error.flatten().fieldErrors }, 400);
     }
     try {
-      const session = await CounselingService.createSession(user.id, parsed.data);
+      const payload = {
+        ...parsed.data,
+        provider: user.role === 'super_admin' ? parsed.data.provider : undefined,
+      };
+      const session = await CounselingService.createSession(user.id, payload);
       return c.json(session, 201);
     } catch (err: unknown) {
       logger.error({ err }, 'CounselingController.createSession failed');
@@ -118,7 +122,11 @@ export const CounselingController = {
       return c.json({ error: 'Bad Request', message: parsed.error.flatten().fieldErrors }, 400);
     }
     try {
-      const msg = await CounselingService.sendMessage(sessionId, user.id, parsed.data);
+      const payload = {
+        ...parsed.data,
+        provider: user.role === 'super_admin' ? parsed.data.provider : undefined,
+      };
+      const msg = await CounselingService.sendMessage(sessionId, user.id, payload);
       if (!msg) return c.json({ error: 'Not Found', message: 'Session not found.' }, 404);
       return c.json(msg, 201);
     } catch (err: unknown) {

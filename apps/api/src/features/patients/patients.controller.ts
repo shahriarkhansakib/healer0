@@ -18,6 +18,15 @@ export async function getDoctorPatientsHandler(c: Context) {
 export async function updatePatientRiskHandler(c: Context) {
   const user = c.get('user');
   if (!user?.id) throw new Error('Unauthorized');
+  if (user.role === 'super_admin') {
+    return c.json(
+      {
+        error: 'DemoModeRestricted',
+        message: 'Super Admin demo mode cannot modify patient clinical records.',
+      },
+      403
+    );
+  }
   const id = c.req.param('id');
   if (!id) throw new Error('Record ID is required');
   const body = await c.req.json();

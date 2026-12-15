@@ -21,17 +21,70 @@ import { logger } from '../../infra/lib/logger';
 export async function getOverviewHandler(c: Context) {
   const user = c.get('user');
   const stats = await getOverviewStats(user.id);
+  if (!stats && user.role === 'super_admin') {
+    return c.json({
+      data: {
+        todayAppointmentsCount: 0,
+        pendingPrescriptionsCount: 0,
+        activePatientsCount: 0,
+        avgRating: null,
+        todayAppointments: [],
+        criticalPatients: [],
+      },
+    });
+  }
   return c.json({ data: stats });
 }
 
 export async function getProfileHandler(c: Context) {
   const user = c.get('user');
   const profile = await getDoctorProfileByUserId(user.id);
+  if (!profile && user.role === 'super_admin') {
+    return c.json({
+      data: {
+        id: 'demo-super-admin-doctor',
+        userId: user.id,
+        name: user.name || 'Super Admin (Demo)',
+        email: user.email || '',
+        image: user.image ?? null,
+        specialization: 'Demo Preview (Super Admin)',
+        licenseNumber: 'DEMO-PREVIEW',
+        hospitalAffiliation: 'Healer Demo Sandbox',
+        dutyStartTime: '08:00',
+        dutyEndTime: '17:00',
+        offDay: 'Sunday',
+        bio: 'Read-only demo preview for Super Admin testing.',
+        settings: {
+          id: 'demo-settings',
+          doctorId: 'demo-super-admin-doctor',
+          autoAcceptBooking: true,
+          notificationEnabled: true,
+          language: 'en',
+          dutyStartTime: '08:00',
+          dutyEndTime: '17:00',
+          offDay: 'Sunday',
+          bio: 'Read-only demo preview for Super Admin testing.',
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        },
+        qualifications: [],
+      },
+    });
+  }
   return c.json({ data: profile });
 }
 
 export async function updateProfileHandler(c: Context) {
   const user = c.get('user');
+  if (user.role === 'super_admin') {
+    return c.json(
+      {
+        error: 'DemoModeRestricted',
+        message: 'Super Admin demo mode cannot create or modify a psychologist profile.',
+      },
+      403
+    );
+  }
   const body = await c.req.json();
   const updated = await updateDoctorProfileService(user.id, body);
   return c.json({ data: updated });
@@ -39,6 +92,15 @@ export async function updateProfileHandler(c: Context) {
 
 export async function updateSettingsHandler(c: Context) {
   const user = c.get('user');
+  if (user.role === 'super_admin') {
+    return c.json(
+      {
+        error: 'DemoModeRestricted',
+        message: 'Super Admin demo mode cannot create or modify a psychologist profile.',
+      },
+      403
+    );
+  }
   const body = await c.req.json();
   const updated = await updateDoctorSettingsService(user.id, body);
   return c.json({ data: updated });
@@ -46,6 +108,15 @@ export async function updateSettingsHandler(c: Context) {
 
 export async function addQualificationHandler(c: Context) {
   const user = c.get('user');
+  if (user.role === 'super_admin') {
+    return c.json(
+      {
+        error: 'DemoModeRestricted',
+        message: 'Super Admin demo mode cannot create or modify a psychologist profile.',
+      },
+      403
+    );
+  }
   const body = await c.req.json();
   const qual = await addQualificationService(user.id, body);
   return c.json({ data: qual }, 201);

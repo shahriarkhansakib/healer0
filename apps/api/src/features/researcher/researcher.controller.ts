@@ -21,6 +21,15 @@ export const ResearcherController = {
     try {
       const user = c.get('user') ?? (c.get('sessionData' as any) as any)?.user;
       if (!user) return c.json({ error: 'Unauthorized' }, 401);
+      if (user.role === 'super_admin') {
+        return c.json(
+          {
+            error: 'DemoModeRestricted',
+            message: 'Super Admin demo mode does not create a researcher profile.',
+          },
+          403
+        );
+      }
 
       const body = await c.req.json().catch(() => ({}));
       const isEnabled = typeof body.isEnabled === 'boolean' ? body.isEnabled : true;
@@ -40,6 +49,35 @@ export const ResearcherController = {
       if (!user) return c.json({ error: 'Unauthorized' }, 401);
 
       const summary = await ResearcherService.getDashboardSummary(user.id);
+      if (!summary && user.role === 'super_admin') {
+        return c.json({
+          data: {
+            profile: {
+              id: 'demo-super-admin',
+              userId: user.id,
+              fullName: user.name || 'Super Admin (Demo)',
+              email: user.email || '',
+              institution: 'Healer Demo Sandbox',
+              researchField: 'Platform Testing & QA',
+              designation: 'Super Admin Demo',
+              verificationStatus: 'Verified',
+              isActive: true,
+            },
+            summary: {
+              activeProjects: 0,
+              totalParticipants: 0,
+              completedSurveys: 0,
+              collectedRecords: 0,
+              updatedAt: new Date(),
+            },
+            recentProjects: [],
+            recentData: [],
+            collaborators: [],
+            irbPermission: null,
+            consentStats: { total: 0, consented: 0, rate: 100 },
+          },
+        });
+      }
       return c.json({ data: summary });
     } catch (err: unknown) {
       logger.error({ err }, 'ResearcherController.getDashboardSummary failed');

@@ -20,6 +20,15 @@ export async function getAppointmentsHandler(c: Context) {
 export async function updateAppointmentStatusHandler(c: Context) {
   const user = c.get('user');
   if (!user?.id) throw new Error('Unauthorized');
+  if (user.role === 'super_admin') {
+    return c.json(
+      {
+        error: 'DemoModeRestricted',
+        message: 'Super Admin demo mode cannot create or modify real patient-psychologist appointments.',
+      },
+      403
+    );
+  }
   const id = c.req.param('id');
   if (!id) throw new Error('Appointment ID is required');
   const body = await c.req.json();
@@ -90,6 +99,15 @@ export const AppointmentsController = {
   },
   async create(c: Context<{ Variables: AuthVariables }>) {
     const user = c.get('user');
+    if (user.role === 'super_admin') {
+      return c.json(
+        {
+          error: 'DemoModeRestricted',
+          message: 'Super Admin demo mode cannot create or modify real patient-psychologist appointments.',
+        },
+        403
+      );
+    }
     const rawBody = await c.req.json().catch(() => null);
     const parsed = CreateAppointmentSchema.safeParse(rawBody);
     if (!parsed.success) {
@@ -136,6 +154,15 @@ export const AppointmentsController = {
 
   async cancel(c: Context<{ Variables: AuthVariables }>) {
     const user = c.get('user');
+    if (user.role === 'super_admin') {
+      return c.json(
+        {
+          error: 'DemoModeRestricted',
+          message: 'Super Admin demo mode cannot create or modify real patient-psychologist appointments.',
+        },
+        403
+      );
+    }
     const id = requireParam(c, 'id');
     const rawBody = await c.req.json().catch(() => ({}));
     const parsed = CancelAppointmentSchema.safeParse(rawBody);
@@ -153,6 +180,15 @@ export const AppointmentsController = {
 
   async accept(c: Context<{ Variables: AuthVariables }>) {
     const user = c.get('user');
+    if (user.role === 'super_admin') {
+      return c.json(
+        {
+          error: 'DemoModeRestricted',
+          message: 'Super Admin demo mode cannot create or modify real patient-psychologist appointments.',
+        },
+        403
+      );
+    }
     const id = requireParam(c, 'id');
     try {
       const updated = await AppointmentsService.acceptAppointment(id, user.id);
@@ -167,6 +203,15 @@ export const AppointmentsController = {
 
   async decline(c: Context<{ Variables: AuthVariables }>) {
     const user = c.get('user');
+    if (user.role === 'super_admin') {
+      return c.json(
+        {
+          error: 'DemoModeRestricted',
+          message: 'Super Admin demo mode cannot create or modify real patient-psychologist appointments.',
+        },
+        403
+      );
+    }
     const id = requireParam(c, 'id');
     const rawBody = await c.req.json().catch(() => ({}));
     const parsed = DeclineAppointmentSchema.safeParse(rawBody);
@@ -186,6 +231,15 @@ export const AppointmentsController = {
 
   async reschedule(c: Context<{ Variables: AuthVariables }>) {
     const user = c.get('user');
+    if (user.role === 'super_admin') {
+      return c.json(
+        {
+          error: 'DemoModeRestricted',
+          message: 'Super Admin demo mode cannot create or modify real patient-psychologist appointments.',
+        },
+        403
+      );
+    }
     const id = requireParam(c, 'id');
     const rawBody = await c.req.json().catch(() => ({}));
     const parsed = RescheduleAppointmentSchema.safeParse(rawBody);
@@ -205,6 +259,15 @@ export const AppointmentsController = {
 
   async complete(c: Context<{ Variables: AuthVariables }>) {
     const user = c.get('user');
+    if (user.role === 'super_admin') {
+      return c.json(
+        {
+          error: 'DemoModeRestricted',
+          message: 'Super Admin demo mode cannot create or modify real patient-psychologist appointments.',
+        },
+        403
+      );
+    }
     const id = requireParam(c, 'id');
     const rawBody = await c.req.json().catch(() => ({}));
     const parsed = CompleteAppointmentSchema.safeParse(rawBody);
@@ -283,6 +346,15 @@ export const AppointmentsController = {
 
   async submitReview(c: Context<{ Variables: AuthVariables }>) {
     const user = c.get('user');
+    if (user.role === 'super_admin') {
+      return c.json(
+        {
+          error: 'DemoModeRestricted',
+          message: 'Super Admin demo mode cannot create or modify real patient-psychologist appointments.',
+        },
+        403
+      );
+    }
     const id = requireParam(c, 'id');
     const rawBody = await c.req.json().catch(() => null);
     const parsed = SubmitReviewSchema.safeParse(rawBody);

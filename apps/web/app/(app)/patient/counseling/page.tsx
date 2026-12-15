@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
-import { Bot, Send, CheckCircle2, Clock, Plus, ShieldAlert, Cpu, ChevronDown, Check, Sparkles, Trash2, AlertCircle, ArrowLeft } from "lucide-react";
+import { useSession } from "@/lib/auth-client";
+import { Bot, Send, CheckCircle2, Clock, Plus, ShieldAlert, Cpu, ChevronDown, Check, Sparkles, Trash2, ArrowLeft, HeartHandshake } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,6 +30,8 @@ interface CounselingMessage {
 
 export default function CounselingPage() {
   const queryClient = useQueryClient();
+  const { data: session } = useSession();
+  const isSuperAdmin = (session?.user as { role?: string } | undefined)?.role === 'super_admin';
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [selectedType, setSelectedType] = useState<'Basic Counseling' | 'Deep Counseling' | 'Crisis Support'>('Basic Counseling');
   const [selectedProvider, setSelectedProvider] = useState<'groq' | 'tokenharbor' | 'auto'>('groq');
@@ -76,7 +79,11 @@ export default function CounselingPage() {
     mutationFn: (sessionType: string) =>
       apiFetch<CounselingSession>('/counseling/sessions', {
         method: 'POST',
-        body: JSON.stringify({ sessionType, provider: selectedProvider }),
+        body: JSON.stringify(
+          isSuperAdmin
+            ? { sessionType, provider: selectedProvider }
+            : { sessionType }
+        ),
       }),
     onSuccess: (newSession) => {
       toast.success("New counseling session started.");
@@ -93,7 +100,11 @@ export default function CounselingPage() {
     mutationFn: (text: string) =>
       apiFetch<CounselingMessage>(`/counseling/sessions/${currentSessionId}/messages`, {
         method: 'POST',
-        body: JSON.stringify({ messageText: text, provider: selectedProvider }),
+        body: JSON.stringify(
+          isSuperAdmin
+            ? { messageText: text, provider: selectedProvider }
+            : { messageText: text }
+        ),
       }),
     onSuccess: () => {
       setInputMessage("");
@@ -173,18 +184,26 @@ export default function CounselingPage() {
   const currentEngine = engineOptions.find((o) => o.id === selectedProvider) || engineOptions[0];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">AI Counseling Sanctuary</h1>
-        <p className="text-sm text-muted-foreground">
-          24/7 confidential counseling and emotional validation with selectable AI engines.
-        </p>
+    <div className="counseling-theme rounded-2xl p-4 sm:p-6 border border-border/70 bg-background/85 space-y-6 max-w-7xl mx-auto shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2 border-b border-border/60">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary/12 text-primary border border-primary/20">
+            <HeartHandshake className="w-3.5 h-3.5" />
+            Private &amp; Confidential Sanctuary
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">AI Counseling Sanctuary</h1>
+          <p className="text-sm text-muted-foreground">
+            {isSuperAdmin
+              ? '24/7 confidential counseling and emotional support — Super Admin engine testing enabled.'
+              : '24/7 confidential counseling and emotional support in a calm, private space.'}
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 min-h-[520px] lg:h-[720px]">
         {/* Left Column: Sessions List & Start New */}
         <div className={cn("flex flex-col gap-4", activeSessionId && "hidden lg:flex")}>
-          <Card className="flex-1 flex flex-col overflow-hidden">
+          <Card className="flex-1 flex flex-col overflow-hidden border-border/80 shadow-xs">
             <CardHeader className="pb-3 border-b">
               <CardTitle className="text-base font-semibold">Your Sessions</CardTitle>
               <CardDescription>Select or start a conversation</CardDescription>
@@ -284,10 +303,10 @@ export default function CounselingPage() {
 
         {/* Right Column: Chat Window */}
         <div className={cn("lg:col-span-2", !activeSessionId && "hidden lg:block")}>
-          <Card className="h-full flex flex-col overflow-hidden">
+          <Card className="h-full flex flex-col overflow-hidden border-border/80 shadow-xs">
             {activeSession ? (
               <>
-                <CardHeader className="py-3 px-4 sm:px-5 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <CardHeader className="py-3.5 px-4 sm:px-5 border-b border-border/70 bg-card/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   <div className="flex items-center gap-2.5 sm:gap-3">
                     <Button
                       variant="ghost"
@@ -316,75 +335,76 @@ export default function CounselingPage() {
                     </div>
                   </div>
 
-                  {/* Engine Model Dropdown, End & Delete Session */}
+                  {/* Engine Model Dropdown (Super Admin Only), End & Delete Session */}
                   <div className="flex items-center gap-2 flex-wrap">
-                    {/* Redesigned Dropdown Menu */}
-                    <div className="relative" ref={dropdownRef}>
-                      <button
-                        type="button"
-                        onClick={() => setIsDropdownOpen((prev) => !prev)}
-                        className="flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-muted/50 hover:bg-muted text-xs font-medium transition-all shadow-xs"
-                        aria-expanded={isDropdownOpen}
-                        aria-haspopup="true"
-                      >
-                        <Cpu className="w-3.5 h-3.5 text-primary" />
-                        <span className="text-muted-foreground">Engine:</span>
-                        <span className="font-semibold text-foreground">
-                          {currentEngine.label}
-                        </span>
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 text-muted-foreground transition-transform duration-200 ${
-                            isDropdownOpen ? 'rotate-180' : ''
-                          }`}
-                        />
-                      </button>
+                    {isSuperAdmin && (
+                      <div className="relative" ref={dropdownRef}>
+                        <button
+                          type="button"
+                          onClick={() => setIsDropdownOpen((prev) => !prev)}
+                          className="flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-muted/50 hover:bg-muted text-xs font-medium transition-all shadow-xs"
+                          aria-expanded={isDropdownOpen}
+                          aria-haspopup="true"
+                        >
+                          <Cpu className="w-3.5 h-3.5 text-primary" />
+                          <span className="text-muted-foreground">Engine:</span>
+                          <span className="font-semibold text-foreground">
+                            {currentEngine.label}
+                          </span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 text-muted-foreground transition-transform duration-200 ${
+                              isDropdownOpen ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
 
-                      {isDropdownOpen && (
-                        <div className="absolute right-0 mt-1.5 w-64 rounded-xl border bg-card p-1.5 shadow-xl z-50">
-                          <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
-                            <span>Select AI Engine</span>
-                            <Sparkles className="w-3 h-3 text-primary/70" />
-                          </div>
-                          <div className="space-y-1 mt-1">
-                            {engineOptions.map((item) => {
-                              const isSelected = selectedProvider === item.id;
-                              return (
-                                <button
-                                  key={item.id}
-                                  type="button"
-                                  onClick={() => {
-                                    setSelectedProvider(item.id);
-                                    setIsDropdownOpen(false);
-                                  }}
-                                  className={`w-full text-left px-2.5 py-2 rounded-lg text-xs transition-colors flex items-center justify-between ${
-                                    isSelected
-                                      ? 'bg-primary/10 text-primary font-medium'
-                                      : 'hover:bg-muted text-foreground'
-                                  }`}
-                                >
-                                  <div className="flex-1 pr-2">
-                                    <div className="flex items-center gap-1.5">
-                                      <span className="font-semibold text-foreground">{item.label}</span>
-                                      <span
-                                        className={`text-[9px] px-1.5 py-0.2 rounded font-medium ${item.badgeClass}`}
-                                      >
-                                        {item.badge}
-                                      </span>
+                        {isDropdownOpen && (
+                          <div className="absolute right-0 mt-1.5 w-64 rounded-xl border bg-popover p-1.5 shadow-xl z-50">
+                            <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
+                              <span>Select AI Engine</span>
+                              <Sparkles className="w-3 h-3 text-primary/70" />
+                            </div>
+                            <div className="space-y-1 mt-1">
+                              {engineOptions.map((item) => {
+                                const isSelected = selectedProvider === item.id;
+                                return (
+                                  <button
+                                    key={item.id}
+                                    type="button"
+                                    onClick={() => {
+                                      setSelectedProvider(item.id);
+                                      setIsDropdownOpen(false);
+                                    }}
+                                    className={`w-full text-left px-2.5 py-2 rounded-lg text-xs transition-colors flex items-center justify-between ${
+                                      isSelected
+                                        ? 'bg-primary/10 text-primary font-medium'
+                                        : 'hover:bg-muted text-foreground'
+                                    }`}
+                                  >
+                                    <div className="flex-1 pr-2">
+                                      <div className="flex items-center gap-1.5">
+                                        <span className="font-semibold text-foreground">{item.label}</span>
+                                        <span
+                                          className={`text-[9px] px-1.5 py-0.2 rounded font-medium ${item.badgeClass}`}
+                                        >
+                                          {item.badge}
+                                        </span>
+                                      </div>
+                                      <p className="text-[10px] text-muted-foreground mt-0.5 leading-snug">
+                                        {item.description}
+                                      </p>
                                     </div>
-                                    <p className="text-[10px] text-muted-foreground mt-0.5 leading-snug">
-                                      {item.description}
-                                    </p>
-                                  </div>
-                                  {isSelected && (
-                                    <Check className="w-4 h-4 text-primary shrink-0 ml-1" />
-                                  )}
-                                </button>
-                              );
-                            })}
+                                    {isSelected && (
+                                      <Check className="w-4 h-4 text-primary shrink-0 ml-1" />
+                                    )}
+                                  </button>
+                                );
+                              })}
+                            </div>
                           </div>
-                        </div>
-                      )}
-                    </div>
+                        )}
+                      </div>
+                    )}
 
                     {activeSession.status === 'Active' && (
                       <Button
@@ -415,38 +435,51 @@ export default function CounselingPage() {
                 </CardHeader>
 
                 {/* Message Log */}
-                <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-muted/10">
+                <div
+                  className="flex-1 overflow-y-auto p-5 space-y-4"
+                  style={{ backgroundColor: 'var(--counseling-canvas)' }}
+                >
                   {loadingMessages ? (
                     <p className="text-xs text-muted-foreground text-center py-6">Loading conversation...</p>
                   ) : messages && messages.length > 0 ? (
                     <>
                       {[...messages].reverse().map((msg) => {
                         const isUser = msg.sender === 'User';
+                        const showBadge =
+                          !!msg.emotionDetected &&
+                          (isUser ||
+                            isSuperAdmin ||
+                            msg.emotionDetected.toLowerCase().includes('crisis'));
                         return (
                           <div
                             key={msg.id}
                             className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                           >
                             <div
-                              className={`max-w-[80%] rounded-2xl p-4 text-sm leading-relaxed ${
+                              className={`max-w-[82%] rounded-2xl px-4 py-3.5 text-sm leading-relaxed ${
                                 isUser
-                                  ? 'bg-primary text-primary-foreground rounded-br-none'
-                                  : 'bg-card border text-foreground rounded-bl-none shadow-xs'
+                                  ? 'text-primary-foreground rounded-br-sm shadow-xs'
+                                  : 'border border-border/80 text-foreground rounded-bl-sm shadow-xs'
                               }`}
+                              style={{
+                                backgroundColor: isUser
+                                  ? 'var(--counseling-user-bubble)'
+                                  : 'var(--counseling-ai-bubble)',
+                              }}
                             >
                               <p className="whitespace-pre-wrap">{msg.messageText}</p>
                             </div>
-                            <div className="flex items-center gap-2 mt-1 px-1 text-[10px] text-muted-foreground">
+                            <div className="flex items-center gap-2 mt-1.5 px-1 text-[10px] text-muted-foreground">
                               <span>
                                 {new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                               </span>
-                              {msg.emotionDetected && (
+                              {showBadge && msg.emotionDetected && (
                                 <span
                                   className={`px-1.5 py-0.5 rounded font-medium ${
                                     msg.emotionDetected.toLowerCase().includes('crisis')
                                       ? 'bg-red-500/15 text-red-600 dark:text-red-400'
                                       : isUser
-                                        ? 'bg-primary/10 text-primary-foreground/90 font-medium'
+                                        ? 'bg-primary/12 text-primary font-medium'
                                         : msg.emotionDetected.includes('MiMo')
                                           ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 font-semibold'
                                           : msg.emotionDetected.includes('Groq')
@@ -464,14 +497,19 @@ export default function CounselingPage() {
 
                       {sendMessageMutation.isPending && (
                         <div className="flex flex-col items-start">
-                          <div className="bg-card border text-foreground rounded-2xl rounded-bl-none p-3.5 shadow-xs flex items-center gap-2.5">
+                          <div
+                            className="border border-border/80 text-foreground rounded-2xl rounded-bl-sm p-3.5 shadow-xs flex items-center gap-2.5"
+                            style={{ backgroundColor: 'var(--counseling-ai-bubble)' }}
+                          >
                             <Bot className="w-4 h-4 text-primary animate-pulse" />
                             <span className="text-xs text-muted-foreground flex items-center gap-1.5">
-                              {selectedProvider === 'groq'
-                                ? 'Groq (120B) is reflecting'
-                                : selectedProvider === 'tokenharbor'
-                                  ? 'Token Harbor (MiMo) is reflecting'
-                                  : 'AI Counselor is reflecting'}
+                              {isSuperAdmin
+                                ? selectedProvider === 'groq'
+                                  ? 'Groq (120B) is reflecting'
+                                  : selectedProvider === 'tokenharbor'
+                                    ? 'Token Harbor (MiMo) is reflecting'
+                                    : 'AI Counselor is reflecting'
+                                : 'AI Counselor is reflecting'}
                               <span className="inline-flex gap-1">
                                 <span className="w-1.5 h-1.5 rounded-full bg-primary/60 animate-bounce" />
                                 <span className="w-1.5 h-1.5 rounded-full bg-primary/60 animate-bounce [animation-delay:150ms]" />

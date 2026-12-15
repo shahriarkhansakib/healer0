@@ -310,4 +310,71 @@
     color: var(--foreground);
     background-color: var(--background);
   }
+
+  /* Calming Sanctuary Theme for AI Counseling (Warm Sage Light & Deep Twilight-Teal Dark) */
+  .counseling-theme {
+    --background: oklch(0.955 0.012 165);
+    --foreground: oklch(0.21 0.020 185);
+
+    --card: oklch(0.985 0.007 165);
+    --card-foreground: oklch(0.21 0.020 185);
+
+    --popover: oklch(0.99 0.006 165);
+    --popover-foreground: oklch(0.21 0.020 185);
+
+    --primary: oklch(0.47 0.11 174);
+    --primary-foreground: oklch(0.98 0.005 165);
+
+    --secondary: oklch(0.91 0.016 170);
+    --secondary-foreground: oklch(0.24 0.022 185);
+
+    --muted: oklch(0.92 0.014 168);
+    --muted-foreground: oklch(0.43 0.020 180);
+
+    --accent: oklch(0.90 0.024 185);
+    --accent-foreground: oklch(0.22 0.030 185);
+
+    --border: oklch(0.84 0.018 170);
+    --input: oklch(0.87 0.014 170);
+    --ring: oklch(0.47 0.11 174);
+
+    --counseling-canvas: oklch(0.935 0.014 168);
+    --counseling-ai-bubble: oklch(0.99 0.005 165);
+    --counseling-user-bubble: oklch(0.47 0.11 174);
+
+    color: var(--foreground);
+  }
+
+  .dark .counseling-theme {
+    --background: oklch(0.17 0.020 198);
+    --foreground: oklch(0.94 0.012 175);
+
+    --card: oklch(0.21 0.024 198);
+    --card-foreground: oklch(0.94 0.012 175);
+
+    --popover: oklch(0.23 0.024 198);
+    --popover-foreground: oklch(0.94 0.012 175);
+
+    --primary: oklch(0.69 0.125 174);
+    --primary-foreground: oklch(0.15 0.025 198);
+
+    --secondary: oklch(0.25 0.025 198);
+    --secondary-foreground: oklch(0.89 0.014 175);
+
+    --muted: oklch(0.25 0.022 198);
+    --muted-foreground: oklch(0.71 0.020 180);
+
+    --accent: oklch(0.28 0.038 184);
+    --accent-foreground: oklch(0.93 0.030 175);
+
+    --border: oklch(0.30 0.026 196);
+    --input: oklch(0.28 0.024 196);
+    --ring: oklch(0.69 0.125 174);
+
+    --counseling-canvas: oklch(0.155 0.018 200);
+    --counseling-ai-bubble: oklch(0.23 0.024 196);
+    --counseling-user-bubble: oklch(0.54 0.115 174);
+
+    color: var(--foreground);
+  }
 }

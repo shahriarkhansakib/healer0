@@ -14,6 +14,15 @@ export async function getSessionNotesHandler(c: Context) {
 export async function createSessionNoteHandler(c: Context) {
   const user = c.get('user');
   if (!user?.id) throw new Error('Unauthorized');
+  if (user.role === 'super_admin') {
+    return c.json(
+      {
+        error: 'DemoModeRestricted',
+        message: 'Super Admin demo mode cannot create clinical session notes or prescriptions.',
+      },
+      403
+    );
+  }
   const body = await c.req.json();
   const note = await createSessionNoteService(user.id, body);
   return c.json({ data: note }, 201);
@@ -29,6 +38,15 @@ export async function getPrescriptionsHandler(c: Context) {
 export async function createPrescriptionHandler(c: Context) {
   const user = c.get('user');
   if (!user?.id) throw new Error('Unauthorized');
+  if (user.role === 'super_admin') {
+    return c.json(
+      {
+        error: 'DemoModeRestricted',
+        message: 'Super Admin demo mode cannot create clinical session notes or prescriptions.',
+      },
+      403
+    );
+  }
   const body = await c.req.json();
   const rx = await createPrescriptionService(user.id, body);
   return c.json({ data: rx }, 201);

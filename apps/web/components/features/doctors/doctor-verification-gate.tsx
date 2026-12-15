@@ -56,8 +56,8 @@ export function DoctorVerificationGate({ children }: { children: React.ReactNode
   if (isLoading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-16 bg-slate-200/70 rounded-2xl" />
-        <div className="h-72 bg-slate-100 rounded-2xl" />
+        <div className="h-16 bg-muted rounded-2xl" />
+        <div className="h-72 bg-card border border-border rounded-2xl" />
       </div>
     );
   }
@@ -81,10 +81,10 @@ export function DoctorVerificationGate({ children }: { children: React.ReactNode
         className={cn(
           "w-full text-left rounded-2xl border p-4 sm:p-5 transition-all cursor-pointer shadow-xs hover:shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4",
           isPending
-            ? "bg-sky-50 border-sky-200 text-sky-950 hover:bg-sky-100/70"
+            ? "bg-sky-50 border-sky-200 text-sky-950 hover:bg-sky-100/70 dark:bg-sky-950/45 dark:border-sky-800/70 dark:text-sky-100 dark:hover:bg-sky-950/65"
             : isRejected
-              ? "bg-rose-50 border-rose-200 text-rose-950 hover:bg-rose-100/70"
-              : "bg-amber-50 border-amber-200 text-amber-950 hover:bg-amber-100/70",
+              ? "bg-rose-50 border-rose-200 text-rose-950 hover:bg-rose-100/70 dark:bg-rose-950/45 dark:border-rose-800/70 dark:text-rose-100 dark:hover:bg-rose-950/65"
+              : "bg-amber-50 border-amber-200 text-amber-950 hover:bg-amber-100/70 dark:bg-amber-950/45 dark:border-amber-800/70 dark:text-amber-100 dark:hover:bg-amber-950/65",
         )}
       >
         <div className="flex items-start gap-3.5">
@@ -92,10 +92,10 @@ export function DoctorVerificationGate({ children }: { children: React.ReactNode
             className={cn(
               "p-2.5 rounded-xl shrink-0 mt-0.5",
               isPending
-                ? "bg-sky-100 text-sky-700"
+                ? "bg-sky-100 text-sky-700 dark:bg-sky-900/60 dark:text-sky-300"
                 : isRejected
-                  ? "bg-rose-100 text-rose-700"
-                  : "bg-amber-100 text-amber-700",
+                  ? "bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300"
+                  : "bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300",
             )}
           >
             {isPending ? (
@@ -130,10 +130,10 @@ export function DoctorVerificationGate({ children }: { children: React.ReactNode
           className={cn(
             "inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold shrink-0 shadow-2xs",
             isPending
-              ? "bg-sky-700 text-white"
+              ? "bg-sky-700 dark:bg-sky-600 text-white"
               : isRejected
-                ? "bg-rose-700 text-white"
-                : "bg-amber-700 text-white",
+                ? "bg-rose-700 dark:bg-rose-600 text-white"
+                : "bg-amber-700 dark:bg-amber-600 text-white",
           )}
         >
           {isPending ? "View Submission" : isRejected ? "Resubmit Credentials" : "Verify Now"}
@@ -141,17 +141,17 @@ export function DoctorVerificationGate({ children }: { children: React.ReactNode
       </button>
 
       {/* Locked Dashboard Sections State */}
-      <div className="bg-[#f6fbf9] border border-emerald-200/80 rounded-2xl p-6 sm:p-8 shadow-xs">
+      <div className="bg-[#f6fbf9] border border-emerald-200/80 dark:bg-card dark:border-border rounded-2xl p-6 sm:p-8 shadow-xs">
         <div className="max-w-2xl mx-auto text-center space-y-4">
-          <div className="mx-auto w-14 h-14 rounded-2xl bg-emerald-100/80 border border-emerald-200 flex items-center justify-center text-teal-700">
+          <div className="mx-auto w-14 h-14 rounded-2xl bg-emerald-100/80 border border-emerald-200 text-teal-700 dark:bg-teal-500/15 dark:border-teal-500/30 dark:text-teal-300 flex items-center justify-center">
             <Lock className="w-7 h-7" />
           </div>
 
           <div className="space-y-1.5">
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-foreground">
               Psychologist Dashboard Locked
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-600 dark:text-muted-foreground">
               Every section in the psychologist dashboard is locked until your credentials are verified by a Super Admin.
             </p>
           </div>
@@ -162,13 +162,13 @@ export function DoctorVerificationGate({ children }: { children: React.ReactNode
               return (
                 <div
                   key={section.label}
-                  className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-emerald-200/70 bg-[#edf6f2] text-slate-600 select-none"
+                  className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border border-emerald-200/70 bg-[#edf6f2] text-slate-600 dark:border-border dark:bg-muted/60 dark:text-muted-foreground select-none"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <Icon className="w-4 h-4 shrink-0 text-slate-400" />
+                    <Icon className="w-4 h-4 shrink-0 text-slate-400 dark:text-muted-foreground/70" />
                     <span className="text-xs font-medium truncate">{section.label}</span>
                   </div>
-                  <Lock className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                  <Lock className="w-3.5 h-3.5 shrink-0 text-slate-400 dark:text-muted-foreground/70" />
                 </div>
               );
             })}
@@ -178,7 +178,7 @@ export function DoctorVerificationGate({ children }: { children: React.ReactNode
             <Button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="bg-teal-600 hover:bg-teal-700 text-white rounded-xl px-5"
+              className="bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-400 dark:text-slate-950 text-white rounded-xl px-5"
             >
               <ShieldAlert className="w-4 h-4 mr-2" />
               {isPending

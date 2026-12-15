@@ -63,13 +63,14 @@ export async function middleware(req: NextRequest) {
     }
 
     // --- Domain Protection (Profiles & Roles) ---
-    if (pathname.startsWith('/patient') && !profiles?.isPatient && user.role !== 'patient' && user.role !== 'user') {
+    const isSuperAdmin = user.role === 'super_admin';
+    if (pathname.startsWith('/patient') && !isSuperAdmin && !profiles?.isPatient && user.role !== 'patient' && user.role !== 'user') {
       return NextResponse.redirect(new URL('/', req.url));
     }
-    if (pathname.startsWith('/doctor') && !profiles?.isDoctor && user.role !== 'doctor') {
+    if (pathname.startsWith('/doctor') && !isSuperAdmin && !profiles?.isDoctor && user.role !== 'doctor') {
       return NextResponse.redirect(new URL('/', req.url));
     }
-    if (pathname.startsWith('/researcher') && !profiles?.isResearcher && user.role !== 'researcher') {
+    if (pathname.startsWith('/researcher') && !isSuperAdmin && !profiles?.isResearcher && user.role !== 'researcher') {
       return NextResponse.redirect(new URL('/', req.url));
     }
     
