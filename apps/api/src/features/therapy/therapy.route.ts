@@ -11,8 +11,10 @@ const therapyRouter = new Hono();
 
 therapyRouter.use('*', requireAuth, requireActiveAccount);
 
-// Programme creation is admin-only — patients consume, admins curate.
+// Programme creation, editing & deletion are admin-only — patients consume, admins curate.
 therapyRouter.post('/programs', requireRole('admin'), TherapyController.createProgram);
+therapyRouter.patch('/programs/:id', requireRole('admin'), TherapyController.updateProgram);
+therapyRouter.delete('/programs/:id', requireRole('admin'), TherapyController.deleteProgram);
 
 // Programme catalogue — readable by all authenticated patients.
 therapyRouter.get('/programs', requireProfile('patient'), TherapyController.listPrograms);

@@ -80,4 +80,44 @@ export const adminController = {
       return c.json({ error: 'Bad Request', message }, 400);
     }
   },
+
+  async getTherapyPrograms(c: Context) {
+    try {
+      const programs = await adminService.listTherapyPrograms();
+      return c.json(programs, 200);
+    } catch (err: unknown) {
+      logger.error({ err }, 'Error in adminController.getTherapyPrograms');
+      const message = err instanceof Error ? err.message : 'Failed to retrieve therapy programs.';
+      return c.json({ error: 'Internal Server Error', message }, 500);
+    }
+  },
+
+  async getAssessments(c: Context) {
+    try {
+      const list = await adminService.listAssessments();
+      return c.json(list, 200);
+    } catch (err: unknown) {
+      logger.error({ err }, 'Error in adminController.getAssessments');
+      const message = err instanceof Error ? err.message : 'Failed to retrieve assessments.';
+      return c.json({ error: 'Internal Server Error', message }, 500);
+    }
+  },
+
+  async getAssessmentById(c: Context) {
+    try {
+      const id = c.req.param('id');
+      if (!id) {
+        return c.json({ error: 'Bad Request', message: 'Assessment ID is required.' }, 400);
+      }
+      const assessment = await adminService.getAssessmentById(id);
+      if (!assessment) {
+        return c.json({ error: 'Not Found', message: 'Assessment not found.' }, 404);
+      }
+      return c.json(assessment, 200);
+    } catch (err: unknown) {
+      logger.error({ err }, 'Error in adminController.getAssessmentById');
+      const message = err instanceof Error ? err.message : 'Failed to retrieve assessment details.';
+      return c.json({ error: 'Internal Server Error', message }, 500);
+    }
+  },
 };

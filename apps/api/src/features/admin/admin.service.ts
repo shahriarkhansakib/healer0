@@ -6,7 +6,11 @@ import {
   researcherProfiles,
   appointments,
   crisisEvents,
+  therapyPrograms,
+  assessments,
+  assessmentQuestions,
   eq,
+  asc,
   desc,
   sql,
   and,
@@ -216,6 +220,41 @@ export const adminService = {
       .returning();
 
     return updated;
+  },
+
+  /**
+   * Lists all therapy programs for the admin catalogue (newest first).
+   */
+  async listTherapyPrograms() {
+    return db.query.therapyPrograms.findMany({
+      orderBy: [desc(therapyPrograms.createdAt)],
+    });
+  },
+
+  /**
+   * Lists all assessments for the admin catalogue (newest first).
+   */
+  async listAssessments() {
+    return db.query.assessments.findMany({
+      orderBy: [desc(assessments.createdAt)],
+    });
+  },
+
+  /**
+   * Retrieves a single assessment with all ordered questions for admin editing.
+   */
+  async getAssessmentById(id: string) {
+    const assessment = await db.query.assessments.findFirst({
+      where: eq(assessments.id, id),
+    });
+    if (!assessment) return null;
+
+    const questions = await db.query.assessmentQuestions.findMany({
+      where: eq(assessmentQuestions.assessmentId, assessment.id),
+      orderBy: [asc(assessmentQuestions.orderIndex)],
+    });
+
+    return { ...assessment, questions };
   },
 };
 

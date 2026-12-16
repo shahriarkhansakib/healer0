@@ -104,6 +104,7 @@ export const getSidebarConfig = (role?: SystemRole | string): RoleSidebarConfig 
         mainNav: [
           { href: '/admin', label: 'Overview', icon: <ShieldCheck className="w-4 h-4" /> },
           { href: '/admin/users', label: 'Users', icon: <Users className="w-4 h-4" /> },
+          { href: '/admin/therapy-assessments', label: 'Therapy & Assessments', icon: <ClipboardList className="w-4 h-4" /> },
         ],
         footerNav: [],
       };

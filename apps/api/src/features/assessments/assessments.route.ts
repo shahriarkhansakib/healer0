@@ -20,7 +20,9 @@ assessmentsRouter.get('/', requireProfile('patient'), AssessmentsController.list
 assessmentsRouter.get('/:id', requireProfile('patient'), AssessmentsController.getAssessment);
 assessmentsRouter.post('/:id/submit', requireProfile('patient'), AssessmentsController.submitAssessment);
 
-// Assessment authoring (admin-only)
+// Assessment authoring, editing & deletion (admin-only)
 assessmentsRouter.post('/', requireRole('admin'), AssessmentsController.createAssessment);
+assessmentsRouter.patch('/:id', requireRole('admin'), AssessmentsController.updateAssessment);
+assessmentsRouter.delete('/:id', requireRole('admin'), AssessmentsController.deleteAssessment);
 
 export { assessmentsRouter };

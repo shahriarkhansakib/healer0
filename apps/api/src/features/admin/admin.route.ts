@@ -12,5 +12,8 @@ adminRouter.get('/stats', adminController.getStats);
 adminRouter.get('/users', adminController.getUsers);
 adminRouter.patch('/users/:id/status', adminController.updateUserStatus);
 adminRouter.patch('/doctors/:id/verify', adminController.verifyDoctor);
+adminRouter.get('/therapy-programs', adminController.getTherapyPrograms);
+adminRouter.get('/assessments', adminController.getAssessments);
+adminRouter.get('/assessments/:id', adminController.getAssessmentById);
 
 export { adminRouter };

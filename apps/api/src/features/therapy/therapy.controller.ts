@@ -17,8 +17,8 @@ const CreateProgramSchema = z.object({
   dailyMinutes: z.number().int().min(1).max(120).optional(),
   emoji: z.string().max(20).optional(),
   gradientStyle: z.string().max(50).optional(),
-  audioUrl: z.string().url().optional(),
-  videoUrl: z.string().url().optional(),
+  audioUrl: z.string().url().nullable().optional(),
+  videoUrl: z.string().url().nullable().optional(),
 });
 
 const UpdateProgressSchema = z.object({
@@ -64,6 +64,37 @@ export const TherapyController = {
       return c.json(program, 201);
     } catch (err: unknown) {
       logger.error({ err }, 'TherapyController.createProgram failed');
+      const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
+      return c.json({ error: 'Internal Server Error', message }, 500);
+    }
+  },
+
+  async updateProgram(c: Context<{ Variables: AuthVariables }>) {
+    const id = requireParam(c, 'id');
+    const rawBody = await c.req.json().catch(() => null);
+    const parsed = CreateProgramSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      return c.json({ error: 'Bad Request', message: parsed.error.flatten().fieldErrors }, 400);
+    }
+    try {
+      const updated = await TherapyService.updateProgram(id, parsed.data);
+      if (!updated) return c.json({ error: 'Not Found', message: 'Program not found.' }, 404);
+      return c.json(updated, 200);
+    } catch (err: unknown) {
+      logger.error({ err }, 'TherapyController.updateProgram failed');
+      const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
+      return c.json({ error: 'Internal Server Error', message }, 500);
+    }
+  },
+
+  async deleteProgram(c: Context<{ Variables: AuthVariables }>) {
+    const id = requireParam(c, 'id');
+    try {
+      const deleted = await TherapyService.deleteProgram(id);
+      if (!deleted) return c.json({ error: 'Not Found', message: 'Program not found.' }, 404);
+      return c.json({ success: true, id: deleted.id }, 200);
+    } catch (err: unknown) {
+      logger.error({ err }, 'TherapyController.deleteProgram failed');
       const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
       return c.json({ error: 'Internal Server Error', message }, 500);
     }

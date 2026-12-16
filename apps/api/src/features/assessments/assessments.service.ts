@@ -833,6 +833,69 @@ function evaluateAssessmentScore(
   };
 }
 
+type AssessmentQuestionPayload = {
+  questionCode?: string;
+  questionText: string;
+  options?: Array<{ id: string; label: string; score: number }>;
+  optionA?: string;
+  optionB?: string;
+  optionC?: string;
+  optionD?: string;
+  optionE?: string;
+  scoreMapping?: Record<string, number>;
+  orderIndex?: number;
+};
+
+type AssessmentWritePayload = {
+  code?: string;
+  title: string;
+  category: string;
+  description: string;
+  timeframe?: string;
+  scoringConfig?: Record<string, unknown>;
+  officialReferenceBands?: Record<string, unknown>;
+  questions: AssessmentQuestionPayload[];
+};
+
+function buildQuestionInsertRows(
+  assessmentId: string,
+  questions: AssessmentQuestionPayload[],
+) {
+  return questions.map((q, idx) => {
+    const mapping = q.scoreMapping ?? {};
+    const normalizedOptions =
+      q.options && q.options.length > 0
+        ? q.options
+        : [
+            { id: 'A', label: q.optionA ?? '', score: mapping.option_a ?? mapping.A ?? 0 },
+            { id: 'B', label: q.optionB ?? '', score: mapping.option_b ?? mapping.B ?? 1 },
+            { id: 'C', label: q.optionC ?? '', score: mapping.option_c ?? mapping.C ?? 2 },
+            { id: 'D', label: q.optionD ?? '', score: mapping.option_d ?? mapping.D ?? 3 },
+            ...(q.optionE
+              ? [{ id: 'E', label: q.optionE, score: mapping.option_e ?? mapping.E ?? 4 }]
+              : []),
+          ];
+
+    const derivedScoreMapping =
+      q.scoreMapping ??
+      Object.fromEntries(normalizedOptions.map((opt) => [opt.id, opt.score]));
+
+    return {
+      assessmentId,
+      questionCode: q.questionCode ?? null,
+      questionText: q.questionText,
+      optionA: q.optionA ?? normalizedOptions[0]?.label ?? null,
+      optionB: q.optionB ?? normalizedOptions[1]?.label ?? null,
+      optionC: q.optionC ?? normalizedOptions[2]?.label ?? null,
+      optionD: q.optionD ?? normalizedOptions[3]?.label ?? null,
+      optionE: q.optionE ?? normalizedOptions[4]?.label ?? null,
+      options: normalizedOptions,
+      scoreMapping: derivedScoreMapping,
+      orderIndex: q.orderIndex ?? idx,
+    };
+  });
+}
+
 export const AssessmentsService = {
   async listAssessments(category?: string) {
     const all = await db.query.assessments.findMany({
@@ -876,56 +939,68 @@ export const AssessmentsService = {
     return { ...assessment, questions };
   },
 
-  async createAssessment(payload: {
-    title: string;
-    category: string;
-    description: string;
-    questions: Array<{
-      questionText: string;
-      optionA: string;
-      optionB: string;
-      optionC: string;
-      optionD: string;
-      optionE?: string;
-      scoreMapping: Record<string, number>;
-      orderIndex: number;
-    }>;
-  }) {
+  async createAssessment(payload: AssessmentWritePayload) {
     const [assessment] = await db
       .insert(assessments)
       .values({
+        code: payload.code ?? null,
         title: payload.title,
         category: payload.category,
         description: payload.description,
         totalQuestions: payload.questions.length,
+        timeframe: payload.timeframe ?? null,
+        scoringConfig: payload.scoringConfig ?? null,
+        officialReferenceBands: payload.officialReferenceBands ?? null,
       })
       .returning();
 
     const inserted = await db
       .insert(assessmentQuestions)
-      .values(
-        payload.questions.map((q) => ({
-          assessmentId: assessment.id,
-          questionText: q.questionText,
-          optionA: q.optionA,
-          optionB: q.optionB,
-          optionC: q.optionC,
-          optionD: q.optionD,
-          optionE: q.optionE || null,
-          options: [
-            { id: 'A', label: q.optionA, score: q.scoreMapping.option_a ?? q.scoreMapping.A ?? 0 },
-            { id: 'B', label: q.optionB, score: q.scoreMapping.option_b ?? q.scoreMapping.B ?? 1 },
-            { id: 'C', label: q.optionC, score: q.scoreMapping.option_c ?? q.scoreMapping.C ?? 2 },
-            { id: 'D', label: q.optionD, score: q.scoreMapping.option_d ?? q.scoreMapping.D ?? 3 },
-            ...(q.optionE ? [{ id: 'E', label: q.optionE, score: q.scoreMapping.option_e ?? q.scoreMapping.E ?? 4 }] : []),
-          ],
-          scoreMapping: q.scoreMapping,
-          orderIndex: q.orderIndex,
-        })),
-      )
+      .values(buildQuestionInsertRows(assessment.id, payload.questions))
       .returning();
 
     return { ...assessment, questions: inserted };
+  },
+
+  async updateAssessment(id: string, payload: AssessmentWritePayload) {
+    const existing = await db.query.assessments.findFirst({
+      where: eq(assessments.id, id),
+    });
+    if (!existing) return null;
+
+    return db.transaction(async (tx) => {
+      const [updatedAssessment] = await tx
+        .update(assessments)
+        .set({
+          code: payload.code ?? null,
+          title: payload.title,
+          category: payload.category,
+          description: payload.description,
+          totalQuestions: payload.questions.length,
+          timeframe: payload.timeframe ?? null,
+          scoringConfig: payload.scoringConfig ?? null,
+          officialReferenceBands: payload.officialReferenceBands ?? null,
+        })
+        .where(eq(assessments.id, id))
+        .returning();
+
+      await tx.delete(assessmentQuestions).where(eq(assessmentQuestions.assessmentId, id));
+
+      const insertedQuestions = await tx
+        .insert(assessmentQuestions)
+        .values(buildQuestionInsertRows(id, payload.questions))
+        .returning();
+
+      return { ...updatedAssessment, questions: insertedQuestions };
+    });
+  },
+
+  async deleteAssessment(id: string) {
+    const [deleted] = await db
+      .delete(assessments)
+      .where(eq(assessments.id, id))
+      .returning({ id: assessments.id });
+    return deleted ?? null;
   },
 
   async submitAssessment(

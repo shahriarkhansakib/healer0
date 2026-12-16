@@ -41,8 +41,8 @@ export const TherapyService = {
     dailyMinutes?: number;
     emoji?: string;
     gradientStyle?: string;
-    audioUrl?: string;
-    videoUrl?: string;
+    audioUrl?: string | null;
+    videoUrl?: string | null;
   }) {
     const [program] = await db
       .insert(therapyPrograms)
@@ -63,6 +63,60 @@ export const TherapyService = {
       })
       .returning();
     return program;
+  },
+
+  async updateProgram(
+    id: string,
+    payload: {
+      title: string;
+      resourceType: string;
+      category: string;
+      description: string;
+      difficultyLevel?: string;
+      durationMinutes?: number;
+      sessionCount?: number;
+      durationWeeks?: number;
+      dailyMinutes?: number;
+      emoji?: string;
+      gradientStyle?: string;
+      audioUrl?: string | null;
+      videoUrl?: string | null;
+    },
+  ) {
+    const existing = await db.query.therapyPrograms.findFirst({
+      where: eq(therapyPrograms.id, id),
+    });
+    if (!existing) return null;
+
+    const [updated] = await db
+      .update(therapyPrograms)
+      .set({
+        title: payload.title,
+        resourceType: payload.resourceType,
+        category: payload.category,
+        description: payload.description,
+        difficultyLevel: payload.difficultyLevel ?? existing.difficultyLevel,
+        durationMinutes: payload.durationMinutes ?? existing.durationMinutes,
+        sessionCount: payload.sessionCount ?? existing.sessionCount,
+        durationWeeks: payload.durationWeeks ?? existing.durationWeeks,
+        dailyMinutes: payload.dailyMinutes ?? existing.dailyMinutes,
+        emoji: payload.emoji ?? existing.emoji,
+        gradientStyle: payload.gradientStyle ?? existing.gradientStyle,
+        audioUrl: payload.audioUrl !== undefined ? payload.audioUrl : existing.audioUrl,
+        videoUrl: payload.videoUrl !== undefined ? payload.videoUrl : existing.videoUrl,
+      })
+      .where(eq(therapyPrograms.id, id))
+      .returning();
+
+    return updated ?? null;
+  },
+
+  async deleteProgram(id: string) {
+    const [deleted] = await db
+      .delete(therapyPrograms)
+      .where(eq(therapyPrograms.id, id))
+      .returning({ id: therapyPrograms.id });
+    return deleted ?? null;
   },
 
   async startProgress(userId: string, resourceId: string) {
