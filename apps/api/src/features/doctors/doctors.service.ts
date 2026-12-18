@@ -1,6 +1,6 @@
 import { 
   db, users, doctorProfiles, doctorSettings, doctorQualifications, 
-  doctorReviews, appointments, patientRecords, prescriptions, counselingSessions, patientProfiles, eq, desc, count, inArray, or 
+  doctorReviews, doctorVerifications, appointments, patientRecords, prescriptions, counselingSessions, patientProfiles, and, eq, desc, count, inArray, or 
 } from '@healer/db';
 import { getDoctorPatientRecordsService } from '../patients/patients.service';
 
@@ -125,6 +125,7 @@ export async function updateDoctorProfileService(userId: string, data: {
   dutyStartTime?: string;
   dutyEndTime?: string;
   offDay?: string;
+  visitFee?: number;
 }) {
   const doctor = await db.query.doctorProfiles.findFirst({
     where: eq(doctorProfiles.userId, userId),
@@ -173,6 +174,7 @@ export async function updateDoctorSettingsService(userId: string, data: {
   dutyStartTime?: string;
   dutyEndTime?: string;
   offDay?: string;
+  visitFee?: number;
 }) {
   const doctor = await db.query.doctorProfiles.findFirst({
     where: eq(doctorProfiles.userId, userId),
@@ -225,6 +227,8 @@ export async function getReviewsService(userId: string) {
   });
 }
 
+export type DoctorDirectorySort = 'visited' | 'rating' | 'experience' | 'fee' | 'available' | 'name';
+
 export interface DoctorDirectoryItem {
   doctorId: string;
   profileId: string;
@@ -237,8 +241,13 @@ export interface DoctorDirectoryItem {
   dutyStartTime: string;
   dutyEndTime: string;
   offDay: string;
+  visitFee: number;
   bio: string;
   isAvailableToday: boolean;
+  yearsOfExperience: number | null;
+  previouslyVisited: boolean;
+  visitCount: number;
+  lastVisitedAt: Date | null;
   qualifications: {
     id: string;
     degree: string;
@@ -260,9 +269,14 @@ export async function getDoctorDirectoryService(filters?: {
   search?: string;
   specialization?: string;
   availableToday?: boolean;
+  sort?: DoctorDirectorySort;
+  patientUserId?: string;
 }): Promise<DoctorDirectoryItem[]> {
   const doctors = await db.query.doctorProfiles.findMany({
-    where: eq(doctorProfiles.verificationStatus, 'verified'),
+    where: and(
+      eq(doctorProfiles.verificationStatus, 'verified'),
+      eq(doctorProfiles.isDemo, false)
+    ),
     columns: { id: true, userId: true, specialization: true, licenseNumber: true, hospitalAffiliation: true },
   });
 
@@ -271,10 +285,10 @@ export async function getDoctorDirectoryService(filters?: {
   const userIds = doctors.map((d) => d.userId);
   const profileIds = doctors.map((d) => d.id);
 
-  const [doctorUsers, settingsList, qualificationsList, reviewsList] = await Promise.all([
+  const [doctorUsers, settingsList, qualificationsList, reviewsList, verificationsList, patientProfile] = await Promise.all([
     db.query.users.findMany({
       where: inArray(users.id, userIds),
-      columns: { id: true, name: true, email: true, image: true },
+      columns: { id: true, name: true, email: true, image: true, role: true },
     }),
     db.query.doctorSettings.findMany({
       where: inArray(doctorSettings.doctorId, profileIds),
@@ -287,9 +301,59 @@ export async function getDoctorDirectoryService(filters?: {
       where: inArray(doctorReviews.doctorId, profileIds),
       orderBy: [desc(doctorReviews.createdAt)],
     }),
+    db.query.doctorVerifications.findMany({
+      where: inArray(doctorVerifications.doctorId, profileIds),
+      columns: { doctorId: true, yearsOfExperience: true },
+    }),
+    filters?.patientUserId
+      ? db.query.patientProfiles.findFirst({
+          where: eq(patientProfiles.userId, filters.patientUserId),
+          columns: { id: true },
+        })
+      : Promise.resolve(null),
   ]);
 
-  const userMap = new Map(doctorUsers.map((u) => [u.id, u]));
+  const experienceMap = new Map<string, number>();
+  for (const v of verificationsList) {
+    experienceMap.set(v.doctorId, v.yearsOfExperience);
+  }
+
+  const visitMap = new Map<string, { visitCount: number; lastVisitedAt: Date | null }>();
+  if (filters?.patientUserId) {
+    const patientLookupIds = [filters.patientUserId];
+    if (patientProfile?.id) patientLookupIds.push(patientProfile.id);
+
+    const completedVisits = await db.query.appointments.findMany({
+      where: and(
+        inArray(appointments.patientId, patientLookupIds),
+        or(
+          eq(appointments.status, 'completed'),
+          eq(appointments.appointmentStatus, 'Completed')
+        )
+      ),
+      columns: { doctorId: true, appointmentDate: true },
+      orderBy: [desc(appointments.appointmentDate)],
+    });
+
+    for (const v of completedVisits) {
+      const existing = visitMap.get(v.doctorId);
+      const visitDate = v.appointmentDate ? new Date(v.appointmentDate) : null;
+      if (!existing) {
+        visitMap.set(v.doctorId, { visitCount: 1, lastVisitedAt: visitDate });
+      } else {
+        existing.visitCount += 1;
+        if (visitDate && (!existing.lastVisitedAt || visitDate > existing.lastVisitedAt)) {
+          existing.lastVisitedAt = visitDate;
+        }
+      }
+    }
+  }
+
+  const nonAdminDoctorUsers = doctorUsers.filter(
+    (u) => u.role !== 'super_admin' && u.role !== 'admin'
+  );
+  const userMap = new Map(nonAdminDoctorUsers.map((u) => [u.id, u]));
+  const eligibleDoctors = doctors.filter((d) => userMap.has(d.userId));
   const settingsMap = new Map(settingsList.map((s) => [s.doctorId, s]));
 
   const qualsMap = new Map<string, typeof qualificationsList>();
@@ -309,7 +373,7 @@ export async function getDoctorDirectoryService(filters?: {
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const todayDayName = dayNames[new Date().getDay()];
 
-  let directory: DoctorDirectoryItem[] = doctors.map((d) => {
+  let directory: DoctorDirectoryItem[] = eligibleDoctors.map((d) => {
     const user = userMap.get(d.userId);
     const settings = settingsMap.get(d.id);
     const quals = qualsMap.get(d.id) || [];
@@ -323,6 +387,12 @@ export async function getDoctorDirectoryService(filters?: {
 
     const rawName = user?.name || 'Dr. Specialist';
     const formattedName = rawName.startsWith('Dr.') ? rawName : `Dr. ${rawName}`;
+    const visitByProfile = visitMap.get(d.id);
+    const visitByUser = visitMap.get(d.userId);
+    const visitCount = (visitByProfile?.visitCount ?? 0) + (visitByUser?.visitCount ?? 0);
+    const d1 = visitByProfile?.lastVisitedAt;
+    const d2 = visitByUser?.lastVisitedAt;
+    const lastVisitedAt = d1 && d2 ? (d1 > d2 ? d1 : d2) : d1 || d2 || null;
 
     return {
       doctorId: d.userId,
@@ -336,8 +406,13 @@ export async function getDoctorDirectoryService(filters?: {
       dutyStartTime: settings?.dutyStartTime || '08:00',
       dutyEndTime: settings?.dutyEndTime || '17:00',
       offDay,
+      visitFee: settings?.visitFee ?? 1500,
       bio: settings?.bio || 'Certified specialist dedicated to evidence-based healthcare.',
       isAvailableToday,
+      yearsOfExperience: experienceMap.get(d.id) ?? null,
+      previouslyVisited: visitCount > 0,
+      visitCount,
+      lastVisitedAt,
       qualifications: quals.map((q) => ({
         id: q.id,
         degree: q.degree,
@@ -377,16 +452,46 @@ export async function getDoctorDirectoryService(filters?: {
     directory = directory.filter((d) => d.isAvailableToday);
   }
 
-  directory.sort((a, b) => b.averageRating - a.averageRating);
+  const sortBy = filters?.sort || 'visited';
+  directory.sort((a, b) => {
+    if (sortBy === 'visited') {
+      if (a.previouslyVisited !== b.previouslyVisited) return a.previouslyVisited ? -1 : 1;
+      if (a.lastVisitedAt && b.lastVisitedAt) {
+        return b.lastVisitedAt.getTime() - a.lastVisitedAt.getTime();
+      }
+      return b.averageRating - a.averageRating;
+    }
+    if (sortBy === 'experience') {
+      const diff = (b.yearsOfExperience ?? 0) - (a.yearsOfExperience ?? 0);
+      return diff !== 0 ? diff : b.averageRating - a.averageRating;
+    }
+    if (sortBy === 'fee') {
+      const diff = a.visitFee - b.visitFee;
+      return diff !== 0 ? diff : b.averageRating - a.averageRating;
+    }
+    if (sortBy === 'available') {
+      if (a.isAvailableToday !== b.isAvailableToday) return a.isAvailableToday ? -1 : 1;
+      return b.averageRating - a.averageRating;
+    }
+    if (sortBy === 'name') {
+      return a.name.localeCompare(b.name);
+    }
+    // 'rating'
+    const ratingDiff = b.averageRating - a.averageRating;
+    return ratingDiff !== 0 ? ratingDiff : b.reviewCount - a.reviewCount;
+  });
 
   return directory;
 }
 
 export async function getPublicDoctorProfileById(idOrUserId: string): Promise<DoctorDirectoryItem | null> {
   const doctor = await db.query.doctorProfiles.findFirst({
-    where: or(
-      eq(doctorProfiles.id, idOrUserId),
-      eq(doctorProfiles.userId, idOrUserId)
+    where: and(
+      or(
+        eq(doctorProfiles.id, idOrUserId),
+        eq(doctorProfiles.userId, idOrUserId)
+      ),
+      eq(doctorProfiles.isDemo, false)
     ),
   });
   if (!doctor) return null;
@@ -394,7 +499,7 @@ export async function getPublicDoctorProfileById(idOrUserId: string): Promise<Do
   const [user, settings, qualifications, reviews] = await Promise.all([
     db.query.users.findFirst({
       where: eq(users.id, doctor.userId),
-      columns: { id: true, name: true, email: true, image: true },
+      columns: { id: true, name: true, email: true, image: true, role: true },
     }),
     db.query.doctorSettings.findFirst({
       where: eq(doctorSettings.doctorId, doctor.id),
@@ -404,10 +509,11 @@ export async function getPublicDoctorProfileById(idOrUserId: string): Promise<Do
       orderBy: [desc(doctorQualifications.year)],
     }),
     db.query.doctorReviews.findMany({
-      where: eq(doctorReviews.doctorId, doctor.id),
+      where: inArray(doctorReviews.doctorId, [doctor.id]),
       orderBy: [desc(doctorReviews.createdAt)],
     }),
   ]);
+  if (!user || user.role === 'super_admin' || user.role === 'admin') return null;
 
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const todayDayName = dayNames[new Date().getDay()];
@@ -432,8 +538,13 @@ export async function getPublicDoctorProfileById(idOrUserId: string): Promise<Do
     dutyStartTime: settings?.dutyStartTime || '08:00',
     dutyEndTime: settings?.dutyEndTime || '17:00',
     offDay,
+    visitFee: settings?.visitFee ?? 1500,
     bio: settings?.bio || 'Certified specialist dedicated to evidence-based healthcare.',
     isAvailableToday,
+    yearsOfExperience: null,
+    previouslyVisited: false,
+    visitCount: 0,
+    lastVisitedAt: null,
     qualifications: qualifications.map((q) => ({
       id: q.id,
       degree: q.degree,
@@ -454,11 +565,23 @@ export async function getPublicDoctorProfileById(idOrUserId: string): Promise<Do
 
 export async function listDoctorSpecializationsService(): Promise<string[]> {
   const doctors = await db.query.doctorProfiles.findMany({
-    columns: { specialization: true },
+    where: and(
+      eq(doctorProfiles.verificationStatus, 'verified'),
+      eq(doctorProfiles.isDemo, false)
+    ),
+    columns: { specialization: true, userId: true },
   });
+  if (doctors.length === 0) return [];
+  const doctorUsers = await db.query.users.findMany({
+    where: inArray(users.id, doctors.map((d) => d.userId)),
+    columns: { id: true, role: true },
+  });
+  const allowedUserIds = new Set(
+    doctorUsers.filter((u) => u.role !== 'super_admin' && u.role !== 'admin').map((u) => u.id)
+  );
   const set = new Set<string>();
   doctors.forEach((d) => {
-    if (d.specialization) set.add(d.specialization.trim());
+    if (allowedUserIds.has(d.userId) && d.specialization) set.add(d.specialization.trim());
   });
   return Array.from(set);
 }

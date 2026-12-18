@@ -21,9 +21,12 @@ import {
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { PendingReviewBanner } from "@/components/features/reviews/pending-review-banner";
+import { useSession } from "@/lib/auth-client";
 import { DoctorReviewDialog, PendingReview } from "@/components/features/reviews/doctor-review-dialog";
 import { DoctorSlotBookingDialog } from "@/components/features/appointments/doctor-slot-booking-dialog";
 import { RescheduleAppointmentDialog } from "@/components/features/appointments/reschedule-appointment-dialog";
+import { PsychologistDirectoryPanel } from "@/components/features/appointments/psychologist-directory-panel";
+import { DoctorProfileDialog, DoctorProfileData } from "@/components/features/doctors/doctor-profile-dialog";
 import { cn } from "@/lib/utils";
 
 interface Appointment {
@@ -58,8 +61,10 @@ interface DoctorSummary {
 }
 
 interface DoctorInfo {
-  id: string;
-  userId: string;
+  id?: string;
+  userId?: string;
+  doctorId?: string;
+  profileId?: string;
   name: string;
   specialization: string | null;
   hospitalAffiliation: string | null;
@@ -92,11 +97,14 @@ interface PatientPrescription {
 
 export default function AppointmentsAndPrescriptionsPage() {
   const queryClient = useQueryClient();
+  const { data: session } = useSession();
+  const isSuperAdminDemo = (session?.user as { role?: string } | undefined)?.role === 'super_admin';
 
-  // Tab State: 1. Appointments | 2. Prescriptions
-  const [activeTab, setActiveTab] = useState<'appointments' | 'prescriptions'>('appointments');
+  // Tab State: 1. Psychologists (default) | 2. Appointments | 3. Prescriptions | 4. Chat
+  const [activeTab, setActiveTab] = useState<'psychologists' | 'appointments' | 'prescriptions' | 'chat'>('psychologists');
 
-  // Booking & Review states
+  // Booking, Profile & Review states
+  const [selectedProfileDoctor, setSelectedProfileDoctor] = useState<DoctorProfileData | null>(null);
   const [showBooking, setShowBooking] = useState(false);
   const [preselectedDoctorId, setPreselectedDoctorId] = useState<string | undefined>(undefined);
   const [selectedApptForReview, setSelectedApptForReview] = useState<PendingReview | null>(null);
@@ -347,32 +355,36 @@ export default function AppointmentsAndPrescriptionsPage() {
           </p>
         </div>
 
-        {activeTab === 'appointments' && (
-          <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
-            <Link href="/patient/doctors">
-              <Button
-                type="button"
-                variant="outline"
-                className="flex items-center gap-1.5 shadow-2xs text-xs cursor-pointer hover:bg-muted hover:text-foreground transition-colors"
-              >
-                <UserCheck className="w-4 h-4 text-primary" /> Browse Psychologist Directory
-              </Button>
-            </Link>
-            <Button
-              onClick={() => {
-                setPreselectedDoctorId(undefined);
-                setShowBooking(true);
-              }}
-              className="flex items-center gap-1.5 shadow-xs text-xs cursor-pointer bg-teal-600 hover:bg-teal-700 text-white transition-colors"
-            >
-              <Plus className="w-4 h-4" /> Book Consultation
-            </Button>
-          </div>
-        )}
+        <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
+          <Button
+            disabled={isSuperAdminDemo}
+            onClick={() => {
+              setPreselectedDoctorId(undefined);
+              setShowBooking(true);
+            }}
+            title={isSuperAdminDemo ? "Super Admin demo mode is read-only" : undefined}
+            className="flex items-center gap-1.5 shadow-xs text-xs cursor-pointer bg-teal-600 hover:bg-teal-700 text-white transition-colors"
+          >
+            <Plus className="w-4 h-4" /> Book Consultation
+          </Button>
+        </div>
       </div>
 
       {/* Navigation Tabs */}
       <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-muted/50 border border-border/80 w-full sm:w-fit overflow-x-auto scrollbar-none">
+        <button
+          type="button"
+          onClick={() => setActiveTab('psychologists')}
+          className={`flex items-center justify-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex-1 sm:flex-initial shrink-0 ${
+            activeTab === 'psychologists'
+              ? 'bg-background text-foreground shadow-sm border border-border/60'
+              : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+          }`}
+        >
+          <Stethoscope className="w-4 h-4 text-teal-500" />
+          <span>Psychologists</span>
+        </button>
+
         <button
           type="button"
           onClick={() => setActiveTab('appointments')}
@@ -409,20 +421,40 @@ export default function AppointmentsAndPrescriptionsPage() {
           )}
         </button>
 
-        <Link
-          href={attendingDoctorId ? `/patient/messages?doctorId=${attendingDoctorId}` : '/patient/messages'}
-          className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 text-muted-foreground hover:text-foreground hover:bg-muted cursor-pointer group"
-          title="Direct confidential chat with your psychologist or attending clinician"
+        <button
+          type="button"
+          onClick={() => setActiveTab('chat')}
+          className={`flex items-center justify-center gap-2 px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex-1 sm:flex-initial shrink-0 ${
+            activeTab === 'chat'
+              ? 'bg-background text-foreground shadow-sm border border-border/60'
+              : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+          }`}
         >
-          <MessageSquare className="w-4 h-4 text-teal-500 group-hover:scale-110 transition-transform" />
+          <MessageSquare className="w-4 h-4 text-teal-500" />
           <span>Chat with Psychologist</span>
           {totalUnreadMessages > 0 && (
             <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 animate-pulse">
               {totalUnreadMessages} New
             </span>
           )}
-        </Link>
+        </button>
       </div>
+
+      {/* ========================================================================= */}
+      {/* PART 0: PSYCHOLOGIST DIRECTORY (DEFAULT)                                  */}
+      {/* ========================================================================= */}
+      {activeTab === 'psychologists' && (
+        <div className="animate-in fade-in-50 duration-200">
+          <PsychologistDirectoryPanel
+            isReadOnlyDemo={isSuperAdminDemo}
+            onSelectDoctor={(doc) => setSelectedProfileDoctor(doc)}
+            onBookDoctor={(doctorId) => {
+              setPreselectedDoctorId(doctorId);
+              setShowBooking(true);
+            }}
+          />
+        </div>
+      )}
 
       {/* ========================================================================= */}
       {/* PART 1: APPOINTMENTS SECTION                                             */}
@@ -1139,6 +1171,81 @@ export default function AppointmentsAndPrescriptionsPage() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Doctor Profile Dialog */}
+      <DoctorProfileDialog
+        isOpen={!!selectedProfileDoctor}
+        onClose={() => setSelectedProfileDoctor(null)}
+        doctor={selectedProfileDoctor}
+        isReadOnlyDemo={isSuperAdminDemo}
+        hasPrescriptions={Boolean(
+          selectedProfileDoctor &&
+            (prescriptions || []).some(
+              (rx) =>
+                rx.doctorId === selectedProfileDoctor.doctorId ||
+                rx.doctorId === selectedProfileDoctor.profileId
+            )
+        )}
+        onOpenPrescriptions={(docId) => {
+          const docName = selectedProfileDoctor?.name || "";
+          setRxSearch(docName.replace(/^Dr\.\s*/i, "").trim() || docId);
+          setActiveTab('prescriptions');
+        }}
+        onBookAppointment={(doctorId) => {
+          setPreselectedDoctorId(doctorId);
+          setShowBooking(true);
+        }}
+      />
+
+      {/* Chat with Psychologist Tab */}
+      {activeTab === 'chat' && (
+        <div className="space-y-4 animate-in fade-in-50 duration-200">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-semibold tracking-tight">Chat with Your Psychologist</h2>
+              <p className="text-xs text-muted-foreground">
+                Start or resume a confidential conversation with your attending or verified psychologists.
+              </p>
+            </div>
+            <Link href={attendingDoctorId ? `/patient/messages?doctorId=${attendingDoctorId}` : '/patient/messages'}>
+              <Button size="sm" className="text-xs bg-teal-600 hover:bg-teal-700 text-white gap-1.5 cursor-pointer">
+                <MessageSquare className="w-3.5 h-3.5" /> Open Full Inbox
+              </Button>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {(doctors || []).map((doc, idx) => {
+              const docId = doc.doctorId || doc.userId || doc.profileId || doc.id || `doc-${idx}`;
+              const unreadForDoc = (conversations || []).find(
+                (c: any) => c.partnerId === docId || c.userId === docId
+              )?.unreadCount || 0;
+              return (
+                <Card key={docId} className="p-4 rounded-2xl border-border/80 bg-card flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <p className="font-semibold text-sm truncate">{doc.name}</p>
+                      {unreadForDoc > 0 && (
+                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-600 dark:text-teal-400">
+                          {unreadForDoc}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-muted-foreground truncate">
+                      {doc.specialization || 'Clinical Psychologist'}
+                    </p>
+                  </div>
+                  <Link href={`/patient/messages?doctorId=${docId}`}>
+                    <Button size="sm" variant="outline" className="text-xs gap-1.5 shrink-0 cursor-pointer">
+                      <MessageSquare className="w-3.5 h-3.5 text-teal-500" /> Message
+                    </Button>
+                  </Link>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Doctor Slot Availability Booking Dialog */}
       <DoctorSlotBookingDialog

@@ -21,6 +21,8 @@ import {
   Sparkles,
   Award,
   MessageSquare,
+  Pill,
+  History,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
@@ -52,8 +54,13 @@ export interface DoctorProfileData {
   dutyStartTime: string;
   dutyEndTime: string;
   offDay: string;
+  visitFee?: number;
   bio: string;
   isAvailableToday: boolean;
+  yearsOfExperience?: number | null;
+  previouslyVisited?: boolean;
+  visitCount?: number;
+  lastVisitedAt?: Date | string | null;
   qualifications: DoctorQualificationItem[];
   averageRating: number;
   reviewCount: number;
@@ -65,6 +72,9 @@ interface DoctorProfileDialogProps {
   onClose: () => void;
   doctor: DoctorProfileData | null;
   onBookAppointment: (doctorId: string) => void;
+  onOpenPrescriptions?: (doctorId: string) => void;
+  hasPrescriptions?: boolean;
+  isReadOnlyDemo?: boolean;
 }
 
 export function DoctorProfileDialog({
@@ -72,6 +82,9 @@ export function DoctorProfileDialog({
   onClose,
   doctor,
   onBookAppointment,
+  onOpenPrescriptions,
+  hasPrescriptions = false,
+  isReadOnlyDemo = false,
 }: DoctorProfileDialogProps) {
   if (!doctor) return null;
 
@@ -112,6 +125,11 @@ export function DoctorProfileDialog({
                   <p className="text-xs text-muted-foreground flex items-center gap-1.5 mt-1 truncate">
                     <MapPin className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                     <span>{doctor.hospitalAffiliation}</span>
+                  </p>
+                )}
+                {typeof doctor.visitFee === "number" && (
+                  <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-1">
+                    Consultation Fee: ৳{doctor.visitFee.toLocaleString()} / session
                   </p>
                 )}
               </div>
@@ -271,29 +289,58 @@ export function DoctorProfileDialog({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-border flex-wrap">
-          <Button type="button" variant="outline" size="sm" onClick={onClose} className="text-xs">
-            Back to Directory
-          </Button>
-          <Link href={`/patient/messages?doctorId=${doctor.doctorId}`}>
+        <div className="flex items-center justify-between gap-2.5 pt-4 border-t border-border flex-wrap">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            {doctor.previouslyVisited && (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 font-medium">
+                <History className="w-3.5 h-3.5" />
+                Visited {doctor.visitCount || 1}×
+                {doctor.lastVisitedAt
+                  ? ` · Last ${format(new Date(doctor.lastVisitedAt), "MMM d, yyyy")}`
+                  : ""}
+              </span>
+            )}
+          </div>
+          <div className="flex items-center justify-end gap-2.5 flex-wrap">
+            <Button type="button" variant="outline" size="sm" onClick={onClose} className="text-xs">
+              Close
+            </Button>
+            {hasPrescriptions && onOpenPrescriptions && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  onClose();
+                  onOpenPrescriptions(doctor.doctorId);
+                }}
+                className="text-xs gap-1.5 shadow-2xs"
+              >
+                <Pill className="w-3.5 h-3.5 text-indigo-500" /> Prescriptions
+              </Button>
+            )}
+            <Link href={`/patient/messages?doctorId=${doctor.doctorId}`}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={onClose}
+                className="text-xs gap-1.5 shadow-2xs"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-primary" /> Chat
+              </Button>
+            </Link>
             <Button
               type="button"
-              variant="outline"
               size="sm"
-              onClick={onClose}
-              className="text-xs gap-1.5 shadow-2xs"
+              disabled={isReadOnlyDemo}
+              onClick={handleBook}
+              title={isReadOnlyDemo ? "Super Admin demo mode is read-only" : undefined}
+              className="text-xs bg-primary text-primary-foreground font-semibold gap-1.5 shadow-sm"
             >
-              <MessageSquare className="w-3.5 h-3.5 text-primary" /> Send Message
+              <Stethoscope className="w-3.5 h-3.5" /> Book Consultation
             </Button>
-          </Link>
-          <Button
-            type="button"
-            size="sm"
-            onClick={handleBook}
-            className="text-xs bg-primary text-primary-foreground font-semibold gap-1.5 shadow-sm"
-          >
-            <Stethoscope className="w-3.5 h-3.5" /> Book Consultation
-          </Button>
+          </div>
         </div>
       </DialogContent>
     </Dialog>

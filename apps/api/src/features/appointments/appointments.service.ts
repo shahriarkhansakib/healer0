@@ -242,15 +242,26 @@ export type CreateAppointmentPayload = {
 
 export const AppointmentsService = {
   async createAppointment(patientUserId: string, payload: CreateAppointmentPayload) {
-    // Verify target doctor exists
+    // Verify target doctor exists and is not a demo/admin profile
     const doctorProfile = await db.query.doctorProfiles.findFirst({
-      where: or(
-        eq(doctorProfiles.userId, payload.doctorId),
-        eq(doctorProfiles.id, payload.doctorId)
+      where: and(
+        or(
+          eq(doctorProfiles.userId, payload.doctorId),
+          eq(doctorProfiles.id, payload.doctorId)
+        ),
+        eq(doctorProfiles.isDemo, false)
       ),
       columns: { id: true, userId: true },
     });
     if (!doctorProfile) return null;
+
+    const targetDoctorUser = await db.query.users.findFirst({
+      where: eq(users.id, doctorProfile.userId),
+      columns: { role: true },
+    });
+    if (!targetDoctorUser || targetDoctorUser.role === 'super_admin' || targetDoctorUser.role === 'admin') {
+      return null;
+    }
 
     // Check doctor duty hours and off-day constraints
     const settings = await db.query.doctorSettings.findFirst({
@@ -1061,6 +1072,10 @@ export const AppointmentsService = {
 
   async listVerifiedDoctors() {
     const doctors = await db.query.doctorProfiles.findMany({
+      where: and(
+        eq(doctorProfiles.verificationStatus, 'verified'),
+        eq(doctorProfiles.isDemo, false)
+      ),
       columns: { id: true, userId: true, specialization: true, hospitalAffiliation: true },
     });
 
@@ -1069,18 +1084,24 @@ export const AppointmentsService = {
     const userIds = doctors.map((d) => d.userId);
     const doctorUsers = await db.query.users.findMany({
       where: inArray(users.id, userIds),
-      columns: { id: true, name: true, email: true, image: true },
+      columns: { id: true, name: true, email: true, image: true, role: true },
     });
 
-    const userMap = new Map(doctorUsers.map((u) => [u.id, u]));
+    const eligibleUsers = doctorUsers.filter(
+      (u) => u.role !== 'super_admin' && u.role !== 'admin'
+    );
+    const userMap = new Map(eligibleUsers.map((u) => [u.id, u]));
+    const eligibleDoctors = doctors.filter((d) => userMap.has(d.userId));
 
-    const profileIds = doctors.map((d) => d.id);
-    const settingsList = await db.query.doctorSettings.findMany({
-      where: inArray(doctorSettings.doctorId, profileIds),
-    });
+    const profileIds = eligibleDoctors.map((d) => d.id);
+    const settingsList = profileIds.length > 0
+      ? await db.query.doctorSettings.findMany({
+          where: inArray(doctorSettings.doctorId, profileIds),
+        })
+      : [];
     const settingsMap = new Map(settingsList.map((s) => [s.doctorId, s]));
 
-    return doctors.map((d) => {
+    return eligibleDoctors.map((d) => {
       const user = userMap.get(d.userId);
       const settings = settingsMap.get(d.id);
       return {
@@ -1105,9 +1126,12 @@ export const AppointmentsService = {
     durationMinutes = 45
   ): Promise<DoctorAvailabilityResult> {
     const doctorProfile = await db.query.doctorProfiles.findFirst({
-      where: or(
-        eq(doctorProfiles.userId, doctorId),
-        eq(doctorProfiles.id, doctorId)
+      where: and(
+        or(
+          eq(doctorProfiles.userId, doctorId),
+          eq(doctorProfiles.id, doctorId)
+        ),
+        eq(doctorProfiles.isDemo, false)
       ),
       columns: { id: true, userId: true, specialization: true, hospitalAffiliation: true },
     });
@@ -1117,8 +1141,11 @@ export const AppointmentsService = {
 
     const doctorUser = await db.query.users.findFirst({
       where: eq(users.id, doctorProfile.userId),
-      columns: { name: true, image: true },
+      columns: { name: true, image: true, role: true },
     });
+    if (!doctorUser || doctorUser.role === 'super_admin' || doctorUser.role === 'admin') {
+      throw new Error('Doctor profile not found');
+    }
 
     const settings = await db.query.doctorSettings.findFirst({
       where: eq(doctorSettings.doctorId, doctorProfile.id),

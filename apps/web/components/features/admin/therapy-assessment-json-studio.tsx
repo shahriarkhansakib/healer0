@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -29,6 +29,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { JsonStudioPreview } from "@/components/features/admin/json-studio-preview";
 import {
   createAssessmentApi,
   createTherapyProgramApi,
@@ -311,6 +312,26 @@ export function TherapyAssessmentJsonStudio() {
     () => validateJsonInput(activeJson, activeTab),
     [activeJson, activeTab],
   );
+
+  const [lastValidPreview, setLastValidPreview] = useState<{
+    therapy: unknown;
+    assessment: unknown;
+  }>({
+    therapy: null,
+    assessment: null,
+  });
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (validation.valid && validation.parsed !== undefined) {
+        setLastValidPreview((prev) => ({
+          ...prev,
+          [activeTab]: validation.parsed,
+        }));
+      }
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [validation.valid, validation.parsed, activeTab]);
 
   const therapyQuery = useQuery<AdminTherapyProgram[]>({
     queryKey: ["admin-therapy-programs"],
@@ -702,6 +723,20 @@ export function TherapyAssessmentJsonStudio() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Live Frontend Preview */}
+        <div className="xl:col-span-12">
+          <JsonStudioPreview
+            tab={activeTab}
+            parsedData={
+              validation.valid && validation.parsed !== undefined
+                ? validation.parsed
+                : lastValidPreview[activeTab]
+            }
+            isValid={validation.valid}
+            errors={validation.errors}
+          />
+        </div>
 
         {/* Right: Example JSON Structure & Field Reference */}
         <Card className="xl:col-span-5">

@@ -233,6 +233,32 @@ export default function PatientOverviewPage() {
     queryFn: () => apiFetch<MoodSummary>("/mood-tracking/summary"),
   });
 
+  // 1b. Fetch previously visited psychologists for care-team strip
+  const { data: directoryDoctors = [] } = useQuery<Array<{
+    doctorId: string;
+    profileId: string;
+    name: string;
+    specialization: string;
+    averageRating: number;
+    previouslyVisited?: boolean;
+    visitCount?: number;
+  }>>({
+    queryKey: ["doctors", "directory", "overview-care-team"],
+    queryFn: async () => {
+      try {
+        const res = await apiFetch<{ data?: any[] } | any[]>("/doctors/directory?sort=visited");
+        return Array.isArray(res) ? res : res?.data || [];
+      } catch {
+        return [];
+      }
+    },
+  });
+
+  const visitedPsychologists = useMemo(
+    () => directoryDoctors.filter((d) => d.previouslyVisited).slice(0, 3),
+    [directoryDoctors]
+  );
+
   // 2. Fetch Appointments
   const { data: appointmentsData, isLoading: loadingAppts } = useQuery<Appointment[] | { data: Appointment[] }>({
     queryKey: ["patient", "appointments"],
@@ -453,38 +479,47 @@ export default function PatientOverviewPage() {
       <PendingReviewBanner />
 
       {/* 1. Welcoming Hero Section */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-500/10 via-card to-card border border-border/70 p-6 sm:p-8 shadow-xs">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-500/12 via-card to-emerald-500/8 border border-border/80 p-6 sm:p-8 shadow-xs">
         {/* Soft background ambient glow */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-teal-500/12 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
+          <div className="space-y-2.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/25 text-teal-700 dark:text-teal-300 text-xs font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Personal Care Sanctuary</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-              {greeting}, {userName} 🌿
+              {greeting}, {userName}
             </h1>
             <p className="text-sm text-muted-foreground max-w-xl leading-relaxed">
-              Take a steady breath. Here is your daily well-being overview, care protocol, and upcoming clinical consultations.
+              Take a steady breath. Track your daily mood, explore guided therapy, and connect with verified psychologists.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <Button
               onClick={() => setIsCheckInOpen(true)}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-xs h-10 px-5 rounded-xl shadow-xs flex items-center gap-2"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-xs h-10 px-5 rounded-xl shadow-xs flex items-center gap-2 cursor-pointer"
             >
               <Smile className="w-4 h-4" />
               {hasLoggedToday ? "Update Today's Check-in" : "Log Today's Mood"}
             </Button>
 
+            <Link href="/patient/appointments">
+              <Button
+                className="bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs h-10 px-5 rounded-xl shadow-xs flex items-center gap-2 cursor-pointer"
+              >
+                <Stethoscope className="w-4 h-4" />
+                <span>Book Consultation</span>
+              </Button>
+            </Link>
+
             <Link href="/patient/emergency">
               <Button
                 variant="outline"
-                className="text-xs h-10 px-4 rounded-xl border-destructive/30 text-destructive hover:bg-destructive/10 flex items-center gap-1.5"
+                className="text-xs h-10 px-4 rounded-xl border-destructive/30 text-destructive hover:bg-destructive/10 flex items-center gap-1.5 cursor-pointer"
               >
                 <ShieldAlert className="w-4 h-4" />
                 <span>Crisis Support</span>
@@ -494,7 +529,7 @@ export default function PatientOverviewPage() {
         </div>
 
         {/* 1-Tap Mood Selector strip */}
-        <div className="relative z-10 mt-6 pt-6 border-t border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="relative z-10 mt-6 pt-5 border-t border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <span className="text-xs font-semibold text-muted-foreground">
             How is your mind feeling right now?
           </span>
@@ -503,7 +538,7 @@ export default function PatientOverviewPage() {
               <button
                 key={preset.label}
                 onClick={() => handleOpenPreset(preset)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-background/80 hover:bg-muted border border-border/80 hover:border-primary/40 text-foreground transition-all duration-150 shrink-0 shadow-2xs hover:scale-105 active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-background/85 hover:bg-muted border border-border/80 hover:border-teal-500/40 text-foreground transition-all duration-150 shrink-0 shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
               >
                 <span>{preset.emoji}</span>
                 <span>{preset.label}</span>
@@ -512,6 +547,33 @@ export default function PatientOverviewPage() {
           </div>
         </div>
       </div>
+
+      {/* Care Team Quick Strip (when patient has visited psychologists) */}
+      {visitedPsychologists.length > 0 && (
+        <div className="rounded-2xl border border-border/80 bg-card/90 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-0.5">
+            <h2 className="text-sm font-bold text-foreground flex items-center gap-2">
+              <Users className="w-4 h-4 text-teal-500" />
+              Your Care Team
+            </h2>
+            <p className="text-xs text-muted-foreground">
+              Psychologists you have previously consulted with — quick access to book or message.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {visitedPsychologists.map((doc) => (
+              <Link
+                key={doc.profileId}
+                href="/patient/appointments"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-muted/50 hover:bg-muted border border-border text-xs font-medium transition-colors"
+              >
+                <span className="font-semibold text-foreground">{doc.name}</span>
+                <span className="text-muted-foreground">· {doc.specialization}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 2. Vitality & Wellness KPI Cards Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

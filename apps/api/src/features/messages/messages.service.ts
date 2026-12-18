@@ -380,6 +380,9 @@ export const MessagesService = {
       columns: { id: true, role: true },
     });
     if (!targetUser) throw new Error('Target user not found.');
+    if (targetUser.role === 'super_admin' || targetUser.role === 'admin') {
+      throw new Error('Cannot message administrative or demo accounts.');
+    }
 
     // Determine patient and doctor identities
     let patientUserId: string;

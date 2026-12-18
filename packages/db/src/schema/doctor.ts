@@ -36,6 +36,7 @@ export const doctorSettings = pgTable('doctor_settings', {
   dutyStartTime: text('duty_start_time').notNull().default('08:00'),
   dutyEndTime: text('duty_end_time').notNull().default('17:00'),
   offDay: text('off_day').notNull().default('Sunday'),
+  visitFee: integer('visit_fee').notNull().default(1500),
   bio: text('bio'),
   createdAt: timestamp('created_at', { mode: 'date' }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { mode: 'date' }).defaultNow().notNull().$onUpdate(() => new Date()),

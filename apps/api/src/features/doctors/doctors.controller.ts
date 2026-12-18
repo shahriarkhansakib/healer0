@@ -128,15 +128,35 @@ export async function getReviewsHandler(c: Context) {
   return c.json({ data: reviews });
 }
 
+const directoryQuerySchema = z.object({
+  search: z.string().optional(),
+  specialization: z.string().optional(),
+  availableToday: z.enum(['true', 'false']).optional(),
+  sort: z.enum(['visited', 'rating', 'experience', 'fee', 'available', 'name']).optional(),
+});
+
 export async function getDoctorDirectoryHandler(c: Context) {
-  const search = c.req.query('search');
-  const specialization = c.req.query('specialization');
-  const availableToday = c.req.query('availableToday') === 'true';
+  const user = c.get('user');
+  const parsed = directoryQuerySchema.safeParse({
+    search: c.req.query('search'),
+    specialization: c.req.query('specialization'),
+    availableToday: c.req.query('availableToday'),
+    sort: c.req.query('sort'),
+  });
+
+  if (!parsed.success) {
+    return c.json(
+      { error: 'Validation Error', message: 'Invalid directory query parameters.' },
+      400
+    );
+  }
 
   const directory = await getDoctorDirectoryService({
-    search,
-    specialization,
-    availableToday,
+    search: parsed.data.search,
+    specialization: parsed.data.specialization,
+    availableToday: parsed.data.availableToday === 'true',
+    sort: parsed.data.sort,
+    patientUserId: user?.id,
   });
 
   return c.json({ data: directory });

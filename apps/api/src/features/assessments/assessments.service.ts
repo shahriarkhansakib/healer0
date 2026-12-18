@@ -340,7 +340,7 @@ function evaluateAssessmentScore(
 
     if (crisisFlag) {
       clinicalSummary += ' Immediate safety support: Responses indicated thoughts related to ending your life or self-harm.';
-      suggestedFollowUp = 'CRITICAL: Thoughts of self-harm were noted. Immediate support is strongly advised. Connect with the 988 Suicide & Crisis Lifeline (call/text 988) or emergency services right away.';
+      suggestedFollowUp = 'CRITICAL: Thoughts of self-harm were noted. Immediate support is strongly advised. Connect with Kaan Pete Roi (09612-119911), Shastho Batayon (16263), or National Emergency (999) right away.';
       requiresFollowUp = true;
     }
 
@@ -567,7 +567,7 @@ function evaluateAssessmentScore(
       }${safetyNotice ? ` Relational Safety Alert: ${safetyNotice}` : ''}`,
       requiresFollowUp: isLow || !!safetyNotice,
       suggestedFollowUp: safetyNotice
-        ? 'SAFETY NOTICE: If you feel afraid, unsafe, or threatened by a partner or family member, confidential support is available. Call the National Domestic Violence Hotline (1-800-799-SAFE or text "START" to 88788).'
+        ? 'SAFETY NOTICE: If you feel afraid, unsafe, or threatened by a partner or family member, confidential support is available. Call the National Helpline (109) or National Emergency (999).'
         : isLow
         ? 'Couples or relational communication counseling can help address recurring conflict patterns and rebuild connection.'
         : 'Continue practicing open dialogue, active appreciation, and clear boundaries.',

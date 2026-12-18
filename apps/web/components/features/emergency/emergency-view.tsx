@@ -135,8 +135,13 @@ export function EmergencyView() {
             <ShieldAlert className="w-4 h-4 mr-2" /> I Need Immediate Help
           </Button>
           <Button asChild variant="outline">
-            <a href="tel:988" className="flex items-center gap-2">
-              <Phone className="w-4 h-4 text-emerald-600" /> Call 988 Suicide & Crisis Lifeline
+            <a href="tel:09612119911" className="flex items-center gap-2">
+              <Phone className="w-4 h-4 text-emerald-600" /> Call Kaan Pete Roi (09612-119911)
+            </a>
+          </Button>
+          <Button asChild variant="outline">
+            <a href="tel:999" className="flex items-center gap-2">
+              <Phone className="w-4 h-4 text-rose-600" /> National Emergency (999)
             </a>
           </Button>
         </div>

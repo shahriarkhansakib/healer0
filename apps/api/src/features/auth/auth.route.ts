@@ -60,6 +60,7 @@ authRouter.get('/me', async (c) => {
         specialization: user.role === 'super_admin' ? 'General Medicine' : 'Pending Verification',
         licenseNumber: user.role === 'super_admin' ? 'MD-ACTIVE' : 'PENDING',
         verificationStatus: user.role === 'super_admin' ? 'verified' : 'unverified',
+        isDemo: user.role === 'super_admin',
       })
       .onConflictDoNothing()
       .returning({ id: doctorProfiles.id, verificationStatus: doctorProfiles.verificationStatus });

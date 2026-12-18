@@ -1093,7 +1093,7 @@ function moderateMessage(text: string): {
     return {
       status: 'Review',
       crisisGuidance:
-        'If you or someone you know is struggling or in crisis, help is available. You can call or text 988 in the US/Canada, or reach emergency services immediately.',
+        'If you or someone you know is struggling or in crisis, help is available. You can call Kaan Pete Roi (09612-119911), Shastho Batayon (16263), or National Emergency (999) immediately.',
     };
   }
 

@@ -325,7 +325,7 @@ export default function CounselingPage() {
                         <CardTitle className="text-sm sm:text-base font-semibold">{activeSession.sessionType}</CardTitle>
                         {activeSession.sessionType === 'Crisis Support' && (
                           <span className="flex items-center gap-1 text-[10px] font-medium bg-red-500/10 text-red-600 dark:text-red-400 px-2 py-0.5 rounded-full">
-                            <ShieldAlert className="w-3 h-3" /> 24/7 Lifeline: 988
+                            <ShieldAlert className="w-3 h-3" /> Helpline: 09612-119911 | Emergency: 999
                           </span>
                         )}
                       </div>

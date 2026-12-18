@@ -444,8 +444,8 @@ export default function AssessmentsPage() {
           type: "crisis",
           title: "Immediate Crisis & Self-Harm Support Notice",
           message: "Your response indicates thoughts of self-harm. Compassionate, confidential help is available 24/7.",
-          actionText: "Call / Text 988",
-          actionHref: "tel:988",
+          actionText: "Call Kaan Pete Roi (09612-119911)",
+          actionHref: "tel:09612119911",
         };
       }
       if (code === "slp_11" && (optId.includes("yes") || optId.includes("unsure"))) {
@@ -462,8 +462,8 @@ export default function AssessmentsPage() {
           type: "relationship",
           title: "Confidential Relationship Safety Support",
           message: "You have the right to feel safe setting boundaries. Confidential relationship assistance is always available 24/7.",
-          actionText: "Call 1-800-799-SAFE",
-          actionHref: "tel:18007997233",
+          actionText: "Call National Helpline (109)",
+          actionHref: "tel:109",
         };
       }
       if ((code === "src_love_obsession_12" || code === "src_love_obsession_13") && (optId.includes("option_1") || optId.includes("yes"))) {
@@ -471,8 +471,8 @@ export default function AssessmentsPage() {
           type: "relationship",
           title: "Relationship Boundaries & Safety Advisory",
           message: "আপনার প্রতিক্রিয়া নির্দেশ করছে যে সম্পর্কের আচরণ নিয়ন্ত্রণে পেশাদার বিশেষজ্ঞের পরামর্শ নেওয়া উচিত। গোপন নজরদারি বা ধ্বংসাত্মক আবেগ নিরসনে মানসিক স্বাস্থ্য সহায়তা নিন।",
-          actionText: "Call / Text 988",
-          actionHref: "tel:988",
+          actionText: "Call Kaan Pete Roi (09612-119911)",
+          actionHref: "tel:09612119911",
         };
       }
     }
@@ -1199,65 +1199,65 @@ export default function AssessmentsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Card className="p-5 rounded-3xl border space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-sm text-foreground">988 Suicide & Crisis Lifeline</span>
-                <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">24/7 Free & Confidential</span>
+                <span className="font-bold text-sm text-foreground">Kaan Pete Roi Emotional Support</span>
+                <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">Confidential Helpline</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Call or text 988 anytime for free, confidential mental health crisis support across the United States & Canada.
+                Call 09612-119911 for free, confidential emotional support and suicide prevention counseling in Bangladesh.
               </p>
               <a
-                href="tel:988"
+                href="tel:09612119911"
                 className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition shadow-xs"
               >
-                <PhoneCall className="w-3.5 h-3.5" /> Call or Text 988
+                <PhoneCall className="w-3.5 h-3.5" /> Call 09612-119911
               </a>
             </Card>
 
             <Card className="p-5 rounded-3xl border space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-sm text-foreground">Crisis Text Line</span>
-                <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">24/7 SMS Support</span>
+                <span className="font-bold text-sm text-foreground">Shastho Batayon (Health Call Center)</span>
+                <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold">24/7 Medical & Mental Health</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Connect with a volunteer crisis counselor by text message for support with anxiety, depression, or distress.
+                Dial 16263 to speak with a licensed physician or mental health counselor anytime across Bangladesh.
               </p>
               <a
-                href="sms:741741?body=HOME"
+                href="tel:16263"
                 className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-secondary text-secondary-foreground font-bold text-xs hover:bg-secondary/80 transition shadow-xs"
               >
-                Text "HOME" to 741741
+                <PhoneCall className="w-3.5 h-3.5" /> Call 16263
               </a>
             </Card>
 
             <Card className="p-5 rounded-3xl border space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-sm text-foreground">National Domestic Violence Hotline</span>
-                <span className="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 text-[10px] font-bold">24/7 Confidential</span>
+                <span className="font-bold text-sm text-foreground">National Helpline (Women & Children)</span>
+                <span className="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 text-[10px] font-bold">24/7 Toll-Free</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Confidential relationship safety planning, crisis intervention, and resources for individuals affected by relationship fear or abuse.
+                Confidential relationship safety planning, crisis intervention, and protection services across Bangladesh.
               </p>
               <a
-                href="tel:18007997233"
+                href="tel:109"
                 className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-rose-600 text-white font-bold text-xs hover:bg-rose-700 transition shadow-xs"
               >
-                <PhoneCall className="w-3.5 h-3.5" /> Call 1-800-799-SAFE (7233)
+                <PhoneCall className="w-3.5 h-3.5" /> Call 109
               </a>
             </Card>
 
             <Card className="p-5 rounded-3xl border space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-sm text-foreground">Emergency Services</span>
+                <span className="font-bold text-sm text-foreground">Bangladesh National Emergency</span>
                 <span className="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-600 text-[10px] font-bold">Immediate Dispatch</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                If you are in immediate physical danger, experiencing medical emergency, or cannot stay safe, contact emergency services.
+                If you are in immediate physical danger, experiencing a medical emergency, or cannot stay safe, dial 999.
               </p>
               <a
-                href="tel:911"
+                href="tel:999"
                 className="inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-rose-600 text-white font-bold text-xs hover:bg-rose-700 transition shadow-xs"
               >
-                <PhoneCall className="w-3.5 h-3.5" /> Call 911 / Local Emergency
+                <PhoneCall className="w-3.5 h-3.5" /> Call 999 Emergency
               </a>
             </Card>
           </div>

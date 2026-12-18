@@ -156,9 +156,9 @@ CRITICAL DIRECTIVES:
 - Your primary duty is immediate calm, de-escalation, and emotional stabilization.
 - Guide the user through simple grounding exercises (e.g. 5-4-3-2-1 sensory grounding or 4-second box breathing).
 - ALWAYS provide the following urgent safety resources prominently:
-  • US & Canada: Call or text 988 (Suicide & Crisis Lifeline)
-  • Crisis Text Line: Text HOME to 741741
-  • Emergency: Call 911 or visit the nearest emergency room.
+  • Bangladesh Crisis Support: Call Kaan Pete Roi at 09612-119911
+  • Health Call Center: Call Shastho Batayon at 16263
+  • Emergency: Call 999 or visit the nearest emergency room.
 - Reassure them that they are not alone and that help is available 24/7.`,
 };
 
@@ -173,7 +173,7 @@ async function generateGroqCounselingReply({
   const systemInstruction = `${systemPrompt}
 
 SAFETY RULE:
-If the user's message mentions suicide, self-harm, or severe danger, prioritize immediate safety, provide the 988/741741 crisis contact resources warmly and prominently, and set "emotionDetected" to "Crisis".
+If the user's message mentions suicide, self-harm, or severe danger, prioritize immediate safety, provide the 09612-119911 / 16263 / 999 crisis contact resources warmly and prominently, and set "emotionDetected" to "Crisis".
 
 OUTPUT FORMAT:
 You MUST respond with a valid JSON object strictly matching this schema:
@@ -307,7 +307,7 @@ export const CounselingService = {
       initialGreeting = "Welcome to your deep counseling space. In this session, we can explore your thoughts, feelings, and emotional patterns with care. What is on your mind today?";
       initialEmotion = "Reflective";
     } else if (payload.sessionType === 'Crisis Support') {
-      initialGreeting = "I'm right here with you. Take a slow, gentle breath. You do not have to navigate this alone. Please share whatever you feel comfortable with. (Note: If you are in immediate danger or distress, please dial or text 988 for 24/7 free human support).";
+      initialGreeting = "I'm right here with you. Take a slow, gentle breath. You do not have to navigate this alone. Please share whatever you feel comfortable with. (Note: If you are in immediate danger or distress, please call Kaan Pete Roi at 09612-119911 or National Emergency at 999).";
       initialEmotion = "Supportive";
     }
 
