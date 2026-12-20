@@ -1,8 +1,19 @@
 import { 
   db, users, doctorProfiles, doctorSettings, doctorQualifications, 
-  doctorReviews, doctorVerifications, appointments, patientRecords, prescriptions, counselingSessions, patientProfiles, and, eq, desc, count, inArray, or 
+  doctorReviews, doctorVerifications, appointments, patientRecords, prescriptions, counselingSessions, patientProfiles, and, eq, desc, count, inArray, or,
+  type ConsultationModesConfig,
+  type PersonalOffDate,
 } from '@healer/db';
 import { getDoctorPatientRecordsService } from '../patients/patients.service';
+import {
+  deriveBaseVisitFee,
+  deriveOffDayLabel,
+  findPersonalOffDate,
+  formatLocalDateStr,
+  normalizePersonalOffDates,
+  resolveAvailableDays,
+  resolveConsultationModes,
+} from './doctors-schedule.utils';
 
 export async function getDoctorProfileByUserId(userId: string) {
   const doctor = await db.query.doctorProfiles.findFirst({
@@ -23,18 +34,35 @@ export async function getDoctorProfileByUserId(userId: string) {
     orderBy: [desc(doctorQualifications.year)],
   });
 
-  const resolvedSettings = settings || {
-    id: '',
+  const baseFee = settings?.visitFee ?? 1500;
+  const availableDays = resolveAvailableDays(settings?.availableDays, settings?.offDay);
+  const offDay = settings?.availableDays?.length
+    ? deriveOffDayLabel(availableDays)
+    : settings?.offDay || 'Sunday';
+  const personalOffDates = normalizePersonalOffDates(settings?.personalOffDates);
+  const slotDurationMinutes = settings?.slotDurationMinutes ?? 45;
+  const customSlots = Array.isArray(settings?.customSlots) ? settings.customSlots : null;
+  const consultationModes = resolveConsultationModes(settings?.consultationModes, baseFee);
+  const visitFee = deriveBaseVisitFee(consultationModes, baseFee);
+
+  const resolvedSettings = {
+    id: settings?.id || '',
     doctorId: doctor.id,
-    autoAcceptBooking: true,
-    notificationEnabled: true,
-    language: 'en',
-    dutyStartTime: '08:00',
-    dutyEndTime: '17:00',
-    offDay: 'Sunday',
-    bio: '',
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    autoAcceptBooking: settings?.autoAcceptBooking ?? true,
+    notificationEnabled: settings?.notificationEnabled ?? true,
+    language: settings?.language || 'en',
+    dutyStartTime: settings?.dutyStartTime || '08:00',
+    dutyEndTime: settings?.dutyEndTime || '17:00',
+    offDay,
+    availableDays,
+    personalOffDates,
+    slotDurationMinutes,
+    customSlots,
+    consultationModes,
+    visitFee,
+    bio: settings?.bio || '',
+    createdAt: settings?.createdAt || new Date(),
+    updatedAt: settings?.updatedAt || new Date(),
   };
 
   return {
@@ -43,13 +71,25 @@ export async function getDoctorProfileByUserId(userId: string) {
     name: user?.name || 'Dr. Medical Professional',
     email: user?.email || '',
     image: user?.image,
+    user: {
+      name: user?.name || 'Dr. Medical Professional',
+      email: user?.email || '',
+      image: user?.image ?? null,
+    },
+    isVerified: doctor.verificationStatus === 'verified',
     specialization: doctor.specialization,
     licenseNumber: doctor.licenseNumber,
     hospitalAffiliation: doctor.hospitalAffiliation,
-    dutyStartTime: resolvedSettings.dutyStartTime || '08:00',
-    dutyEndTime: resolvedSettings.dutyEndTime || '17:00',
-    offDay: resolvedSettings.offDay || 'Sunday',
-    bio: resolvedSettings.bio || '',
+    dutyStartTime: resolvedSettings.dutyStartTime,
+    dutyEndTime: resolvedSettings.dutyEndTime,
+    offDay: resolvedSettings.offDay,
+    availableDays: resolvedSettings.availableDays,
+    personalOffDates: resolvedSettings.personalOffDates,
+    slotDurationMinutes: resolvedSettings.slotDurationMinutes,
+    customSlots: resolvedSettings.customSlots,
+    consultationModes: resolvedSettings.consultationModes,
+    visitFee: resolvedSettings.visitFee,
+    bio: resolvedSettings.bio,
     settings: resolvedSettings,
     qualifications,
   };
@@ -125,6 +165,11 @@ export async function updateDoctorProfileService(userId: string, data: {
   dutyStartTime?: string;
   dutyEndTime?: string;
   offDay?: string;
+  availableDays?: string[];
+  personalOffDates?: PersonalOffDate[];
+  slotDurationMinutes?: number;
+  customSlots?: string[] | null;
+  consultationModes?: ConsultationModesConfig;
   visitFee?: number;
 }) {
   const doctor = await db.query.doctorProfiles.findFirst({
@@ -141,11 +186,38 @@ export async function updateDoctorProfileService(userId: string, data: {
       .where(eq(doctorProfiles.id, doctor.id));
   }
 
-  const settingsUpdates: Record<string, any> = {};
+  const settingsUpdates: Partial<typeof doctorSettings.$inferInsert> = {};
   if (data.bio !== undefined) settingsUpdates.bio = data.bio;
   if (data.dutyStartTime !== undefined) settingsUpdates.dutyStartTime = data.dutyStartTime;
   if (data.dutyEndTime !== undefined) settingsUpdates.dutyEndTime = data.dutyEndTime;
-  if (data.offDay !== undefined) settingsUpdates.offDay = data.offDay;
+
+  if (data.availableDays !== undefined) {
+    const resolvedDays = resolveAvailableDays(data.availableDays, data.offDay);
+    settingsUpdates.availableDays = resolvedDays;
+    settingsUpdates.offDay = deriveOffDayLabel(resolvedDays);
+  } else if (data.offDay !== undefined) {
+    settingsUpdates.offDay = data.offDay;
+  }
+
+  if (data.personalOffDates !== undefined) {
+    settingsUpdates.personalOffDates = normalizePersonalOffDates(data.personalOffDates);
+  }
+  if (data.slotDurationMinutes !== undefined) {
+    settingsUpdates.slotDurationMinutes = data.slotDurationMinutes;
+  }
+  if (data.customSlots !== undefined) {
+    settingsUpdates.customSlots =
+      data.customSlots && data.customSlots.length > 0
+        ? Array.from(new Set(data.customSlots)).sort()
+        : null;
+  }
+  if (data.consultationModes !== undefined) {
+    const normalizedModes = resolveConsultationModes(data.consultationModes, data.visitFee ?? 1500);
+    settingsUpdates.consultationModes = normalizedModes;
+    settingsUpdates.visitFee = deriveBaseVisitFee(normalizedModes, data.visitFee ?? 1500);
+  } else if (data.visitFee !== undefined) {
+    settingsUpdates.visitFee = Math.round(data.visitFee);
+  }
 
   if (Object.keys(settingsUpdates).length > 0) {
     const existingSettings = await db.query.doctorSettings.findFirst({
@@ -174,6 +246,11 @@ export async function updateDoctorSettingsService(userId: string, data: {
   dutyStartTime?: string;
   dutyEndTime?: string;
   offDay?: string;
+  availableDays?: string[];
+  personalOffDates?: PersonalOffDate[];
+  slotDurationMinutes?: number;
+  customSlots?: string[] | null;
+  consultationModes?: ConsultationModesConfig;
   visitFee?: number;
 }) {
   const doctor = await db.query.doctorProfiles.findFirst({
@@ -181,18 +258,33 @@ export async function updateDoctorSettingsService(userId: string, data: {
   });
   if (!doctor) throw new Error('Doctor profile not found');
 
+  const settingsUpdates: Partial<typeof doctorSettings.$inferInsert> = { ...data };
+  if (data.availableDays !== undefined) {
+    const resolvedDays = resolveAvailableDays(data.availableDays, data.offDay);
+    settingsUpdates.availableDays = resolvedDays;
+    settingsUpdates.offDay = deriveOffDayLabel(resolvedDays);
+  }
+  if (data.personalOffDates !== undefined) {
+    settingsUpdates.personalOffDates = normalizePersonalOffDates(data.personalOffDates);
+  }
+  if (data.consultationModes !== undefined) {
+    const normalizedModes = resolveConsultationModes(data.consultationModes, data.visitFee ?? 1500);
+    settingsUpdates.consultationModes = normalizedModes;
+    settingsUpdates.visitFee = deriveBaseVisitFee(normalizedModes, data.visitFee ?? 1500);
+  }
+
   const existingSettings = await db.query.doctorSettings.findFirst({
     where: eq(doctorSettings.doctorId, doctor.id),
   });
 
   if (existingSettings) {
     await db.update(doctorSettings)
-      .set(data)
+      .set(settingsUpdates)
       .where(eq(doctorSettings.id, existingSettings.id));
   } else {
     await db.insert(doctorSettings).values({
       doctorId: doctor.id,
-      ...data,
+      ...settingsUpdates,
     });
   }
 
@@ -371,7 +463,9 @@ export async function getDoctorDirectoryService(filters?: {
   }
 
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const todayDayName = dayNames[new Date().getDay()];
+  const today = new Date();
+  const todayDayName = dayNames[today.getDay()];
+  const todayDateStr = formatLocalDateStr(today);
 
   let directory: DoctorDirectoryItem[] = eligibleDoctors.map((d) => {
     const user = userMap.get(d.userId);
@@ -379,8 +473,20 @@ export async function getDoctorDirectoryService(filters?: {
     const quals = qualsMap.get(d.id) || [];
     const reviews = reviewsMap.get(d.id) || [];
 
-    const offDay = settings?.offDay || 'Sunday';
-    const isAvailableToday = !offDay.toLowerCase().includes(todayDayName.toLowerCase());
+    const availableDays = resolveAvailableDays(settings?.availableDays, settings?.offDay);
+    const offDay = settings?.availableDays?.length
+      ? deriveOffDayLabel(availableDays)
+      : settings?.offDay || 'Sunday';
+    const personalOffToday = findPersonalOffDate(settings?.personalOffDates, todayDateStr);
+    const isWorkingWeekday = availableDays.some(
+      (day) => day.toLowerCase() === todayDayName.toLowerCase()
+    );
+    const isAvailableToday = isWorkingWeekday && !personalOffToday;
+    const consultationModes = resolveConsultationModes(
+      settings?.consultationModes,
+      settings?.visitFee ?? 1500
+    );
+    const visitFee = deriveBaseVisitFee(consultationModes, settings?.visitFee ?? 1500);
 
     const totalScore = reviews.reduce((sum, r) => sum + r.rating, 0);
     const averageRating = reviews.length > 0 ? Number((totalScore / reviews.length).toFixed(1)) : 5.0;
@@ -406,7 +512,7 @@ export async function getDoctorDirectoryService(filters?: {
       dutyStartTime: settings?.dutyStartTime || '08:00',
       dutyEndTime: settings?.dutyEndTime || '17:00',
       offDay,
-      visitFee: settings?.visitFee ?? 1500,
+      visitFee,
       bio: settings?.bio || 'Certified specialist dedicated to evidence-based healthcare.',
       isAvailableToday,
       yearsOfExperience: experienceMap.get(d.id) ?? null,

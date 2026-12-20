@@ -61,10 +61,19 @@ export function AvatarDropdown({ user }: AvatarDropdownProps) {
     <div className="relative" ref={ref}>
       <button 
         onClick={() => setOpen(!open)}
-        className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground font-semibold uppercase hover:opacity-90 transition-opacity cursor-pointer"
+        className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground font-semibold uppercase hover:opacity-90 transition-opacity cursor-pointer overflow-hidden border border-primary/20"
         aria-label="User profile menu"
       >
-        {user?.name?.[0] || 'U'}
+        {(authData?.user?.image || user?.image) ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={(authData?.user?.image || user?.image) as string}
+            alt={user?.name || 'User avatar'}
+            className="w-full h-full object-cover object-[50%_20%]"
+          />
+        ) : (
+          user?.name?.[0] || 'U'
+        )}
       </button>
       
       {open && (

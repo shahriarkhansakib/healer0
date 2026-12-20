@@ -12,7 +12,13 @@ const ROLE_HIERARCHY: Record<string, number> = {
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   
-  if (pathname.startsWith('/api') || pathname.startsWith('/_next') || pathname === '/' || pathname.match(/\.(.*)$/)) {
+  if (
+    pathname.startsWith('/api') ||
+    pathname.startsWith('/_next') ||
+    pathname === '/' ||
+    pathname.startsWith('/psychologists') ||
+    pathname.match(/\.(.*)$/)
+  ) {
     return NextResponse.next();
   }
 

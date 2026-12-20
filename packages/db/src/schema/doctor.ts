@@ -26,6 +26,22 @@ export const doctorReviews = pgTable('doctor_reviews', {
   createdAt: timestamp('created_at', { mode: 'date' }).defaultNow().notNull(),
 });
 
+export interface ConsultationModeOption {
+  enabled: boolean;
+  fee: number;
+}
+
+export interface ConsultationModesConfig {
+  Video: ConsultationModeOption;
+  Chat: ConsultationModeOption;
+  Physical: ConsultationModeOption;
+}
+
+export interface PersonalOffDate {
+  date: string; // YYYY-MM-DD
+  reason?: string;
+}
+
 // Doctor Settings & Preferences
 export const doctorSettings = pgTable('doctor_settings', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
@@ -36,6 +52,11 @@ export const doctorSettings = pgTable('doctor_settings', {
   dutyStartTime: text('duty_start_time').notNull().default('08:00'),
   dutyEndTime: text('duty_end_time').notNull().default('17:00'),
   offDay: text('off_day').notNull().default('Sunday'),
+  availableDays: jsonb('available_days').$type<string[]>(),
+  personalOffDates: jsonb('personal_off_dates').$type<PersonalOffDate[]>(),
+  slotDurationMinutes: integer('slot_duration_minutes').notNull().default(45),
+  customSlots: jsonb('custom_slots').$type<string[]>(),
+  consultationModes: jsonb('consultation_modes').$type<ConsultationModesConfig>(),
   visitFee: integer('visit_fee').notNull().default(1500),
   bio: text('bio'),
   createdAt: timestamp('created_at', { mode: 'date' }).defaultNow().notNull(),

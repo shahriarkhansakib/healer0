@@ -8,6 +8,8 @@ accountRouter.use('*', requireAuth, requireActiveAccount);
 
 accountRouter.get('/profile', AccountController.getProfile);
 accountRouter.put('/profile', AccountController.updateProfile);
+accountRouter.post('/avatar', AccountController.uploadAvatar);
+accountRouter.delete('/avatar', AccountController.removeAvatar);
 
 accountRouter.get('/preferences', AccountController.getPreferences);
 accountRouter.put('/preferences', AccountController.updatePreferences);

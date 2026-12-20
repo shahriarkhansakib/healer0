@@ -2,6 +2,7 @@ import type { Context } from 'hono';
 import { z } from 'zod';
 import type { AuthVariables } from '../../infra/middleware/auth';
 import { AccountService } from './account.service';
+import { uploadProfileAvatar } from '../../infra/lib/cloudinary';
 import { logger } from '../../infra/lib/logger';
 
 const UpdateProfileSchema = z.object({
@@ -49,6 +50,56 @@ export const AccountController = {
     } catch (err: unknown) {
       logger.error({ err }, 'AccountController.updateProfile failed');
       const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
+      return c.json({ error: 'Internal Server Error', message }, 500);
+    }
+  },
+
+  async uploadAvatar(c: Context<{ Variables: AuthVariables }>) {
+    const user = c.get('user');
+    try {
+      const formData = await c.req.formData();
+      const rawFile = formData.get('file');
+      if (!(rawFile instanceof File)) {
+        return c.json(
+          { error: 'Bad Request', message: 'Image file is required in the "file" field.' },
+          400
+        );
+      }
+
+      const roleFolder =
+        user.role === 'doctor'
+          ? 'doctor'
+          : user.role === 'patient'
+            ? 'patient'
+            : 'user';
+
+      const uploaded = await uploadProfileAvatar(user.id, roleFolder, rawFile);
+      await AccountService.updateAvatar(user.id, uploaded.imageUrl);
+
+      return c.json(
+        {
+          imageUrl: uploaded.imageUrl,
+          provider: uploaded.provider,
+        },
+        200
+      );
+    } catch (err: unknown) {
+      logger.error({ err, userId: user.id }, 'AccountController.uploadAvatar failed');
+      const message = err instanceof Error ? err.message : 'Failed to upload profile picture.';
+      const status =
+        message.includes('size limit') || message.includes('valid image') ? 400 : 500;
+      return c.json({ error: status === 400 ? 'Bad Request' : 'Upload Failed', message }, status);
+    }
+  },
+
+  async removeAvatar(c: Context<{ Variables: AuthVariables }>) {
+    const user = c.get('user');
+    try {
+      await AccountService.updateAvatar(user.id, null);
+      return c.json({ imageUrl: null }, 200);
+    } catch (err: unknown) {
+      logger.error({ err, userId: user.id }, 'AccountController.removeAvatar failed');
+      const message = err instanceof Error ? err.message : 'Failed to remove profile picture.';
       return c.json({ error: 'Internal Server Error', message }, 500);
     }
   },

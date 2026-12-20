@@ -95,6 +95,27 @@ export const AccountService = {
     return created;
   },
 
+  async updateAvatar(userId: string, imageUrl: string | null) {
+    await db
+      .update(users)
+      .set({ image: imageUrl })
+      .where(eq(users.id, userId));
+
+    const existingProfile = await db.query.userProfiles.findFirst({
+      where: eq(userProfiles.userId, userId),
+      columns: { id: true },
+    });
+
+    if (existingProfile) {
+      await db
+        .update(userProfiles)
+        .set({ profileImage: imageUrl })
+        .where(eq(userProfiles.userId, userId));
+    }
+
+    return { imageUrl };
+  },
+
   async getPreferences(userId: string) {
     const prefs = await db.query.userPreferences.findFirst({
       where: eq(userPreferences.userId, userId),

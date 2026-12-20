@@ -27,6 +27,7 @@ import { DoctorSlotBookingDialog } from "@/components/features/appointments/doct
 import { RescheduleAppointmentDialog } from "@/components/features/appointments/reschedule-appointment-dialog";
 import { PsychologistDirectoryPanel } from "@/components/features/appointments/psychologist-directory-panel";
 import { DoctorProfileDialog, DoctorProfileData } from "@/components/features/doctors/doctor-profile-dialog";
+import { MessengerChatWorkspace } from "@/components/features/messages/messenger-chat-workspace";
 import { cn } from "@/lib/utils";
 
 interface Appointment {
@@ -395,7 +396,7 @@ export default function AppointmentsAndPrescriptionsPage() {
           }`}
         >
           <Calendar className="w-4 h-4 text-primary" />
-          <span>Appointments</span>
+          <span>My Appointment</span>
           {scheduledCount > 0 && (
             <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">
               {scheduledCount}
@@ -413,7 +414,7 @@ export default function AppointmentsAndPrescriptionsPage() {
           }`}
         >
           <Pill className="w-4 h-4 text-indigo-500" />
-          <span>Prescriptions</span>
+          <span>My Prescriptions</span>
           {prescriptionsCount > 0 && (
             <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
               {prescriptionsCount} Total
@@ -1197,53 +1198,16 @@ export default function AppointmentsAndPrescriptionsPage() {
         }}
       />
 
-      {/* Chat with Psychologist Tab */}
+      {/* Chat with Psychologist Tab — Messenger.com-Style 3-Pane Workspace */}
       {activeTab === 'chat' && (
-        <div className="space-y-4 animate-in fade-in-50 duration-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight">Chat with Your Psychologist</h2>
-              <p className="text-xs text-muted-foreground">
-                Start or resume a confidential conversation with your attending or verified psychologists.
-              </p>
-            </div>
-            <Link href={attendingDoctorId ? `/patient/messages?doctorId=${attendingDoctorId}` : '/patient/messages'}>
-              <Button size="sm" className="text-xs bg-teal-600 hover:bg-teal-700 text-white gap-1.5 cursor-pointer">
-                <MessageSquare className="w-3.5 h-3.5" /> Open Full Inbox
-              </Button>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {(doctors || []).map((doc, idx) => {
-              const docId = doc.doctorId || doc.userId || doc.profileId || doc.id || `doc-${idx}`;
-              const unreadForDoc = (conversations || []).find(
-                (c: any) => c.partnerId === docId || c.userId === docId
-              )?.unreadCount || 0;
-              return (
-                <Card key={docId} className="p-4 rounded-2xl border-border/80 bg-card flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <p className="font-semibold text-sm truncate">{doc.name}</p>
-                      {unreadForDoc > 0 && (
-                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/15 text-teal-600 dark:text-teal-400">
-                          {unreadForDoc}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-xs text-muted-foreground truncate">
-                      {doc.specialization || 'Clinical Psychologist'}
-                    </p>
-                  </div>
-                  <Link href={`/patient/messages?doctorId=${docId}`}>
-                    <Button size="sm" variant="outline" className="text-xs gap-1.5 shrink-0 cursor-pointer">
-                      <MessageSquare className="w-3.5 h-3.5 text-teal-500" /> Message
-                    </Button>
-                  </Link>
-                </Card>
-              );
-            })}
-          </div>
+        <div className="animate-in fade-in-50 duration-200">
+          <MessengerChatWorkspace
+            initialDoctorId={attendingDoctorId}
+            onBookDoctor={(doctorId) => {
+              setPreselectedDoctorId(doctorId);
+              setShowBooking(true);
+            }}
+          />
         </div>
       )}
 

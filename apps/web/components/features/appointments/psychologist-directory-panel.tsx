@@ -110,22 +110,22 @@ export function PsychologistDirectoryPanel({
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search psychologists by name, specialization, clinic, or focus area..."
+              placeholder="Search psychologists by name, specialization, clinic, or expertise..."
               className="pl-10 h-10 bg-background/80 border-border rounded-xl text-sm"
             />
           </div>
 
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-            {/* Focus / Specialization Dropdown */}
+            {/* Expertise / Specialization Dropdown */}
             <div className="relative flex items-center min-w-[190px] flex-1 sm:flex-initial">
               <Filter className="w-3.5 h-3.5 text-muted-foreground absolute left-3 pointer-events-none" />
               <select
-                aria-label="Filter by focus area"
+                aria-label="Filter by expertise"
                 value={specialization}
                 onChange={(e) => setSpecialization(e.target.value)}
                 className="w-full h-10 pl-9 pr-8 rounded-xl border border-border bg-background/80 text-xs sm:text-sm font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer"
               >
-                <option value="all">Focus: All ({doctors.length})</option>
+                <option value="all">Expertise: All ({doctors.length})</option>
                 {specializations.map((spec) => (
                   <option key={spec} value={spec}>
                     {spec}
@@ -259,129 +259,142 @@ export function PsychologistDirectoryPanel({
                   }
                 }}
                 className={cn(
-                  "group p-5 rounded-2xl border bg-card transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer text-left min-h-[256px]",
-                  "hover:border-teal-500/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                  "group relative overflow-hidden p-0 rounded-2xl border bg-card transition-all duration-200 flex flex-col justify-between cursor-pointer text-left min-h-[420px] sm:min-h-[450px]",
+                  "hover:border-teal-500/50 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                   doc.previouslyVisited
                     ? "border-teal-500/35 ring-1 ring-teal-500/10"
                     : "border-border/80"
                 )}
               >
-                <div className="space-y-3.5">
-                  {/* Top Row: Avatar + Name + Rating */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center font-bold text-sm shrink-0 group-hover:scale-105 transition-transform">
+                {/* Portrait Photo Section (~80% of card height) */}
+                <div className="relative flex-1 min-h-[310px] sm:min-h-[340px] w-full overflow-hidden bg-gradient-to-br from-teal-900/20 via-primary/10 to-slate-900/30">
+                  {doc.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={doc.image}
+                      alt={doc.name}
+                      className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-teal-500/20 via-primary/10 to-sky-500/15">
+                      <span className="text-5xl sm:text-6xl font-bold tracking-tight text-primary/70 select-none">
                         {initials}
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="font-bold text-sm sm:text-base text-foreground truncate group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
-                            {doc.name}
-                          </h3>
-                          <ShieldCheck
-                            className="w-4 h-4 text-teal-500 shrink-0"
-                            aria-label="Verified Psychologist"
-                          />
-                        </div>
-                        <p className="text-xs font-medium text-primary truncate">
-                          {doc.specialization}
-                        </p>
-                      </div>
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Top Floating Badges */}
+                  <div className="relative z-10 flex items-start justify-between gap-2 p-3.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span
+                        className={cn(
+                          "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md border shadow-xs",
+                          doc.isAvailableToday
+                            ? "bg-emerald-950/70 text-emerald-200 border-emerald-400/35"
+                            : "bg-slate-950/70 text-slate-200 border-white/20"
+                        )}
+                      >
+                        {doc.isAvailableToday ? (
+                          <>
+                            <Sparkles className="w-3 h-3 text-emerald-300" /> Available Today
+                          </>
+                        ) : (
+                          <>
+                            <CalendarOff className="w-3 h-3" /> Off {doc.offDay}
+                          </>
+                        )}
+                      </span>
+                      {doc.previouslyVisited && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-950/75 text-teal-200 border border-teal-400/35 backdrop-blur-md shadow-xs">
+                          <History className="w-3 h-3" />
+                          Visited {doc.visitCount || 1}×
+                          {doc.lastVisitedAt
+                            ? ` (${format(new Date(doc.lastVisitedAt), "MMM d")})`
+                            : ""}
+                        </span>
+                      )}
                     </div>
 
-                    <div className="flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold shrink-0">
-                      <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                    <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/70 border border-amber-400/35 text-amber-300 text-xs font-bold shrink-0 backdrop-blur-md shadow-xs">
+                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                       <span>{doc.averageRating.toFixed(1)}</span>
                     </div>
                   </div>
 
-                  {/* Badges Row */}
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    {doc.previouslyVisited && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-500/12 text-teal-700 dark:text-teal-300 border border-teal-500/25">
-                        <History className="w-3 h-3" />
-                        Visited {doc.visitCount || 1}×
-                        {doc.lastVisitedAt
-                          ? ` (${format(new Date(doc.lastVisitedAt), "MMM d")})`
-                          : ""}
-                      </span>
-                    )}
-                    <span
-                      className={cn(
-                        "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border",
-                        doc.isAvailableToday
-                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25"
-                          : "bg-muted text-muted-foreground border-border"
-                      )}
-                    >
-                      {doc.isAvailableToday ? (
-                        <>
-                          <Sparkles className="w-3 h-3" /> Available Today
-                        </>
-                      ) : (
-                        <>
-                          <CalendarOff className="w-3 h-3" /> Off {doc.offDay}
-                        </>
-                      )}
-                    </span>
-                    {typeof doc.yearsOfExperience === "number" && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted/60 text-muted-foreground border border-border">
-                        {doc.yearsOfExperience}+ yrs exp
-                      </span>
-                    )}
-                    {typeof doc.visitFee === "number" && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                        ৳{doc.visitFee.toLocaleString()} / visit
-                      </span>
-                    )}
-                  </div>
+                  {/* Bottom Gradient Overlay with Identity & Metadata */}
+                  <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent pt-16 pb-3.5 px-4 space-y-2">
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-1.5">
+                        <h3 className="font-bold text-base sm:text-lg text-white truncate drop-shadow-xs">
+                          {doc.name}
+                        </h3>
+                        <ShieldCheck
+                          className="w-4 h-4 text-teal-400 shrink-0"
+                          aria-label="Verified Psychologist"
+                        />
+                      </div>
+                      <p className="text-xs font-medium text-teal-200 truncate">
+                        {doc.specialization}
+                      </p>
+                    </div>
 
-                  {/* Bio */}
-                  <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
-                    {doc.bio}
-                  </p>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      {typeof doc.yearsOfExperience === "number" && (
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/15 text-white border border-white/20 backdrop-blur-xs">
+                          {doc.yearsOfExperience}+ yrs exp
+                        </span>
+                      )}
+                      {typeof doc.visitFee === "number" && (
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-500/30 text-teal-100 border border-teal-300/40 backdrop-blur-xs">
+                          ৳{doc.visitFee.toLocaleString()} / visit
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/12 text-white/90 border border-white/15 backdrop-blur-xs">
+                        <Clock className="w-3 h-3 shrink-0" />
+                        {doc.dutyStartTime} – {doc.dutyEndTime}
+                      </span>
+                    </div>
 
-                  {/* Meta Row */}
-                  <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground pt-1">
-                    <span className="inline-flex items-center gap-1 truncate">
-                      <Clock className="w-3.5 h-3.5 shrink-0" />
-                      {doc.dutyStartTime} – {doc.dutyEndTime}
-                    </span>
                     {doc.hospitalAffiliation && (
-                      <span className="inline-flex items-center gap-1 truncate max-w-[55%]">
-                        <MapPin className="w-3.5 h-3.5 shrink-0" />
+                      <p className="text-[11px] text-white/80 flex items-center gap-1 truncate">
+                        <MapPin className="w-3 h-3 shrink-0 text-teal-300" />
                         <span className="truncate">{doc.hospitalAffiliation}</span>
-                      </span>
+                      </p>
                     )}
                   </div>
                 </div>
 
-                {/* Card Footer Actions */}
+                {/* Compact Bottom Action Bar (~20% of card height) */}
                 <div
-                  className="flex items-center gap-2 pt-3 border-t border-border/60"
+                  className="p-3.5 bg-card border-t border-border/70 space-y-2.5"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <Button
-                    type="button"
-                    size="sm"
-                    disabled={isReadOnlyDemo}
-                    onClick={() => onBookDoctor(doc.doctorId)}
-                    className="flex-1 h-9 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white gap-1.5 cursor-pointer"
-                  >
-                    <Calendar className="w-3.5 h-3.5" /> Book Consultation
-                  </Button>
-                  <Link href={`/patient/messages?doctorId=${doc.doctorId}`}>
+                  <p className="text-[11px] text-muted-foreground line-clamp-1 leading-snug">
+                    {doc.bio}
+                  </p>
+                  <div className="flex items-center gap-2">
                     <Button
                       type="button"
-                      variant="outline"
                       size="sm"
-                      className="h-9 px-3 rounded-xl text-xs gap-1.5 cursor-pointer"
-                      title={`Chat with ${doc.name}`}
+                      disabled={isReadOnlyDemo}
+                      onClick={() => onBookDoctor(doc.doctorId)}
+                      className="flex-1 h-9 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white gap-1.5 cursor-pointer"
                     >
-                      <MessageSquare className="w-3.5 h-3.5 text-teal-500" />
-                      Chat
+                      <Calendar className="w-3.5 h-3.5" /> Book Consultation
                     </Button>
-                  </Link>
+                    <Link href={`/patient/messages?doctorId=${doc.doctorId}`}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-9 px-3 rounded-xl text-xs gap-1.5 cursor-pointer"
+                        title={`Chat with ${doc.name}`}
+                      >
+                        <MessageSquare className="w-3.5 h-3.5 text-teal-500" />
+                        Chat
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
               </Card>
             );

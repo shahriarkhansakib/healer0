@@ -13,6 +13,7 @@ import { PrivacyView } from "@/components/features/privacy/privacy-view";
 import { EmergencyView } from "@/components/features/emergency/emergency-view";
 import { fetchResearcherStatus, toggleResearcherMode } from "@/lib/api/researcher";
 import { ThemeSelector } from "@/components/layout/theme-toggle";
+import { ProfileAvatarUploader } from "@/components/features/profile/profile-avatar-uploader";
 
 interface AccountProfileResponse {
   user: {
@@ -21,6 +22,7 @@ interface AccountProfileResponse {
     email: string;
     phone: string | null;
     role: string;
+    image?: string | null;
   } | null;
   profile: {
     id: string;
@@ -242,6 +244,12 @@ function PatientSettingsContent() {
               <p className="text-sm text-muted-foreground">Loading profile details...</p>
             ) : (
               <form onSubmit={handleProfileSubmit} className="space-y-5">
+                <ProfileAvatarUploader
+                  name={fullName || accountData?.user?.name || "Patient"}
+                  imageUrl={accountData?.profile?.profileImage || accountData?.user?.image || null}
+                  variant="card"
+                  subtitle="Upload a clear profile photo (JPG, PNG, or WebP, max 5 MB)."
+                />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className="text-xs font-medium">Full Legal Name</label>

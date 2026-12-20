@@ -2,6 +2,14 @@
 const nextConfig = {
   transpilePackages: ['@healer/api', '@healer/db'],
   serverExternalPackages: ['pino', 'pino-pretty'],
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+      },
+    ],
+  },
   async headers() {
     return [
       {

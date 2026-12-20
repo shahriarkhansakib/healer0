@@ -31,6 +31,22 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+export interface ConsultationModeOption {
+  enabled: boolean;
+  fee: number;
+}
+
+export interface ConsultationModesConfig {
+  Video: ConsultationModeOption;
+  Chat: ConsultationModeOption;
+  Physical: ConsultationModeOption;
+}
+
+export interface PersonalOffDate {
+  date: string;
+  reason?: string;
+}
+
 export interface DoctorInfo {
   doctorId: string;
   profileId: string;
@@ -42,6 +58,12 @@ export interface DoctorInfo {
   dutyStartTime?: string;
   dutyEndTime?: string;
   offDay?: string;
+  availableDays?: string[];
+  personalOffDates?: PersonalOffDate[];
+  slotDurationMinutes?: number;
+  customSlots?: string[] | null;
+  consultationModes?: ConsultationModesConfig;
+  visitFee?: number;
   bio?: string;
 }
 
@@ -63,9 +85,16 @@ export interface DoctorAvailabilityResult {
   date: string;
   dayOfWeek: string;
   isOffDay: boolean;
+  isPersonalOffDate?: boolean;
+  offDayReason?: string;
   offDayName: string;
   dutyStartTime: string;
   dutyEndTime: string;
+  slotDurationMinutes?: number;
+  visitFee?: number;
+  consultationModes?: ConsultationModesConfig;
+  availableDays?: string[];
+  personalOffDates?: PersonalOffDate[];
   slots: TimeSlot[];
 }
 
@@ -91,11 +120,13 @@ export function DoctorSlotBookingDialog({
 }: DoctorSlotBookingDialogProps) {
   const queryClient = useQueryClient();
 
-  // Fetch verified doctors list
+  // Fetch verified doctors list (always fresh when modal opens so profile/fee/slot edits reflect immediately)
   const { data: doctors, isLoading: loadingDoctors } = useQuery<DoctorInfo[]>({
     queryKey: ['appointments', 'doctors'],
     queryFn: () => apiFetch<DoctorInfo[]>('/appointments/doctors'),
     enabled: isOpen,
+    staleTime: 0,
+    refetchOnMount: 'always',
   });
 
   // Helper to determine the best initial booking date (starts on tomorrow if today's duty hours passed)
@@ -164,13 +195,69 @@ export function DoctorSlotBookingDialog({
         `/appointments/available-slots?doctorId=${selectedDoctorId}&date=${selectedDateStr}`
       ),
     enabled: isOpen && !!selectedDoctorId && !!selectedDateStr,
+    staleTime: 0,
+    refetchOnMount: 'always',
   });
 
-  // Filter slots: separate bookable upcoming slots vs passed slots
-  const { upcomingMorningSlots, upcomingAfternoonSlots, pastSlotsCount } = useMemo(() => {
-    if (!availability?.slots) return { upcomingMorningSlots: [], upcomingAfternoonSlots: [], pastSlotsCount: 0 };
+  // Resolve effective consultation modes & per-mode visit fees
+  const activeModes: ConsultationModesConfig = useMemo(() => {
+    const baseFee = availability?.visitFee ?? currentDoctor?.visitFee ?? 1500;
+    const raw = availability?.consultationModes ?? currentDoctor?.consultationModes;
+    return {
+      Video: {
+        enabled: raw?.Video?.enabled ?? true,
+        fee: raw?.Video?.fee ?? baseFee,
+      },
+      Chat: {
+        enabled: raw?.Chat?.enabled ?? true,
+        fee: raw?.Chat?.fee ?? baseFee,
+      },
+      Physical: {
+        enabled: raw?.Physical?.enabled ?? true,
+        fee: raw?.Physical?.fee ?? baseFee,
+      },
+    };
+  }, [availability?.consultationModes, availability?.visitFee, currentDoctor?.consultationModes, currentDoctor?.visitFee]);
+
+  // Automatically switch to an enabled mode if the currently selected mode is disabled for this psychologist
+  useEffect(() => {
+    if (!activeModes[consultationType]?.enabled) {
+      const firstEnabled = (['Video', 'Chat', 'Physical'] as const).find(
+        (m) => activeModes[m].enabled
+      );
+      if (firstEnabled) {
+        setConsultationType(firstEnabled);
+      }
+    }
+  }, [activeModes, consultationType]);
+
+  const selectedModeFee = activeModes[consultationType]?.fee ?? currentDoctor?.visitFee ?? 1500;
+
+  const startingFee = useMemo(() => {
+    const enabledFees = (['Video', 'Chat', 'Physical'] as const)
+      .filter((m) => activeModes[m].enabled)
+      .map((m) => activeModes[m].fee);
+    return enabledFees.length > 0 ? Math.min(...enabledFees) : selectedModeFee;
+  }, [activeModes, selectedModeFee]);
+
+  const effectiveDutyStart = availability?.dutyStartTime ?? currentDoctor?.dutyStartTime ?? '08:00';
+  const effectiveDutyEnd = availability?.dutyEndTime ?? currentDoctor?.dutyEndTime ?? '17:00';
+  const effectiveOffDayName = availability?.offDayName ?? currentDoctor?.offDay ?? 'Sunday';
+  const effectiveSlotDuration = availability?.slotDurationMinutes ?? currentDoctor?.slotDurationMinutes ?? 45;
+
+  // Filter slots: separate bookable upcoming slots into Morning, Afternoon, and Evening
+  const { upcomingMorningSlots, upcomingAfternoonSlots, upcomingEveningSlots, pastSlotsCount } = useMemo(() => {
+    if (!availability?.slots) {
+      return {
+        upcomingMorningSlots: [],
+        upcomingAfternoonSlots: [],
+        upcomingEveningSlots: [],
+        pastSlotsCount: 0,
+      };
+    }
     const morning: TimeSlot[] = [];
     const afternoon: TimeSlot[] = [];
+    const evening: TimeSlot[] = [];
     let past = 0;
 
     availability.slots.forEach((s) => {
@@ -182,14 +269,17 @@ export function DoctorSlotBookingDialog({
       const hour = parseInt(s.time.split(':')[0], 10);
       if (hour < 12) {
         morning.push(s);
-      } else {
+      } else if (hour < 17) {
         afternoon.push(s);
+      } else {
+        evening.push(s);
       }
     });
 
     return {
       upcomingMorningSlots: morning,
       upcomingAfternoonSlots: afternoon,
+      upcomingEveningSlots: evening,
       pastSlotsCount: past,
     };
   }, [availability?.slots, showPastSlots]);
@@ -304,8 +394,17 @@ export function DoctorSlotBookingDialog({
             ) : currentDoctor ? (
               <div className="p-4 rounded-2xl border border-border bg-card shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full min-w-0">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center font-bold text-base shrink-0 shadow-inner">
-                    {currentDoctor.name.replace('Dr. ', '')[0] || 'D'}
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl overflow-hidden bg-primary/10 text-primary border border-primary/20 flex items-center justify-center font-bold text-base sm:text-lg shrink-0 shadow-inner">
+                    {currentDoctor.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={currentDoctor.image}
+                        alt={currentDoctor.name}
+                        className="w-full h-full object-cover object-[50%_20%]"
+                      />
+                    ) : (
+                      <span>{currentDoctor.name.replace('Dr. ', '')[0] || 'D'}</span>
+                    )}
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
@@ -315,19 +414,25 @@ export function DoctorSlotBookingDialog({
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground truncate mt-0.5">
-                      {currentDoctor.specialization || 'Specialist'} {currentDoctor.hospitalAffiliation ? `• ${currentDoctor.hospitalAffiliation}` : ''}
+                      {availability?.specialization || currentDoctor.specialization || 'Specialist'}{' '}
+                      {(availability?.hospitalAffiliation || currentDoctor.hospitalAffiliation)
+                        ? `• ${availability?.hospitalAffiliation || currentDoctor.hospitalAffiliation}`
+                        : ''}
                     </p>
                   </div>
                 </div>
 
-                {/* Duty Hours & Off-Day Badges */}
-                <div className="flex items-center gap-2 text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-border/50">
+                {/* Duty Hours, Off-Day & Starting Fee Badges */}
+                <div className="flex items-center flex-wrap gap-2 text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-border/50">
                   <div className="px-2.5 py-1 rounded-xl bg-muted/60 border border-border/60 text-muted-foreground text-[11px] flex items-center gap-1.5 font-medium">
                     <Clock className="w-3.5 h-3.5 text-primary shrink-0" />
-                    <span>{currentDoctor.dutyStartTime || '08:00'} – {currentDoctor.dutyEndTime || '17:00'}</span>
+                    <span>{effectiveDutyStart} – {effectiveDutyEnd}</span>
                   </div>
                   <div className="px-2.5 py-1 rounded-xl bg-muted/60 border border-border/60 text-muted-foreground text-[11px] font-medium">
-                    Off: <span className="text-foreground font-semibold">{currentDoctor.offDay || 'Sunday'}</span>
+                    Off: <span className="text-foreground font-semibold">{effectiveOffDayName}</span>
+                  </div>
+                  <div className="px-2.5 py-1 rounded-xl bg-primary/10 border border-primary/20 text-primary text-[11px] font-semibold">
+                    From ৳{startingFee.toLocaleString()}
                   </div>
                 </div>
               </div>
@@ -354,13 +459,22 @@ export function DoctorSlotBookingDialog({
                 const dayNumber = format(date, 'd');
                 const monthName = format(date, 'MMM');
                 const fullDayName = format(date, 'EEEE');
-                const isDoctorOff = Boolean(currentDoctor?.offDay?.toLowerCase().includes(fullDayName.toLowerCase()));
+                const dateKey = format(date, 'yyyy-MM-dd');
+                const personalOffEntry = (availability?.personalOffDates ?? currentDoctor?.personalOffDates ?? []).find(
+                  (entry) => entry.date === dateKey
+                );
+                const doctorAvailableDays = availability?.availableDays ?? currentDoctor?.availableDays;
+                const isWeeklyOff = doctorAvailableDays && doctorAvailableDays.length > 0
+                  ? !doctorAvailableDays.some((d) => d.toLowerCase() === fullDayName.toLowerCase())
+                  : Boolean(currentDoctor?.offDay?.toLowerCase().includes(fullDayName.toLowerCase()));
+                const isDoctorOff = isWeeklyOff || Boolean(personalOffEntry);
 
                 return (
                   <button
                     type="button"
                     key={date.toISOString()}
                     onClick={() => setSelectedDate(date)}
+                    title={personalOffEntry ? `${personalOffEntry.reason || 'Personal day off'}` : undefined}
                     className={cn(
                       "min-w-[64px] py-2 px-1.5 rounded-2xl border flex flex-col items-center justify-center transition-all duration-150 shrink-0 text-xs cursor-pointer",
                       isSelected
@@ -377,7 +491,9 @@ export function DoctorSlotBookingDialog({
                       {dayNumber}
                     </span>
                     <span className={cn("text-[9px] font-medium", isSelected ? "text-primary-foreground/80" : "text-muted-foreground/70")}>
-                      {isDoctorOff ? (
+                      {personalOffEntry ? (
+                        <span className="text-amber-600 dark:text-amber-400 font-semibold">Leave</span>
+                      ) : isWeeklyOff ? (
                         <span className="text-amber-600 dark:text-amber-400 font-semibold">Off</span>
                       ) : isDateToday ? (
                         <span className={isSelected ? "text-primary-foreground font-bold" : "text-primary font-bold"}>Today</span>
@@ -400,7 +516,7 @@ export function DoctorSlotBookingDialog({
               {availability && !availability.isOffDay && (
                 <div className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary/10 text-primary border border-primary/20">
-                    <Sparkles className="w-3 h-3" /> {totalOpenSlots} open slots
+                    <Sparkles className="w-3 h-3" /> {totalOpenSlots} open slots • {effectiveSlotDuration} min
                   </span>
                   {pastSlotsCount > 0 && isToday && (
                     <button
@@ -433,7 +549,11 @@ export function DoctorSlotBookingDialog({
                 <div className="flex items-center gap-3">
                   <CalendarOff className="w-5 h-5 text-amber-500 shrink-0" />
                   <div className="text-xs">
-                    <p className="font-semibold">{currentDoctor?.name || 'Psychologist'} is off duty on {availability.dayOfWeek}s.</p>
+                    <p className="font-semibold">
+                      {availability.isPersonalOffDate
+                        ? `${currentDoctor?.name || 'Psychologist'} is unavailable on ${format(selectedDate, 'MMM d, yyyy')} (${availability.offDayReason || 'Personal day off'}).`
+                        : `${currentDoctor?.name || 'Psychologist'} is off duty on ${availability.dayOfWeek}s.`}
+                    </p>
                     <p className="text-muted-foreground text-[11px] mt-0.5">
                       Please select another date from the calendar ribbon above to view available time slots.
                     </p>
@@ -511,10 +631,49 @@ export function DoctorSlotBookingDialog({
                 {upcomingAfternoonSlots.length > 0 && (
                   <div className="space-y-1.5 w-full min-w-0">
                     <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">
-                      Afternoon Sessions (12:00 PM Onwards)
+                      Afternoon Sessions (12:00 PM – 4:59 PM)
                     </span>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full min-w-0">
                       {upcomingAfternoonSlots.map((slot) => {
+                        const isSelected = selectedSlot?.time === slot.time;
+                        return (
+                          <button
+                            type="button"
+                            key={slot.time}
+                            disabled={!slot.isAvailable}
+                            onClick={() => setSelectedSlot(slot)}
+                            className={cn(
+                              "h-10 px-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all duration-150 min-w-0",
+                              isSelected
+                                ? "bg-primary text-primary-foreground border-primary shadow-xs ring-2 ring-primary/30"
+                                : slot.isAvailable
+                                ? "bg-card border-border hover:border-primary/50 hover:bg-primary/5 text-foreground"
+                                : "bg-muted/30 border-border/40 text-muted-foreground/50 cursor-not-allowed opacity-60"
+                            )}
+                          >
+                            <span className="truncate">{slot.formattedTime}</span>
+                            {isSelected ? (
+                              <Check className="w-3.5 h-3.5 text-primary-foreground shrink-0 ml-1" />
+                            ) : !slot.isAvailable ? (
+                              <span className="text-[9px] font-normal text-muted-foreground/70 shrink-0 ml-1">
+                                {slot.reason === 'Already booked' ? 'Booked' : 'Passed'}
+                              </span>
+                            ) : null}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Evening Slots */}
+                {upcomingEveningSlots.length > 0 && (
+                  <div className="space-y-1.5 w-full min-w-0">
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">
+                      Evening Sessions (5:00 PM Onwards)
+                    </span>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full min-w-0">
+                      {upcomingEveningSlots.map((slot) => {
                         const isSelected = selectedSlot?.time === slot.time;
                         return (
                           <button
@@ -549,37 +708,67 @@ export function DoctorSlotBookingDialog({
             )}
           </div>
 
-          {/* 4. Consultation Mode Selector */}
+          {/* 4. Consultation Mode Selector (with Mode-Specific Visit Fees) */}
           <div className="space-y-2 w-full min-w-0">
-            <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground">
-              4. Consultation Mode
-            </label>
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-xs font-semibold tracking-wider uppercase text-muted-foreground">
+                4. Consultation Mode
+              </label>
+              <span className="text-xs font-semibold text-primary">
+                Selected Fee: ৳{selectedModeFee.toLocaleString()}
+              </span>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full min-w-0">
-              {[
-                { type: 'Video', label: 'Telehealth Video', icon: Video, desc: 'Encrypted HD Video Session' },
-                { type: 'Chat', label: 'Encrypted Chat', icon: MessageSquare, desc: 'Private Text Consultation' },
-                { type: 'Physical', label: 'Clinic Visit', icon: MapPin, desc: 'In-person meeting' },
-              ].map(({ type, label, icon: Icon, desc }) => {
-                const isSelected = consultationType === type;
+              {(
+                [
+                  { type: 'Video', label: 'Telehealth Video', icon: Video, desc: 'Encrypted HD Video Session' },
+                  { type: 'Chat', label: 'Encrypted Chat', icon: MessageSquare, desc: 'Private Text Consultation' },
+                  { type: 'Physical', label: 'Clinic Visit', icon: MapPin, desc: 'In-person meeting' },
+                ] as const
+              ).map(({ type, label, icon: Icon, desc }) => {
+                const modeOption = activeModes[type];
+                const isEnabled = modeOption?.enabled ?? true;
+                const modeFee = modeOption?.fee ?? selectedModeFee;
+                const isSelected = consultationType === type && isEnabled;
+
                 return (
                   <button
                     type="button"
                     key={type}
-                    onClick={() => setConsultationType(type as any)}
+                    disabled={!isEnabled}
+                    onClick={() => isEnabled && setConsultationType(type)}
                     className={cn(
                       "p-3 rounded-xl border text-left transition-all duration-150 w-full min-w-0",
-                      isSelected
-                        ? "bg-primary/10 border-primary ring-1 ring-primary/40 shadow-2xs"
-                        : "bg-card border-border hover:bg-muted/50"
+                      !isEnabled
+                        ? "bg-muted/25 border-border/50 opacity-50 cursor-not-allowed"
+                        : isSelected
+                        ? "bg-primary/10 border-primary ring-1 ring-primary/40 shadow-2xs cursor-pointer"
+                        : "bg-card border-border hover:bg-muted/50 cursor-pointer"
                     )}
                   >
-                    <div className="flex items-center gap-2 mb-1">
-                      <div className={cn("p-1.5 rounded-lg shrink-0", isSelected ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
-                        <Icon className="w-3.5 h-3.5" />
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <div className={cn("p-1.5 rounded-lg shrink-0", isSelected ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
+                          <Icon className="w-3.5 h-3.5" />
+                        </div>
+                        <span className="font-semibold text-xs text-foreground truncate">{label}</span>
                       </div>
-                      <span className="font-semibold text-xs text-foreground truncate">{label}</span>
+                      <span
+                        className={cn(
+                          "px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 tabular-nums",
+                          !isEnabled
+                            ? "bg-muted text-muted-foreground"
+                            : isSelected
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-primary/10 text-primary"
+                        )}
+                      >
+                        {isEnabled ? `৳${modeFee.toLocaleString()}` : 'Off'}
+                      </span>
                     </div>
-                    <p className="text-[10px] text-muted-foreground truncate">{desc}</p>
+                    <p className="text-[10px] text-muted-foreground truncate">
+                      {isEnabled ? desc : 'Not offered by this psychologist'}
+                    </p>
                   </button>
                 );
               })}
@@ -632,7 +821,7 @@ export function DoctorSlotBookingDialog({
                     {currentDoctor.name}
                   </span>
                   <p className="text-[11px] text-muted-foreground truncate">
-                    {format(selectedDate, 'EEEE, MMM d')} at {selectedSlot.formattedTime} • {consultationType} ({selectedSlot.durationMinutes} mins)
+                    {format(selectedDate, 'EEEE, MMM d')} at {selectedSlot.formattedTime} • {consultationType} ({selectedSlot.durationMinutes} mins) • ৳{selectedModeFee.toLocaleString()}
                   </p>
                 </div>
               </div>
@@ -653,7 +842,11 @@ export function DoctorSlotBookingDialog({
               disabled={!selectedSlot || bookMutation.isPending}
               className="gap-1.5 shadow-xs cursor-pointer"
             >
-              {bookMutation.isPending ? 'Reserving...' : selectedSlot ? 'Confirm Consultation Booking' : 'Select a Slot Above'}
+              {bookMutation.isPending
+                ? 'Reserving...'
+                : selectedSlot
+                ? `Confirm Consultation • ৳${selectedModeFee.toLocaleString()}`
+                : 'Select a Slot Above'}
             </Button>
           </div>
         </form>

@@ -24,6 +24,7 @@ export interface NavItem {
   label: string;
   icon: React.ReactNode;
   children?: SidebarNavFolderChild[];
+  defaultExpanded?: boolean;
 }
 
 export interface RoleSidebarConfig {
@@ -60,6 +61,7 @@ export const getSidebarConfig = (role?: SystemRole | string): RoleSidebarConfig 
           {
             label: 'Self Care',
             icon: <FolderHeart className="w-4 h-4" />,
+            defaultExpanded: true,
             children: [
               { href: '/patient/counseling', label: 'AI Counseling', icon: <Bot className="w-4 h-4" /> },
               { href: '/patient/mood', label: 'Daily Mood Tracking', icon: <Smile className="w-4 h-4" /> },
@@ -69,6 +71,7 @@ export const getSidebarConfig = (role?: SystemRole | string): RoleSidebarConfig 
           {
             label: 'Therapy & Assessments',
             icon: <ClipboardList className="w-4 h-4" />,
+            defaultExpanded: true,
             children: [
               { href: '/patient/therapy', label: 'Therapy & Relaxation', icon: <HeartPulse className="w-4 h-4" /> },
               { href: '/patient/assessments', label: 'Clinical Assessments', icon: <FileText className="w-4 h-4" /> },
@@ -123,6 +126,7 @@ export const getSidebarConfig = (role?: SystemRole | string): RoleSidebarConfig 
           {
             label: 'Self Care',
             icon: <FolderHeart className="w-4 h-4" />,
+            defaultExpanded: true,
             children: [
               { href: '/patient/counseling', label: 'AI Counseling', icon: <Bot className="w-4 h-4" /> },
               { href: '/patient/mood', label: 'Daily Mood Tracking', icon: <Smile className="w-4 h-4" /> },
@@ -132,6 +136,7 @@ export const getSidebarConfig = (role?: SystemRole | string): RoleSidebarConfig 
           {
             label: 'Therapy & Assessments',
             icon: <ClipboardList className="w-4 h-4" />,
+            defaultExpanded: true,
             children: [
               { href: '/patient/therapy', label: 'Therapy & Relaxation', icon: <HeartPulse className="w-4 h-4" /> },
               { href: '/patient/assessments', label: 'Clinical Assessments', icon: <FileText className="w-4 h-4" /> },
@@ -215,6 +220,7 @@ export function Sidebar({ role }: { role?: SystemRole | string }) {
                   icon={item.icon}
                   children={item.children}
                   isCollapsed={isCollapsed}
+                  defaultExpanded={item.defaultExpanded}
                 />
               );
             }

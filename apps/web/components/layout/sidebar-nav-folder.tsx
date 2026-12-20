@@ -18,6 +18,7 @@ export interface SidebarNavFolderProps {
   icon: React.ReactNode;
   children: SidebarNavFolderChild[];
   isCollapsed?: boolean;
+  defaultExpanded?: boolean;
 }
 
 export function SidebarNavFolder({
@@ -25,6 +26,7 @@ export function SidebarNavFolder({
   icon,
   children,
   isCollapsed,
+  defaultExpanded = false,
 }: SidebarNavFolderProps) {
   const pathname = usePathname();
   const { setOpen } = useSidebarStore();
@@ -34,7 +36,7 @@ export function SidebarNavFolder({
     (c) => pathname === c.href || pathname.startsWith(`${c.href}/`)
   );
 
-  const [isExpanded, setIsExpanded] = useState<boolean>(() => isAnyChildActive);
+  const [isExpanded, setIsExpanded] = useState<boolean>(() => defaultExpanded || isAnyChildActive);
 
   // Auto-expand whenever navigating into a child page
   useEffect(() => {

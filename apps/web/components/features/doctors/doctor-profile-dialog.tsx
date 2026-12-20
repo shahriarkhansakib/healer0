@@ -106,8 +106,17 @@ export function DoctorProfileDialog({
         <DialogHeader className="border-b pb-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center font-bold text-lg shrink-0 shadow-inner">
-                {initials}
+              <div className="w-14 h-14 rounded-2xl overflow-hidden bg-primary/10 text-primary border border-primary/20 flex items-center justify-center font-bold text-lg shrink-0 shadow-inner">
+                {doctor.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={doctor.image}
+                    alt={doctor.name}
+                    className="w-full h-full object-cover object-[50%_20%]"
+                  />
+                ) : (
+                  <span>{initials}</span>
+                )}
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
