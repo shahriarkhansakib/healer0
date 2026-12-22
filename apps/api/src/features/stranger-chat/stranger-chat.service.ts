@@ -243,14 +243,23 @@ async function ensureStrangerChatTables(): Promise<void> {
   await ensureTablesPromise;
 }
 
+let lastCleanupAt = 0;
+const CLEANUP_THROTTLE_MS = 15_000;
+
 export const StrangerChatService = {
   /**
    * Removes stale queue waiters and closes abandoned active sessions
    * whose participants stopped polling past HEARTBEAT_STALE_MS.
+   * Throttled by default so frequent polls avoid redundant DB round-trips.
    */
-  async cleanupStaleState(): Promise<void> {
+  async cleanupStaleState(force = false): Promise<void> {
     await ensureStrangerChatTables();
-    const cutoff = new Date(Date.now() - HEARTBEAT_STALE_MS);
+    const nowMs = Date.now();
+    if (!force && nowMs - lastCleanupAt < CLEANUP_THROTTLE_MS) {
+      return;
+    }
+    lastCleanupAt = nowMs;
+    const cutoff = new Date(nowMs - HEARTBEAT_STALE_MS);
 
     await db.delete(strangerChatQueue).where(lt(strangerChatQueue.lastHeartbeatAt, cutoff));
 
@@ -384,7 +393,7 @@ export const StrangerChatService = {
   },
 
   async joinQueue(userId: string, rawTopic?: string | null): Promise<StrangerStateResponse> {
-    await this.cleanupStaleState();
+    await this.cleanupStaleState(true);
 
     const topic = rawTopic?.trim() ? rawTopic.trim() : null;
 
@@ -448,16 +457,17 @@ export const StrangerChatService = {
       const updateFields: Partial<typeof strangerChatSessions.$inferInsert> =
         mySlot === 'A' ? { userALastSeenAt: now } : { userBLastSeenAt: now };
 
-      await db
-        .update(strangerChatSessions)
-        .set(updateFields)
-        .where(eq(strangerChatSessions.id, activeSession.id));
-
-      const rows = await db.query.strangerChatMessages.findMany({
-        where: eq(strangerChatMessages.sessionId, activeSession.id),
-        orderBy: [asc(strangerChatMessages.createdAt)],
-        limit: 200,
-      });
+      const [, rows] = await Promise.all([
+        db
+          .update(strangerChatSessions)
+          .set(updateFields)
+          .where(eq(strangerChatSessions.id, activeSession.id)),
+        db.query.strangerChatMessages.findMany({
+          where: eq(strangerChatMessages.sessionId, activeSession.id),
+          orderBy: [asc(strangerChatMessages.createdAt)],
+          limit: 200,
+        }),
+      ]);
 
       const messages: SanitizedStrangerMessage[] = rows.map((m) => ({
         id: m.id,

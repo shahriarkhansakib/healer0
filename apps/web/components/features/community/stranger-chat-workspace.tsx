@@ -151,9 +151,11 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
     },
     refetchInterval: (query) => {
       const current = query.state.data?.state;
-      if (current === "waiting" || current === "active") return 1500;
+      if (current === "active") return 1000;
+      if (current === "waiting") return 1500;
       return false;
     },
+    refetchIntervalInBackground: false,
   });
 
   // Track active session id so we can detect when the partner disconnects
@@ -232,15 +234,57 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
         method: "POST",
         body: JSON.stringify({ messageText }),
       }),
-    onSuccess: (res) => {
+    onMutate: async (messageText: string) => {
+      const trimmed = messageText.trim();
       setInputText("");
       setPiiWarning(null);
+
+      const queryKey = ["stranger-chat", "state", lastSessionId] as const;
+      await queryClient.cancelQueries({ queryKey });
+
+      const previousState = queryClient.getQueryData<StrangerStateResponse>(queryKey);
+      const tempId = `temp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+      if (previousState?.state === "active") {
+        const optimisticMessage: SanitizedStrangerMessage = {
+          id: tempId,
+          sender: "me",
+          messageText: trimmed,
+          aiModerationStatus: "Approved",
+          createdAt: new Date().toISOString(),
+        };
+        queryClient.setQueryData<StrangerStateResponse>(queryKey, {
+          ...previousState,
+          messages: [...(previousState.messages ?? []), optimisticMessage],
+        });
+      }
+
+      return { previousState, tempId, originalText: messageText, queryKey };
+    },
+    onSuccess: (res, _vars, context) => {
+      if (context) {
+        queryClient.setQueryData<StrangerStateResponse>(context.queryKey, (current) => {
+          if (!current || current.state !== "active") return current;
+          const existing = current.messages ?? [];
+          const withoutTemp = existing.filter((m) => m.id !== context.tempId);
+          const alreadyExists = withoutTemp.some((m) => m.id === res.message.id);
+          return {
+            ...current,
+            messages: alreadyExists ? withoutTemp : [...withoutTemp, res.message],
+          };
+        });
+      }
       if (res.crisisGuidance) {
         setCrisisAlert(res.crisisGuidance);
       }
-      invalidateState();
     },
-    onError: (err: Error) => {
+    onError: (err: Error, _vars, context) => {
+      if (context?.previousState) {
+        queryClient.setQueryData(context.queryKey, context.previousState);
+      }
+      if (context?.originalText) {
+        setInputText(context.originalText);
+      }
       setPiiWarning(err.message);
       toast.error(err.message);
     },
