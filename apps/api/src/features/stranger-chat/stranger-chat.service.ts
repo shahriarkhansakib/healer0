@@ -15,6 +15,7 @@ import {
   asc,
   desc,
   notInArray,
+  sql,
   type StrangerChatSession,
   type StrangerTranscriptEntry,
 } from '@healer/db';
@@ -140,12 +141,115 @@ async function wipeSessionMessagesAndRoom(session: StrangerChatSession): Promise
   }
 }
 
+let ensureTablesPromise: Promise<void> | null = null;
+
+/**
+ * Ensures the 5 stranger_chat_* tables exist in environments where
+ * drizzle-kit push has not been run manually (e.g. Vercel + Neon cold start).
+ * Cached in-memory so it runs at most once per serverless instance.
+ */
+async function ensureStrangerChatTables(): Promise<void> {
+  if (!ensureTablesPromise) {
+    ensureTablesPromise = (async () => {
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "stranger_chat_queue" (
+          "id" text PRIMARY KEY NOT NULL,
+          "user_id" text NOT NULL UNIQUE REFERENCES "users"("id") ON DELETE CASCADE,
+          "topic" text,
+          "status" text DEFAULT 'waiting' NOT NULL,
+          "last_heartbeat_at" timestamp DEFAULT now() NOT NULL,
+          "created_at" timestamp DEFAULT now() NOT NULL,
+          "updated_at" timestamp DEFAULT now() NOT NULL
+        )
+      `);
+
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "stranger_chat_sessions" (
+          "id" text PRIMARY KEY NOT NULL,
+          "user_a_id" text NOT NULL REFERENCES "users"("id") ON DELETE CASCADE,
+          "user_b_id" text NOT NULL REFERENCES "users"("id") ON DELETE CASCADE,
+          "alias_a" text NOT NULL,
+          "alias_b" text NOT NULL,
+          "avatar_color_a" text DEFAULT 'sky' NOT NULL,
+          "avatar_color_b" text DEFAULT 'emerald' NOT NULL,
+          "topic" text,
+          "status" text DEFAULT 'active' NOT NULL,
+          "ended_by" text,
+          "ended_at" timestamp,
+          "user_a_last_seen_at" timestamp DEFAULT now() NOT NULL,
+          "user_b_last_seen_at" timestamp DEFAULT now() NOT NULL,
+          "user_a_typing_at" timestamp,
+          "user_b_typing_at" timestamp,
+          "message_count_a" integer DEFAULT 0 NOT NULL,
+          "message_count_b" integer DEFAULT 0 NOT NULL,
+          "credential_prompt_triggered_at" timestamp,
+          "user_a_credential_consent" text DEFAULT 'pending' NOT NULL,
+          "user_b_credential_consent" text DEFAULT 'pending' NOT NULL,
+          "pii_unlocked" boolean DEFAULT false NOT NULL,
+          "audio_call_status" text DEFAULT 'idle' NOT NULL,
+          "audio_call_requested_by" text,
+          "audio_room_name" text,
+          "audio_call_started_at" timestamp,
+          "created_at" timestamp DEFAULT now() NOT NULL,
+          "updated_at" timestamp DEFAULT now() NOT NULL
+        )
+      `);
+
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "stranger_chat_messages" (
+          "id" text PRIMARY KEY NOT NULL,
+          "session_id" text NOT NULL REFERENCES "stranger_chat_sessions"("id") ON DELETE CASCADE,
+          "sender_slot" text NOT NULL,
+          "message_text" text NOT NULL,
+          "ai_moderation_status" text DEFAULT 'Approved' NOT NULL,
+          "created_at" timestamp DEFAULT now() NOT NULL
+        )
+      `);
+
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "stranger_chat_blocks" (
+          "id" text PRIMARY KEY NOT NULL,
+          "blocker_user_id" text NOT NULL REFERENCES "users"("id") ON DELETE CASCADE,
+          "blocked_user_id" text NOT NULL REFERENCES "users"("id") ON DELETE CASCADE,
+          "created_at" timestamp DEFAULT now() NOT NULL
+        )
+      `);
+
+      await db.execute(sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS "stranger_chat_blocks_pair_idx"
+        ON "stranger_chat_blocks" ("blocker_user_id", "blocked_user_id")
+      `);
+
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "stranger_chat_reports" (
+          "id" text PRIMARY KEY NOT NULL,
+          "session_id" text,
+          "reporter_user_id" text NOT NULL REFERENCES "users"("id") ON DELETE CASCADE,
+          "reported_user_id" text NOT NULL REFERENCES "users"("id") ON DELETE CASCADE,
+          "reason" text NOT NULL,
+          "details" text,
+          "transcript_snapshot" jsonb NOT NULL,
+          "status" text DEFAULT 'open' NOT NULL,
+          "created_at" timestamp DEFAULT now() NOT NULL,
+          "updated_at" timestamp DEFAULT now() NOT NULL
+        )
+      `);
+    })().catch((err) => {
+      ensureTablesPromise = null;
+      throw err;
+    });
+  }
+
+  await ensureTablesPromise;
+}
+
 export const StrangerChatService = {
   /**
    * Removes stale queue waiters and closes abandoned active sessions
    * whose participants stopped polling past HEARTBEAT_STALE_MS.
    */
   async cleanupStaleState(): Promise<void> {
+    await ensureStrangerChatTables();
     const cutoff = new Date(Date.now() - HEARTBEAT_STALE_MS);
 
     await db.delete(strangerChatQueue).where(lt(strangerChatQueue.lastHeartbeatAt, cutoff));
@@ -314,6 +418,7 @@ export const StrangerChatService = {
   },
 
   async leaveQueue(userId: string): Promise<void> {
+    await ensureStrangerChatTables();
     await db.delete(strangerChatQueue).where(eq(strangerChatQueue.userId, userId));
   },
 
@@ -436,6 +541,7 @@ export const StrangerChatService = {
   },
 
   async sendMessage(userId: string, messageText: string) {
+    await ensureStrangerChatTables();
     const session = await db.query.strangerChatSessions.findFirst({
       where: and(
         eq(strangerChatSessions.status, 'active'),
@@ -502,6 +608,7 @@ export const StrangerChatService = {
   },
 
   async setTyping(userId: string): Promise<void> {
+    await ensureStrangerChatTables();
     const session = await db.query.strangerChatSessions.findFirst({
       where: and(
         eq(strangerChatSessions.status, 'active'),
@@ -524,6 +631,7 @@ export const StrangerChatService = {
   },
 
   async requestCredentialShare(userId: string) {
+    await ensureStrangerChatTables();
     const session = await db.query.strangerChatSessions.findFirst({
       where: and(
         eq(strangerChatSessions.status, 'active'),
@@ -567,6 +675,7 @@ export const StrangerChatService = {
   },
 
   async respondCredentialConsent(userId: string, decision: 'accepted' | 'declined') {
+    await ensureStrangerChatTables();
     const session = await db.query.strangerChatSessions.findFirst({
       where: and(
         eq(strangerChatSessions.status, 'active'),
@@ -636,6 +745,7 @@ export const StrangerChatService = {
   },
 
   async requestAudioCall(userId: string) {
+    await ensureStrangerChatTables();
     if (!isLiveKitConfigured()) {
       return { error: 'Audio calling is not configured on this server.' };
     }
@@ -670,6 +780,7 @@ export const StrangerChatService = {
   },
 
   async respondAudioCall(userId: string, decision: 'accepted' | 'declined') {
+    await ensureStrangerChatTables();
     const session = await db.query.strangerChatSessions.findFirst({
       where: and(
         eq(strangerChatSessions.status, 'active'),
@@ -730,6 +841,7 @@ export const StrangerChatService = {
   },
 
   async getAudioToken(userId: string) {
+    await ensureStrangerChatTables();
     const session = await db.query.strangerChatSessions.findFirst({
       where: and(
         eq(strangerChatSessions.status, 'active'),
@@ -754,6 +866,7 @@ export const StrangerChatService = {
   },
 
   async endAudioCall(userId: string) {
+    await ensureStrangerChatTables();
     const session = await db.query.strangerChatSessions.findFirst({
       where: and(
         eq(strangerChatSessions.status, 'active'),
@@ -796,6 +909,7 @@ export const StrangerChatService = {
   },
 
   async endSession(userId: string, _reason: 'self_ended' = 'self_ended'): Promise<{ topic: string | null }> {
+    await ensureStrangerChatTables();
     const activeSessions = await db.query.strangerChatSessions.findMany({
       where: and(
         eq(strangerChatSessions.status, 'active'),
@@ -837,6 +951,7 @@ export const StrangerChatService = {
     userId: string,
     payload: { reason: string; details?: string; blockUser?: boolean; sessionId?: string },
   ) {
+    await ensureStrangerChatTables();
     // Prefer active session; fall back to recently ended session if partner just disconnected
     let targetSession = await db.query.strangerChatSessions.findFirst({
       where: and(
