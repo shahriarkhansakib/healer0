@@ -775,7 +775,7 @@ export default function CommunityPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 flex-shrink-0 flex-wrap">
+            <div className="w-full md:w-auto grid grid-cols-1 sm:grid-cols-2 md:flex md:items-center md:flex-wrap gap-2.5 sm:gap-3 flex-shrink-0">
               <Button
                 variant="outline"
                 size="lg"

@@ -152,10 +152,10 @@ export function StrangerAudioCallBar({
   };
 
   return (
-    <div className="h-12 px-4 border-b bg-emerald-500/10 border-emerald-500/20 flex items-center justify-between gap-3 shrink-0">
+    <div className="min-h-12 px-3 sm:px-4 py-2 border-b bg-emerald-500/10 border-emerald-500/20 flex flex-wrap items-center justify-between gap-2 shrink-0">
       <div ref={audioContainerRef} className="hidden" aria-hidden="true" />
 
-      <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex items-center gap-2 min-w-0 flex-1">
         {status === "connecting" ? (
           <Loader2 className="w-4 h-4 text-emerald-600 animate-spin shrink-0" />
         ) : (
@@ -169,32 +169,33 @@ export function StrangerAudioCallBar({
             }`}
           />
         )}
-        <div className="flex items-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-200 truncate">
+        <div className="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-200 min-w-0">
           <Volume2 className="w-3.5 h-3.5 shrink-0" />
           <span className="truncate">
             {status === "connecting"
-              ? `Connecting voice with ${partnerAlias}...`
+              ? `Connecting with ${partnerAlias}...`
               : status === "connected"
-              ? `Voice Call · ${partnerAlias}`
+              ? `Voice · ${partnerAlias}`
               : "Audio connection lost"}
           </span>
-          <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-emerald-500/15">
+          <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-emerald-500/15 shrink-0">
             {formatDuration(elapsedSeconds)}
           </span>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <Button
           type="button"
           size="sm"
           variant={isMuted ? "destructive" : "outline"}
           onClick={toggleMute}
           disabled={status !== "connected"}
+          aria-label={isMuted ? "Unmute microphone" : "Mute microphone"}
           className="h-8 px-2.5 text-xs rounded-lg gap-1.5"
         >
           {isMuted ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
-          <span>{isMuted ? "Unmute" : "Mute"}</span>
+          <span className="hidden sm:inline">{isMuted ? "Unmute" : "Mute"}</span>
         </Button>
 
         <Button
@@ -203,10 +204,11 @@ export function StrangerAudioCallBar({
           variant="destructive"
           onClick={onEndCall}
           disabled={isEnding}
+          aria-label="End audio call"
           className="h-8 px-2.5 text-xs rounded-lg gap-1.5"
         >
           <PhoneOff className="w-3.5 h-3.5" />
-          <span>End Call</span>
+          <span className="hidden sm:inline">End Call</span>
         </Button>
       </div>
     </div>

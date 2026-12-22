@@ -410,22 +410,22 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 animate-in fade-in-50 duration-200">
+    <div className="w-full max-w-5xl mx-auto space-y-4 sm:space-y-6 animate-in fade-in-50 duration-200">
       {/* Top Bar */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Button
           type="button"
           variant="ghost"
           size="sm"
           onClick={onBackToGroups}
-          className="gap-2 text-xs font-semibold rounded-xl"
+          className="gap-1.5 sm:gap-2 text-xs font-semibold rounded-xl px-2.5 sm:px-3"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Support Groups</span>
         </Button>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
-          <ShieldCheck className="w-3.5 h-3.5" />
+        <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
           <span>1-on-1 Zero-History Anonymous Mode</span>
         </div>
       </div>
@@ -434,13 +434,13 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       {/* STATE 1: LOBBY                                                      */}
       {/* =================================================================== */}
       {currentState === "idle" && (
-        <Card className="p-6 md:p-8 rounded-3xl border shadow-xs space-y-7 bg-card">
+        <Card className="p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border shadow-xs space-y-5 sm:space-y-7 bg-card">
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
               <Shuffle className="w-3.5 h-3.5" />
               <span>Two Strangers · Peer Support</span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight">
               Talk 1-on-1 with a Stranger, Fully Anonymous
             </h1>
             <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
@@ -451,7 +451,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
           </div>
 
           {/* Safety highlights */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <div className="p-4 rounded-2xl bg-muted/40 border space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-bold">
                 <Lock className="w-4 h-4 text-primary" />
@@ -486,7 +486,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
 
           {/* Matching mode: Pure random vs optional topic */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Matching Preference
               </label>
@@ -499,7 +499,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
               <button
                 type="button"
                 onClick={() => setSelectedTopic(null)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all flex items-center gap-1.5 ${
                   selectedTopic === null
                     ? "bg-primary text-primary-foreground border-primary shadow-xs"
                     : "bg-muted/40 text-muted-foreground hover:bg-muted border-border"
@@ -514,7 +514,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
                   key={topic}
                   type="button"
                   onClick={() => setSelectedTopic(topic)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                  className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold border transition-all ${
                     selectedTopic === topic
                       ? "bg-primary text-primary-foreground border-primary shadow-xs"
                       : "bg-muted/40 text-muted-foreground hover:bg-muted border-border"
@@ -526,13 +526,13 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
             </div>
           </div>
 
-          <div className="pt-2 flex items-center gap-3">
+          <div className="pt-1 sm:pt-2 flex items-center gap-3">
             <Button
               type="button"
               size="lg"
               disabled={joinQueueMutation.isPending}
               onClick={() => joinQueueMutation.mutate(selectedTopic)}
-              className="h-12 px-6 rounded-xl font-bold text-sm gap-2 shadow-md"
+              className="w-full sm:w-auto h-11 sm:h-12 px-5 sm:px-6 rounded-xl font-bold text-sm gap-2 shadow-md"
             >
               {joinQueueMutation.isPending ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -549,7 +549,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       {/* STATE 2: WAITING IN QUEUE                                           */}
       {/* =================================================================== */}
       {currentState === "waiting" && (
-        <Card className="p-10 rounded-3xl border shadow-xs flex flex-col items-center justify-center text-center space-y-5 bg-card">
+        <Card className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl border shadow-xs flex flex-col items-center justify-center text-center space-y-5 bg-card">
           <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
             <Loader2 className="w-8 h-8 text-primary animate-spin" />
           </div>
@@ -580,12 +580,12 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       {/* STATE 3: ENDED                                                      */}
       {/* =================================================================== */}
       {currentState === "ended" && (
-        <Card className="p-10 rounded-3xl border shadow-xs flex flex-col items-center justify-center text-center space-y-5 bg-card">
+        <Card className="p-6 sm:p-10 rounded-2xl sm:rounded-3xl border shadow-xs flex flex-col items-center justify-center text-center space-y-5 bg-card">
           <div className="w-14 h-14 rounded-full bg-muted flex items-center justify-center">
             <UserX className="w-7 h-7 text-muted-foreground" />
           </div>
           <div className="space-y-1.5 max-w-md">
-            <h2 className="text-xl font-bold">
+            <h2 className="text-lg sm:text-xl font-bold">
               {strangerState?.endedReason === "timeout"
                 ? "Session Timed Out"
                 : strangerState?.endedReason === "partner_left"
@@ -596,12 +596,12 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
               All messages from this conversation have been permanently deleted.
             </p>
           </div>
-          <div className="flex items-center gap-3 flex-wrap justify-center">
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 justify-center">
             <Button
               type="button"
               onClick={() => joinQueueMutation.mutate(selectedTopic)}
               disabled={joinQueueMutation.isPending}
-              className="rounded-xl gap-2 font-semibold"
+              className="w-full sm:w-auto rounded-xl gap-2 font-semibold"
             >
               <RefreshCw className="w-4 h-4" />
               <span>Find New Stranger</span>
@@ -610,7 +610,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
               type="button"
               variant="outline"
               onClick={() => setIsReportOpen(true)}
-              className="rounded-xl gap-2 text-xs font-semibold text-rose-600 hover:text-rose-700"
+              className="w-full sm:w-auto rounded-xl gap-2 text-xs font-semibold text-rose-600 hover:text-rose-700"
             >
               <Flag className="w-3.5 h-3.5" />
               <span>Report Last Stranger</span>
@@ -619,7 +619,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
               type="button"
               variant="ghost"
               onClick={() => setLastSessionId(null)}
-              className="rounded-xl text-xs"
+              className="w-full sm:w-auto rounded-xl text-xs"
             >
               Back to Lobby
             </Button>
@@ -631,25 +631,25 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       {/* STATE 4: ACTIVE 1-ON-1 CHAT                                         */}
       {/* =================================================================== */}
       {currentState === "active" && session && (
-        <Card className="rounded-3xl border shadow-sm overflow-hidden flex flex-col h-[calc(100dvh-13rem)] min-h-[520px] bg-card">
+        <Card className="rounded-2xl sm:rounded-3xl border shadow-sm overflow-hidden flex flex-col h-[calc(100dvh-10.5rem)] sm:h-[calc(100dvh-12rem)] min-h-[420px] bg-card">
           {/* Chat Header */}
-          <div className="px-4 py-3 border-b bg-muted/25 flex flex-wrap items-center justify-between gap-3 shrink-0">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="px-3 py-2.5 sm:px-4 sm:py-3 border-b bg-muted/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <div
-                className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${
+                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 ${
                   COLOR_BADGES[session.partnerAvatarColor] ?? COLOR_BADGES.sky
                 }`}
               >
                 {session.partnerAlias.slice(0, 2).toUpperCase()}
               </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-bold text-sm truncate">{session.partnerAlias}</span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                  <span className="font-bold text-xs sm:text-sm truncate">{session.partnerAlias}</span>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground font-medium">
-                    You are {session.myAlias}
+                    You: {session.myAlias}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 flex-wrap">
                   <span className="text-[11px] text-muted-foreground">
                     {session.topic ? `Topic: ${session.topic}` : "Pure Random Match"}
                   </span>
@@ -663,7 +663,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
                     {session.piiUnlocked ? (
                       <>
                         <Unlock className="w-3 h-3" />
-                        <span>Credentials Sharing Unlocked</span>
+                        <span>Credentials Unlocked</span>
                       </>
                     ) : (
                       <>
@@ -677,7 +677,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
             </div>
 
             {/* Action Controls */}
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 flex-wrap">
               {!session.credentialShare.unlocked && (
                 <Button
                   type="button"
@@ -694,10 +694,13 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
                       ? "Waiting for stranger to agree..."
                       : "Ask stranger to unlock sharing contact info"
                   }
-                  className="h-8 px-3 rounded-xl text-xs font-semibold gap-1.5"
+                  className="h-8 px-2.5 sm:px-3 rounded-xl text-xs font-semibold gap-1.5"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
-                  <span>
+                  <span className="sm:hidden">
+                    {session.credentialShare.requestedByMe ? "Sent..." : "Info"}
+                  </span>
+                  <span className="hidden sm:inline">
                     {session.credentialShare.requestedByMe ? "Info Requested..." : "Share Info"}
                   </span>
                 </Button>
@@ -720,10 +723,15 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
                       ? "Waiting for stranger to accept..."
                       : "Ask stranger for an anonymous 1-on-1 audio call"
                   }
-                  className="h-8 px-3 rounded-xl text-xs font-semibold gap-1.5"
+                  className="h-8 px-2.5 sm:px-3 rounded-xl text-xs font-semibold gap-1.5"
                 >
                   <Phone className="w-3.5 h-3.5" />
-                  <span>{session.audioCall.requestedByMe ? "Calling..." : "Audio Call"}</span>
+                  <span className="sm:hidden">
+                    {session.audioCall.requestedByMe ? "Calling..." : "Call"}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {session.audioCall.requestedByMe ? "Calling..." : "Audio Call"}
+                  </span>
                 </Button>
               )}
 
@@ -733,10 +741,11 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
                 variant="outline"
                 disabled={nextStrangerMutation.isPending}
                 onClick={() => nextStrangerMutation.mutate()}
-                className="h-8 px-3 rounded-xl text-xs font-semibold gap-1.5"
+                className="h-8 px-2.5 sm:px-3 rounded-xl text-xs font-semibold gap-1.5"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>Next Stranger</span>
+                <span className="sm:hidden">Next</span>
+                <span className="hidden sm:inline">Next Stranger</span>
               </Button>
 
               <Button
@@ -746,6 +755,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
                 onClick={() => setIsReportOpen(true)}
                 className="h-8 px-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:text-rose-700"
                 title="Report & Block Stranger"
+                aria-label="Report and block stranger"
               >
                 <Flag className="w-3.5 h-3.5" />
               </Button>
@@ -756,9 +766,10 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
                 variant="destructive"
                 disabled={endSessionMutation.isPending}
                 onClick={() => endSessionMutation.mutate()}
-                className="h-8 px-3 rounded-xl text-xs font-semibold"
+                className="h-8 px-2.5 sm:px-3 rounded-xl text-xs font-semibold"
               >
-                End Chat
+                <span className="sm:hidden">End</span>
+                <span className="hidden sm:inline">End Chat</span>
               </Button>
             </div>
           </div>
@@ -811,7 +822,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
                   className={`flex flex-col ${isMe ? "items-end" : "items-start"}`}
                 >
                   <div
-                    className={`max-w-[78%] rounded-2xl px-4 py-2.5 text-xs md:text-sm leading-relaxed shadow-xs ${
+                    className={`max-w-[88%] sm:max-w-[78%] break-words rounded-2xl px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm leading-relaxed shadow-xs ${
                       isMe
                         ? "bg-primary text-primary-foreground rounded-br-sm"
                         : "bg-card border text-foreground rounded-bl-sm"
@@ -856,7 +867,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
           {/* Composer */}
           <form
             onSubmit={handleSend}
-            className="p-3 border-t bg-card flex items-center gap-2 shrink-0"
+            className="p-2.5 sm:p-3 border-t bg-card flex items-center gap-2 shrink-0"
           >
             <Input
               value={inputText}
@@ -866,7 +877,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
                   ? "Type a message (credential sharing unlocked)..."
                   : "Type anonymously (phone numbers, emails & links are blocked)..."
               }
-              className="h-10 rounded-xl text-xs md:text-sm"
+              className="h-10 rounded-xl text-base sm:text-sm"
               maxLength={2000}
             />
             <Button
@@ -889,7 +900,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       {/* DIALOG 1: MUTUAL CREDENTIAL SHARING CONSENT POPUP                   */}
       {/* =================================================================== */}
       <Dialog open={showConsentModal}>
-        <DialogContent className="sm:max-w-md rounded-2xl">
+        <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-md rounded-2xl">
           <DialogHeader>
             <div className="w-11 h-11 rounded-full bg-amber-500/15 text-amber-600 flex items-center justify-center mb-2">
               <KeyRound className="w-5 h-5" />
@@ -905,7 +916,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex items-center justify-end gap-2 pt-3">
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-3">
             <Button
               type="button"
               variant="outline"
@@ -932,7 +943,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       {/* DIALOG 2: INCOMING AUDIO CALL ACCEPT / DECLINE                      */}
       {/* =================================================================== */}
       <Dialog open={showIncomingAudioModal}>
-        <DialogContent className="sm:max-w-md rounded-2xl">
+        <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-md rounded-2xl">
           <DialogHeader>
             <div className="w-11 h-11 rounded-full bg-emerald-500/15 text-emerald-600 flex items-center justify-center mb-2">
               <Phone className="w-5 h-5 animate-pulse" />
@@ -945,7 +956,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex items-center justify-end gap-2 pt-3">
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-3">
             <Button
               type="button"
               variant="outline"
@@ -972,7 +983,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       {/* DIALOG 3: REPORT & BLOCK STRANGER                                   */}
       {/* =================================================================== */}
       <Dialog open={isReportOpen} onOpenChange={setIsReportOpen}>
-        <DialogContent className="sm:max-w-md rounded-2xl">
+        <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-md rounded-2xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-rose-600">
               <Flag className="w-4 h-4" />
@@ -1022,7 +1033,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
             </label>
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-3">
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-3">
             <Button
               type="button"
               variant="ghost"
