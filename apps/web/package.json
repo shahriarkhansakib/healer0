@@ -25,6 +25,7 @@
     "drizzle-orm": "0.33.0",
     "framer-motion": "^11.18.2",
     "hono": "^4.5.0",
+    "livekit-client": "^2.26.3",
     "lucide-react": "^0.400.0",
     "next": "^15.1.7",
     "next-themes": "^0.3.0",

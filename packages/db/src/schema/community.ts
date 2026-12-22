@@ -1,4 +1,12 @@
-import { pgTable, text, timestamp, boolean } from 'drizzle-orm/pg-core';
+import {
+  pgTable,
+  text,
+  timestamp,
+  boolean,
+  integer,
+  jsonb,
+  uniqueIndex,
+} from 'drizzle-orm/pg-core';
 import { users } from './auth';
 
 export const communityGroups = pgTable('community_groups', {
@@ -52,3 +60,99 @@ export type CommunityGroupMember = typeof communityGroupMembers.$inferSelect;
 export type NewCommunityGroupMember = typeof communityGroupMembers.$inferInsert;
 export type CommunityMessage = typeof communityMessages.$inferSelect;
 export type NewCommunityMessage = typeof communityMessages.$inferInsert;
+
+// ---------------------------------------------------------------------------
+// 1-on-1 Anonymous Stranger Chat (twostrangers.bd inspired)
+// ---------------------------------------------------------------------------
+
+export const strangerChatQueue = pgTable('stranger_chat_queue', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  userId: text('user_id').notNull().unique().references(() => users.id, { onDelete: 'cascade' }),
+  topic: text('topic'), // null = pure random matching
+  status: text('status').default('waiting').notNull(), // 'waiting' | 'matched'
+  lastHeartbeatAt: timestamp('last_heartbeat_at', { mode: 'date' }).defaultNow().notNull(),
+  createdAt: timestamp('created_at', { mode: 'date' }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { mode: 'date' }).defaultNow().notNull().$onUpdate(() => new Date()),
+});
+
+export const strangerChatSessions = pgTable('stranger_chat_sessions', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  userAId: text('user_a_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  userBId: text('user_b_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  aliasA: text('alias_a').notNull(),
+  aliasB: text('alias_b').notNull(),
+  avatarColorA: text('avatar_color_a').default('sky').notNull(),
+  avatarColorB: text('avatar_color_b').default('emerald').notNull(),
+  topic: text('topic'),
+  status: text('status').default('active').notNull(), // 'active' | 'ended'
+  endedBy: text('ended_by'), // 'A' | 'B' | 'timeout' | null
+  endedAt: timestamp('ended_at', { mode: 'date' }),
+  userALastSeenAt: timestamp('user_a_last_seen_at', { mode: 'date' }).defaultNow().notNull(),
+  userBLastSeenAt: timestamp('user_b_last_seen_at', { mode: 'date' }).defaultNow().notNull(),
+  userATypingAt: timestamp('user_a_typing_at', { mode: 'date' }),
+  userBTypingAt: timestamp('user_b_typing_at', { mode: 'date' }),
+  messageCountA: integer('message_count_a').default(0).notNull(),
+  messageCountB: integer('message_count_b').default(0).notNull(),
+  credentialPromptTriggeredAt: timestamp('credential_prompt_triggered_at', { mode: 'date' }),
+  userACredentialConsent: text('user_a_credential_consent').default('pending').notNull(), // 'pending' | 'accepted' | 'declined'
+  userBCredentialConsent: text('user_b_credential_consent').default('pending').notNull(), // 'pending' | 'accepted' | 'declined'
+  piiUnlocked: boolean('pii_unlocked').default(false).notNull(),
+  audioCallStatus: text('audio_call_status').default('idle').notNull(), // 'idle' | 'requested' | 'active'
+  audioCallRequestedBy: text('audio_call_requested_by'), // 'A' | 'B' | null
+  audioRoomName: text('audio_room_name'),
+  audioCallStartedAt: timestamp('audio_call_started_at', { mode: 'date' }),
+  createdAt: timestamp('created_at', { mode: 'date' }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { mode: 'date' }).defaultNow().notNull().$onUpdate(() => new Date()),
+});
+
+export const strangerChatMessages = pgTable('stranger_chat_messages', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  sessionId: text('session_id').notNull().references(() => strangerChatSessions.id, { onDelete: 'cascade' }),
+  senderSlot: text('sender_slot').notNull(), // 'A' | 'B' | 'system'
+  messageText: text('message_text').notNull(),
+  aiModerationStatus: text('ai_moderation_status').default('Approved').notNull(), // 'Approved' | 'Review'
+  createdAt: timestamp('created_at', { mode: 'date' }).defaultNow().notNull(),
+});
+
+export const strangerChatBlocks = pgTable(
+  'stranger_chat_blocks',
+  {
+    id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+    blockerUserId: text('blocker_user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    blockedUserId: text('blocked_user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    createdAt: timestamp('created_at', { mode: 'date' }).defaultNow().notNull(),
+  },
+  (table) => ({
+    pairIdx: uniqueIndex('stranger_chat_blocks_pair_idx').on(table.blockerUserId, table.blockedUserId),
+  }),
+);
+
+export type StrangerTranscriptEntry = {
+  senderSlot: string;
+  messageText: string;
+  createdAt: string;
+};
+
+export const strangerChatReports = pgTable('stranger_chat_reports', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  sessionId: text('session_id'),
+  reporterUserId: text('reporter_user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  reportedUserId: text('reported_user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  reason: text('reason').notNull(),
+  details: text('details'),
+  transcriptSnapshot: jsonb('transcript_snapshot').$type<StrangerTranscriptEntry[]>().notNull(),
+  status: text('status').default('open').notNull(), // 'open' | 'reviewed' | 'resolved'
+  createdAt: timestamp('created_at', { mode: 'date' }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { mode: 'date' }).defaultNow().notNull().$onUpdate(() => new Date()),
+});
+
+export type StrangerChatQueue = typeof strangerChatQueue.$inferSelect;
+export type NewStrangerChatQueue = typeof strangerChatQueue.$inferInsert;
+export type StrangerChatSession = typeof strangerChatSessions.$inferSelect;
+export type NewStrangerChatSession = typeof strangerChatSessions.$inferInsert;
+export type StrangerChatMessage = typeof strangerChatMessages.$inferSelect;
+export type NewStrangerChatMessage = typeof strangerChatMessages.$inferInsert;
+export type StrangerChatBlock = typeof strangerChatBlocks.$inferSelect;
+export type NewStrangerChatBlock = typeof strangerChatBlocks.$inferInsert;
+export type StrangerChatReport = typeof strangerChatReports.$inferSelect;
+export type NewStrangerChatReport = typeof strangerChatReports.$inferInsert;

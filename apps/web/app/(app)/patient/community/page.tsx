@@ -43,7 +43,9 @@ import {
   Share2,
   Settings,
   Link2,
+  Shuffle,
 } from "lucide-react";
+import { StrangerChatWorkspace } from "@/components/features/community/stranger-chat-workspace";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
@@ -162,8 +164,8 @@ export default function CommunityPage() {
   const { data: session } = useSession();
   const currentUserId = session?.user?.id;
 
-  // View Mode: 'directory' vs 'chat'
-  const [viewMode, setViewMode] = useState<"directory" | "chat">("directory");
+  // View Mode: 'directory' vs 'chat' vs 'stranger'
+  const [viewMode, setViewMode] = useState<"directory" | "chat" | "stranger">("directory");
   const [selectedGroupId, setSelectedGroupId] = useState<string | null>(null);
 
   // Directory Hub: Default to "my_groups" (first only show groups I am in).
@@ -236,6 +238,10 @@ export default function CommunityPage() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
+      const mode = params.get("mode");
+      if (mode === "stranger") {
+        setViewMode("stranger");
+      }
       const code = params.get("join") || params.get("invite");
       if (code) {
         setInviteCodeInput(code.toUpperCase());
@@ -750,7 +756,9 @@ export default function CommunityPage() {
           - Default: Only shows groups user is in ("My Groups")
           - Search: Automatically shows all available groups matching search
           ========================================================================= */}
-      {viewMode === "directory" ? (
+      {viewMode === "stranger" ? (
+        <StrangerChatWorkspace onBackToGroups={() => setViewMode("directory")} />
+      ) : viewMode === "directory" ? (
         <div className="space-y-8 animate-in fade-in-50 duration-200">
           {/* Top Hero Banner & Create Group CTA */}
           <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-primary/10 via-primary/5 to-background border p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
@@ -779,6 +787,15 @@ export default function CommunityPage() {
               >
                 <Key className="w-4 h-4" />
                 <span>Join with Invite Code</span>
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => setViewMode("stranger")}
+                className="h-11 px-4 rounded-xl font-semibold shadow-xs flex items-center gap-2 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10"
+              >
+                <Shuffle className="w-4 h-4" />
+                <span>1-on-1 Stranger Chat</span>
               </Button>
               <Button
                 variant="outline"
