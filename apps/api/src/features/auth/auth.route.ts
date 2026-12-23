@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { auth } from '../../infra/lib/auth';
+import { withFullCsrfToken } from '../../infra/lib/csrf-token';
 import {
   db,
   users,
@@ -273,6 +274,22 @@ authRouter.post('/profiles/:role', async (c) => {
     logger.error({ err }, `profiles/${role} failed`);
     const message = err instanceof Error ? err.message : 'An unexpected error occurred.';
     return c.json({ error: 'Internal Server Error', message }, 500);
+  }
+});
+
+/**
+ * GET /api/auth/csrf — Better Auth's own endpoint, with its first response corrected.
+ * See withFullCsrfToken for why.
+ */
+authRouter.get('/csrf', async (c) => {
+  try {
+    return await withFullCsrfToken(await auth.handler(c.req.raw));
+  } catch (err: unknown) {
+    logger.error({ err }, 'CSRF token request failed');
+    return c.json(
+      { error: 'Internal Server Error', message: 'Could not start a secure session. Please try again.' },
+      500,
+    );
   }
 });
 
