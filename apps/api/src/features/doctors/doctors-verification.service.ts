@@ -6,6 +6,7 @@ import {
   eq,
   desc,
 } from '@healer/db';
+import { invalidateUserProfilesCache } from '../../infra/lib/profile-cache';
 
 export type VerificationDocType = 'cv' | 'bscMscCertificate' | 'trainingCertificate';
 
@@ -160,6 +161,8 @@ export async function submitDoctorVerificationService(input: SubmitVerificationI
     })
     .where(eq(doctorProfiles.id, doctor.id));
 
+  await invalidateUserProfilesCache(input.userId);
+
   return sanitizeVerificationRecord(saved);
 }
 
@@ -295,6 +298,8 @@ export async function approveDoctorVerificationService(
       .where(eq(doctorProfiles.id, doctor.id));
   }
 
+  await invalidateUserProfilesCache(record.userId);
+
   return sanitizeVerificationRecord(updated);
 }
 
@@ -326,6 +331,8 @@ export async function rejectDoctorVerificationService(
       verificationStatus: 'rejected',
     })
     .where(eq(doctorProfiles.id, record.doctorId));
+
+  await invalidateUserProfilesCache(record.userId);
 
   return sanitizeVerificationRecord(updated);
 }

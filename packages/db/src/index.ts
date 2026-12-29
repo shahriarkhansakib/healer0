@@ -42,10 +42,13 @@ const globalForDb = globalThis as unknown as {
   _postgresClient?: ReturnType<typeof postgres>;
 };
 
+const isProd = process.env.NODE_ENV === 'production';
+
 export const client = globalForDb._postgresClient ?? postgres(connectionString, {
-  max: 15,
+  max: isProd ? 5 : 15,
   idle_timeout: 20,
   connect_timeout: 10,
+  prepare: !isProd,
 });
 
 if (process.env.NODE_ENV !== 'production') {

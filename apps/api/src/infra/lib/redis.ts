@@ -14,6 +14,7 @@ import { Redis as UpstashRedis } from '@upstash/redis';
 type RedisAdapter = {
   get(key: string): Promise<string | null>;
   set(key: string, value: string, ttlSeconds?: number): Promise<unknown>;
+  setNx(key: string, value: string, ttlSeconds: number): Promise<boolean>;
   del(key: string): Promise<unknown>;
   incr(key: string): Promise<number>;
   expire(key: string, seconds: number): Promise<unknown>;
@@ -35,6 +36,10 @@ function buildAdapter(): RedisAdapter {
       async set(key, value, ttlSeconds) {
         if (ttlSeconds) return client.set(key, value, { ex: ttlSeconds });
         return client.set(key, value);
+      },
+      async setNx(key, value, ttlSeconds) {
+        const res = await client.set(key, value, { ex: ttlSeconds, nx: true });
+        return res === 'OK';
       },
       async del(key) {
         return client.del(key);
@@ -100,6 +105,20 @@ function buildAdapter(): RedisAdapter {
           exp: ttlSeconds ? Date.now() + ttlSeconds * 1000 : undefined,
         });
         return 'OK';
+      }
+    },
+    async setNx(key, value, ttlSeconds) {
+      try {
+        const res = await client.set(key, value, 'EX', ttlSeconds, 'NX');
+        return res === 'OK';
+      } catch {
+        const now = Date.now();
+        const existing = memoryStore.get(key);
+        if (existing && (!existing.exp || existing.exp > now)) {
+          return false;
+        }
+        memoryStore.set(key, { val: value, exp: now + ttlSeconds * 1000 });
+        return true;
       }
     },
     async del(key) {

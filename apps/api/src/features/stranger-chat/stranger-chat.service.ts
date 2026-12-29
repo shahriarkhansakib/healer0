@@ -19,6 +19,7 @@ import {
   type StrangerChatSession,
   type StrangerTranscriptEntry,
 } from '@healer/db';
+import { redis } from '../../infra/lib/redis';
 import {
   HEARTBEAT_STALE_MS,
   TYPING_ACTIVE_MS,
@@ -79,8 +80,16 @@ export type StrangerStateResponse = {
   };
   session?: StrangerSessionDto;
   messages?: SanitizedStrangerMessage[];
+  messagesDelta?: boolean;
   endedReason?: 'partner_left' | 'timeout' | 'self_ended';
 };
+
+const typingKey = (sessionId: string, slot: StrangerSlot) =>
+  `stranger:typing:${sessionId}:${slot}`;
+const activeSlotKey = (userId: string) => `stranger:active:${userId}`;
+const sessionHbKey = (sessionId: string, slot: StrangerSlot) =>
+  `stranger:hb:${sessionId}:${slot}`;
+const queueHbKey = (queueId: string) => `stranger:qhb:${queueId}`;
 
 function getMySlot(session: StrangerChatSession, userId: string): StrangerSlot | null {
   if (session.userAId === userId) return 'A';
@@ -88,11 +97,17 @@ function getMySlot(session: StrangerChatSession, userId: string): StrangerSlot |
   return null;
 }
 
-function buildSessionDto(session: StrangerChatSession, mySlot: StrangerSlot, now: Date): StrangerSessionDto {
+function buildSessionDto(
+  session: StrangerChatSession,
+  mySlot: StrangerSlot,
+  now: Date,
+  redisPartnerTyping = false,
+): StrangerSessionDto {
   const isA = mySlot === 'A';
   const partnerTypingAt = isA ? session.userBTypingAt : session.userATypingAt;
   const partnerTyping =
-    Boolean(partnerTypingAt) && now.getTime() - (partnerTypingAt?.getTime() ?? 0) <= TYPING_ACTIVE_MS;
+    redisPartnerTyping ||
+    (Boolean(partnerTypingAt) && now.getTime() - (partnerTypingAt?.getTime() ?? 0) <= TYPING_ACTIVE_MS);
 
   const totalMessages = session.messageCountA + session.messageCountB;
   const audioStatus = (session.audioCallStatus as 'idle' | 'requested' | 'active') || 'idle';
@@ -234,6 +249,31 @@ async function ensureStrangerChatTables(): Promise<void> {
           "updated_at" timestamp DEFAULT now() NOT NULL
         )
       `);
+
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "stranger_chat_queue_match_idx"
+        ON "stranger_chat_queue" ("status", "topic", "created_at")
+      `);
+
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "stranger_chat_queue_heartbeat_idx"
+        ON "stranger_chat_queue" ("last_heartbeat_at")
+      `);
+
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "stranger_chat_sessions_user_a_idx"
+        ON "stranger_chat_sessions" ("status", "user_a_id")
+      `);
+
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "stranger_chat_sessions_user_b_idx"
+        ON "stranger_chat_sessions" ("status", "user_b_id")
+      `);
+
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "stranger_chat_messages_session_created_idx"
+        ON "stranger_chat_messages" ("session_id", "created_at")
+      `);
     })().catch((err) => {
       ensureTablesPromise = null;
       throw err;
@@ -243,23 +283,33 @@ async function ensureStrangerChatTables(): Promise<void> {
   await ensureTablesPromise;
 }
 
-let lastCleanupAt = 0;
-const CLEANUP_THROTTLE_MS = 15_000;
+const CLEANUP_INTERVAL_MS = 15_000;
+const CLEANUP_LOCK_KEY = 'stranger:cleanup:lock';
+let lastCleanupCheckAt = 0;
 
 export const StrangerChatService = {
   /**
    * Removes stale queue waiters and closes abandoned active sessions
    * whose participants stopped polling past HEARTBEAT_STALE_MS.
-   * Throttled by default so frequent polls avoid redundant DB round-trips.
+   * Throttled in-process and via Redis lock so polling does not hammer Postgres.
    */
   async cleanupStaleState(force = false): Promise<void> {
     await ensureStrangerChatTables();
-    const nowMs = Date.now();
-    if (!force && nowMs - lastCleanupAt < CLEANUP_THROTTLE_MS) {
-      return;
+
+    if (!force) {
+      const nowMs = Date.now();
+      if (nowMs - lastCleanupCheckAt < CLEANUP_INTERVAL_MS) {
+        return;
+      }
+      lastCleanupCheckAt = nowMs;
+
+      const acquired = await redis.setNx(CLEANUP_LOCK_KEY, '1', 15);
+      if (!acquired) {
+        return;
+      }
     }
-    lastCleanupAt = nowMs;
-    const cutoff = new Date(nowMs - HEARTBEAT_STALE_MS);
+
+    const cutoff = new Date(Date.now() - HEARTBEAT_STALE_MS);
 
     await db.delete(strangerChatQueue).where(lt(strangerChatQueue.lastHeartbeatAt, cutoff));
 
@@ -431,7 +481,12 @@ export const StrangerChatService = {
     await db.delete(strangerChatQueue).where(eq(strangerChatQueue.userId, userId));
   },
 
-  async getState(userId: string, lastSessionId?: string): Promise<StrangerStateResponse> {
+  async getState(
+    userId: string,
+    lastSessionId?: string,
+    afterIso?: string,
+    clientSessionId?: string,
+  ): Promise<StrangerStateResponse> {
     await this.cleanupStaleState();
 
     const now = new Date();
@@ -454,19 +509,47 @@ export const StrangerChatService = {
         return { state: 'idle', livekitConfigured };
       }
 
+      const partnerSlot: StrangerSlot = mySlot === 'A' ? 'B' : 'A';
+
+      // Cache active slot mapping for zero-DB setTyping calls, throttle heartbeat writes,
+      // and check partner typing indicator from Redis in parallel.
+      const [, shouldWriteHeartbeat, redisTypingVal] = await Promise.all([
+        redis
+          .set(activeSlotKey(userId), JSON.stringify({ sessionId: activeSession.id, slot: mySlot }), 60)
+          .catch(() => null),
+        redis.setNx(sessionHbKey(activeSession.id, mySlot), '1', 10).catch(() => true),
+        redis.get(typingKey(activeSession.id, partnerSlot)).catch(() => null),
+      ]);
+
+      const useDelta =
+        Boolean(afterIso) &&
+        clientSessionId === activeSession.id &&
+        !Number.isNaN(Date.parse(afterIso!));
+
       const updateFields: Partial<typeof strangerChatSessions.$inferInsert> =
         mySlot === 'A' ? { userALastSeenAt: now } : { userBLastSeenAt: now };
 
       const [, rows] = await Promise.all([
-        db
-          .update(strangerChatSessions)
-          .set(updateFields)
-          .where(eq(strangerChatSessions.id, activeSession.id)),
-        db.query.strangerChatMessages.findMany({
-          where: eq(strangerChatMessages.sessionId, activeSession.id),
-          orderBy: [asc(strangerChatMessages.createdAt)],
-          limit: 200,
-        }),
+        shouldWriteHeartbeat
+          ? db
+              .update(strangerChatSessions)
+              .set(updateFields)
+              .where(eq(strangerChatSessions.id, activeSession.id))
+          : Promise.resolve(),
+        useDelta
+          ? db.query.strangerChatMessages.findMany({
+              where: and(
+                eq(strangerChatMessages.sessionId, activeSession.id),
+                gte(strangerChatMessages.createdAt, new Date(afterIso!)),
+              ),
+              orderBy: [asc(strangerChatMessages.createdAt)],
+              limit: 100,
+            })
+          : db.query.strangerChatMessages.findMany({
+              where: eq(strangerChatMessages.sessionId, activeSession.id),
+              orderBy: [asc(strangerChatMessages.createdAt)],
+              limit: 200,
+            }),
       ]);
 
       const messages: SanitizedStrangerMessage[] = rows.map((m) => ({
@@ -485,8 +568,9 @@ export const StrangerChatService = {
       return {
         state: 'active',
         livekitConfigured,
-        session: buildSessionDto(activeSession, mySlot, now),
+        session: buildSessionDto(activeSession, mySlot, now, Boolean(redisTypingVal)),
         messages,
+        messagesDelta: useDelta,
       };
     }
 
@@ -496,10 +580,16 @@ export const StrangerChatService = {
     });
 
     if (queueEntry) {
-      await db
-        .update(strangerChatQueue)
-        .set({ lastHeartbeatAt: now })
-        .where(eq(strangerChatQueue.id, queueEntry.id));
+      const shouldWriteQueueHb = await redis
+        .setNx(queueHbKey(queueEntry.id), '1', 10)
+        .catch(() => true);
+
+      if (shouldWriteQueueHb) {
+        await db
+          .update(strangerChatQueue)
+          .set({ lastHeartbeatAt: now })
+          .where(eq(strangerChatQueue.id, queueEntry.id));
+      }
 
       // Safeguard against simultaneous queue inserts
       const match = await this.tryMatchUser(userId, queueEntry.topic);
@@ -600,10 +690,13 @@ export const StrangerChatService = {
         ? { messageCountA: nextCountA, userALastSeenAt: now, userATypingAt: null }
         : { messageCountB: nextCountB, userBLastSeenAt: now, userBTypingAt: null };
 
-    await db
-      .update(strangerChatSessions)
-      .set(updateSet)
-      .where(eq(strangerChatSessions.id, session.id));
+    await Promise.all([
+      db
+        .update(strangerChatSessions)
+        .set(updateSet)
+        .where(eq(strangerChatSessions.id, session.id)),
+      redis.del(typingKey(session.id, mySlot)).catch(() => null),
+    ]);
 
     return {
       message: {
@@ -618,6 +711,20 @@ export const StrangerChatService = {
   },
 
   async setTyping(userId: string): Promise<void> {
+    // Fast path: use cached active session slot in Redis so typing causes zero Postgres queries.
+    try {
+      const cachedSlot = await redis.get(activeSlotKey(userId));
+      if (cachedSlot) {
+        const parsed = JSON.parse(cachedSlot) as { sessionId?: string; slot?: StrangerSlot };
+        if (parsed.sessionId && (parsed.slot === 'A' || parsed.slot === 'B')) {
+          await redis.set(typingKey(parsed.sessionId, parsed.slot), '1', 4);
+          return;
+        }
+      }
+    } catch {
+      // Fall through to DB lookup.
+    }
+
     await ensureStrangerChatTables();
     const session = await db.query.strangerChatSessions.findFirst({
       where: and(
@@ -627,17 +734,20 @@ export const StrangerChatService = {
           eq(strangerChatSessions.userBId, userId),
         ),
       ),
+      columns: { id: true, userAId: true, userBId: true },
     });
 
     if (!session) return;
-    const mySlot = getMySlot(session, userId);
+    const mySlot: StrangerSlot | null =
+      session.userAId === userId ? 'A' : session.userBId === userId ? 'B' : null;
     if (!mySlot) return;
 
-    const now = new Date();
-    await db
-      .update(strangerChatSessions)
-      .set(mySlot === 'A' ? { userATypingAt: now } : { userBTypingAt: now })
-      .where(eq(strangerChatSessions.id, session.id));
+    await Promise.all([
+      redis
+        .set(activeSlotKey(userId), JSON.stringify({ sessionId: session.id, slot: mySlot }), 60)
+        .catch(() => null),
+      redis.set(typingKey(session.id, mySlot), '1', 4).catch(() => null),
+    ]);
   },
 
   async requestCredentialShare(userId: string) {
@@ -947,7 +1057,15 @@ export const StrangerChatService = {
         .where(eq(strangerChatSessions.id, s.id));
 
       await wipeSessionMessagesAndRoom(s);
+      await Promise.all([
+        redis.del(activeSlotKey(s.userAId)).catch(() => null),
+        redis.del(activeSlotKey(s.userBId)).catch(() => null),
+        redis.del(typingKey(s.id, 'A')).catch(() => null),
+        redis.del(typingKey(s.id, 'B')).catch(() => null),
+      ]);
     }
+
+    await redis.del(activeSlotKey(userId)).catch(() => null);
 
     return { topic: lastTopic };
   },

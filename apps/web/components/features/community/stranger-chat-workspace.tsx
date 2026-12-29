@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -34,7 +35,11 @@ import {
 } from "@/components/ui/dialog";
 import { apiFetch } from "@/lib/api";
 import { toast } from "sonner";
-import { StrangerAudioCallBar } from "./stranger-audio-call-bar";
+
+const StrangerAudioCallBar = dynamic(
+  () => import("./stranger-audio-call-bar").then((m) => m.StrangerAudioCallBar),
+  { ssr: false },
+);
 
 interface StrangerChatWorkspaceProps {
   onBackToGroups: () => void;
@@ -87,6 +92,7 @@ interface StrangerStateResponse {
   };
   session?: StrangerSessionDto;
   messages?: SanitizedStrangerMessage[];
+  messagesDelta?: boolean;
   endedReason?: "partner_left" | "timeout" | "self_ended";
 }
 
@@ -143,16 +149,78 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const lastTypingSentRef = useRef<number>(0);
 
+  const stateQueryKey = ["stranger-chat", "state", lastSessionId] as const;
+
   const { data: strangerState, isLoading } = useQuery<StrangerStateResponse>({
-    queryKey: ["stranger-chat", "state", lastSessionId],
-    queryFn: () => {
-      const qs = lastSessionId ? `?lastSessionId=${encodeURIComponent(lastSessionId)}` : "";
-      return apiFetch<StrangerStateResponse>(`/community/stranger/state${qs}`);
+    queryKey: stateQueryKey,
+    queryFn: async () => {
+      const cached = queryClient.getQueryData<StrangerStateResponse>(stateQueryKey);
+      const params = new URLSearchParams();
+      if (lastSessionId) {
+        params.set("lastSessionId", lastSessionId);
+      }
+
+      const confirmedMessages =
+        cached?.state === "active"
+          ? (cached.messages ?? []).filter((m) => !m.id.startsWith("optimistic-"))
+          : [];
+      const lastConfirmed = confirmedMessages[confirmedMessages.length - 1];
+
+      if (cached?.state === "active" && cached.session?.id && lastConfirmed) {
+        params.set("sessionId", cached.session.id);
+        params.set("after", lastConfirmed.createdAt);
+      }
+
+      const qs = params.toString() ? `?${params.toString()}` : "";
+      const res = await apiFetch<StrangerStateResponse>(`/community/stranger/state${qs}`);
+
+      if (
+        res.messagesDelta &&
+        res.state === "active" &&
+        cached?.state === "active" &&
+        res.session?.id &&
+        res.session.id === cached.session?.id
+      ) {
+        const byId = new Map<string, SanitizedStrangerMessage>();
+        const optimisticItems: SanitizedStrangerMessage[] = [];
+
+        for (const msg of cached.messages ?? []) {
+          if (msg.id.startsWith("optimistic-")) {
+            optimisticItems.push(msg);
+          } else {
+            byId.set(msg.id, msg);
+          }
+        }
+        for (const msg of res.messages ?? []) {
+          byId.set(msg.id, msg);
+        }
+
+        const confirmedSorted = Array.from(byId.values()).sort(
+          (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+        );
+
+        return {
+          ...res,
+          messages: [...confirmedSorted, ...optimisticItems],
+          messagesDelta: false,
+        };
+      }
+
+      return res;
     },
     refetchInterval: (query) => {
-      const current = query.state.data?.state;
-      if (current === "active") return 1000;
+      const data = query.state.data;
+      const current = data?.state;
       if (current === "waiting") return 1500;
+      if (current === "active") {
+        if (data?.session?.partnerTyping) return 1200;
+        const msgs = data?.messages;
+        const lastMsg = msgs && msgs.length > 0 ? msgs[msgs.length - 1] : null;
+        if (lastMsg && Date.now() - new Date(lastMsg.createdAt).getTime() < 15_000) {
+          return 1200;
+        }
+        return 2500;
+      }
       return false;
     },
     refetchIntervalInBackground: false,
@@ -209,9 +277,12 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
     onSuccess: (res) => {
       setCrisisAlert(null);
       setPiiWarning(null);
-      if (res.session?.id) setLastSessionId(res.session.id);
-      else setLastSessionId(null);
-      invalidateState();
+      const nextSessionId = res.session?.id ?? null;
+      setLastSessionId(nextSessionId);
+      queryClient.setQueryData<StrangerStateResponse>(
+        ["stranger-chat", "state", nextSessionId],
+        res,
+      );
     },
     onError: (err: Error) => toast.error(err.message),
   });
@@ -223,7 +294,14 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       }),
     onSuccess: () => {
       setLastSessionId(null);
-      invalidateState();
+      queryClient.setQueryData<StrangerStateResponse>(
+        ["stranger-chat", "state", null],
+        (old) => ({
+          state: "idle",
+          livekitConfigured:
+            old?.livekitConfigured ?? strangerState?.livekitConfigured ?? false,
+        }),
+      );
     },
     onError: (err: Error) => toast.error(err.message),
   });
@@ -235,42 +313,49 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
         body: JSON.stringify({ messageText }),
       }),
     onMutate: async (messageText: string) => {
-      const trimmed = messageText.trim();
-      setInputText("");
-      setPiiWarning(null);
-
       const queryKey = ["stranger-chat", "state", lastSessionId] as const;
       await queryClient.cancelQueries({ queryKey });
 
-      const previousState = queryClient.getQueryData<StrangerStateResponse>(queryKey);
-      const tempId = `temp-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const optimisticId = `optimistic-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const optimisticMessage: SanitizedStrangerMessage = {
+        id: optimisticId,
+        sender: "me",
+        messageText,
+        aiModerationStatus: "Approved",
+        createdAt: new Date().toISOString(),
+      };
 
-      if (previousState?.state === "active") {
-        const optimisticMessage: SanitizedStrangerMessage = {
-          id: tempId,
-          sender: "me",
-          messageText: trimmed,
-          aiModerationStatus: "Approved",
-          createdAt: new Date().toISOString(),
+      queryClient.setQueryData<StrangerStateResponse>(queryKey, (old) => {
+        if (!old || old.state !== "active" || !old.session) return old;
+        return {
+          ...old,
+          session: {
+            ...old.session,
+            totalMessages: old.session.totalMessages + 1,
+          },
+          messages: [...(old.messages ?? []), optimisticMessage],
         };
-        queryClient.setQueryData<StrangerStateResponse>(queryKey, {
-          ...previousState,
-          messages: [...(previousState.messages ?? []), optimisticMessage],
-        });
-      }
+      });
 
-      return { previousState, tempId, originalText: messageText, queryKey };
+      setInputText("");
+      setPiiWarning(null);
+
+      return { optimisticId, submittedText: messageText, queryKey };
     },
     onSuccess: (res, _vars, context) => {
       if (context) {
-        queryClient.setQueryData<StrangerStateResponse>(context.queryKey, (current) => {
-          if (!current || current.state !== "active") return current;
-          const existing = current.messages ?? [];
-          const withoutTemp = existing.filter((m) => m.id !== context.tempId);
-          const alreadyExists = withoutTemp.some((m) => m.id === res.message.id);
+        queryClient.setQueryData<StrangerStateResponse>(context.queryKey, (old) => {
+          if (!old || old.state !== "active") return old;
+          const existing = old.messages ?? [];
+          const hasConfirmed = existing.some((m) => m.id === res.message.id);
+          const nextMessages = hasConfirmed
+            ? existing.filter((m) => m.id !== context.optimisticId)
+            : existing.map((m) =>
+                m.id === context.optimisticId ? res.message : m,
+              );
           return {
-            ...current,
-            messages: alreadyExists ? withoutTemp : [...withoutTemp, res.message],
+            ...old,
+            messages: nextMessages,
           };
         });
       }
@@ -279,11 +364,22 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       }
     },
     onError: (err: Error, _vars, context) => {
-      if (context?.previousState) {
-        queryClient.setQueryData(context.queryKey, context.previousState);
-      }
-      if (context?.originalText) {
-        setInputText(context.originalText);
+      if (context) {
+        queryClient.setQueryData<StrangerStateResponse>(context.queryKey, (old) => {
+          if (!old || old.state !== "active" || !old.session) return old;
+          const existing = old.messages ?? [];
+          const removed = existing.some((m) => m.id === context.optimisticId);
+          if (!removed) return old;
+          return {
+            ...old,
+            session: {
+              ...old.session,
+              totalMessages: Math.max(0, old.session.totalMessages - 1),
+            },
+            messages: existing.filter((m) => m.id !== context.optimisticId),
+          };
+        });
+        setInputText((curr) => (curr ? curr : context.submittedText));
       }
       setPiiWarning(err.message);
       toast.error(err.message);
@@ -370,9 +466,13 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       setInputText("");
       setPiiWarning(null);
       setCrisisAlert(null);
-      setLastSessionId(res.session?.id ?? null);
+      const nextSessionId = res.session?.id ?? null;
+      setLastSessionId(nextSessionId);
+      queryClient.setQueryData<StrangerStateResponse>(
+        ["stranger-chat", "state", nextSessionId],
+        res,
+      );
       toast.info("Disconnected and searching for a new stranger...");
-      invalidateState();
     },
     onError: (err: Error) => toast.error(err.message),
   });
@@ -387,8 +487,15 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
       setPiiWarning(null);
       setCrisisAlert(null);
       setLastSessionId(null);
+      queryClient.setQueryData<StrangerStateResponse>(
+        ["stranger-chat", "state", null],
+        (old) => ({
+          state: "idle",
+          livekitConfigured:
+            old?.livekitConfigured ?? strangerState?.livekitConfigured ?? false,
+        }),
+      );
       toast.success("Chat ended and messages permanently cleared.");
-      invalidateState();
     },
     onError: (err: Error) => toast.error(err.message),
   });
@@ -428,7 +535,7 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = inputText.trim();
-    if (!trimmed || sendMessageMutation.isPending) return;
+    if (!trimmed) return;
     sendMessageMutation.mutate(trimmed);
   };
 
@@ -926,14 +1033,10 @@ export function StrangerChatWorkspace({ onBackToGroups }: StrangerChatWorkspaceP
             />
             <Button
               type="submit"
-              disabled={!inputText.trim() || sendMessageMutation.isPending}
+              disabled={!inputText.trim()}
               className="h-10 px-4 rounded-xl gap-1.5 font-semibold"
             >
-              {sendMessageMutation.isPending ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Send className="w-4 h-4" />
-              )}
+              <Send className="w-4 h-4" />
               <span className="hidden sm:inline">Send</span>
             </Button>
           </form>
