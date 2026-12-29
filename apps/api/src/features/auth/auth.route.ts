@@ -12,6 +12,10 @@ import {
   eq,
 } from '@healer/db';
 import { logger } from '../../infra/lib/logger';
+import {
+  getCachedUserProfiles,
+  invalidateUserProfilesCache,
+} from '../../infra/lib/profile-cache';
 
 const authRouter = new Hono();
 
@@ -26,6 +30,57 @@ authRouter.get('/me', async (c) => {
 
   const { user } = session;
 
+  // Fast path: serve profile flags from Redis cache when the user already has
+  // all expected profiles provisioned for their role.
+  const cached = await getCachedUserProfiles(user.id);
+  const needsDoctorProvision =
+    !cached.isDoctor && (user.role === 'doctor' || user.role === 'super_admin');
+  const needsPatientProvision =
+    !cached.isPatient &&
+    (user.role === 'user' ||
+      user.role === 'patient' ||
+      user.role === 'doctor' ||
+      user.role === 'super_admin');
+  const needsResearcherProvision =
+    !cached.isResearcher &&
+    (user.role === 'researcher' || user.role === 'super_admin');
+  const needsRoleSync =
+    cached.isDoctor &&
+    user.role !== 'doctor' &&
+    user.role !== 'admin' &&
+    user.role !== 'super_admin';
+
+  if (
+    !needsDoctorProvision &&
+    !needsPatientProvision &&
+    !needsResearcherProvision &&
+    !needsRoleSync
+  ) {
+    return c.json({
+      ...session,
+      profiles: {
+        isPatient:
+          cached.isPatient ||
+          user.role === 'user' ||
+          user.role === 'patient' ||
+          user.role === 'super_admin',
+        isDoctor:
+          cached.isDoctor ||
+          user.role === 'doctor' ||
+          user.role === 'super_admin',
+        isResearcher:
+          cached.isResearcher ||
+          user.role === 'researcher' ||
+          user.role === 'super_admin',
+        doctorVerificationStatus:
+          user.role === 'super_admin'
+            ? 'verified'
+            : cached.doctorVerificationStatus,
+      },
+    });
+  }
+
+  let didMutateProfiles = false;
   let patientProfile: { id: string } | null = null;
   let doctorProfile: { id: string; verificationStatus: string } | null = null;
   let researcherProfile: { id: string; isActive?: boolean } | null = null;
@@ -64,7 +119,10 @@ authRouter.get('/me', async (c) => {
       })
       .onConflictDoNothing()
       .returning({ id: doctorProfiles.id, verificationStatus: doctorProfiles.verificationStatus });
-    if (created) doctorProfile = created;
+    if (created) {
+      doctorProfile = created;
+      didMutateProfiles = true;
+    }
   }
 
   if (doctorProfile && user.role !== 'doctor' && user.role !== 'admin' && user.role !== 'super_admin') {
@@ -73,6 +131,7 @@ authRouter.get('/me', async (c) => {
       .set({ role: 'doctor' })
       .where(eq(users.id, user.id));
     user.role = 'doctor';
+    didMutateProfiles = true;
   }
 
   if (!patientProfile && (user.role === 'user' || user.role === 'patient' || user.role === 'doctor' || user.role === 'super_admin')) {
@@ -83,7 +142,10 @@ authRouter.get('/me', async (c) => {
       })
       .onConflictDoNothing()
       .returning({ id: patientProfiles.id });
-    if (created) patientProfile = created;
+    if (created) {
+      patientProfile = created;
+      didMutateProfiles = true;
+    }
   }
 
   if (!researcherProfile && (user.role === 'user' || user.role === 'patient' || user.role === 'researcher' || user.role === 'super_admin')) {
@@ -98,7 +160,14 @@ authRouter.get('/me', async (c) => {
       })
       .onConflictDoNothing()
       .returning({ id: researcherProfiles.id });
-    if (createdRes) researcherProfile = { id: createdRes.id, isActive: isActuallyResearcher };
+    if (createdRes) {
+      researcherProfile = { id: createdRes.id, isActive: isActuallyResearcher };
+      didMutateProfiles = true;
+    }
+  }
+
+  if (didMutateProfiles) {
+    await invalidateUserProfilesCache(user.id);
   }
 
   const isDoc = !!doctorProfile || user.role === 'doctor' || user.role === 'super_admin';
@@ -231,6 +300,7 @@ authRouter.post('/setup-profiles', async (c) => {
       ]);
     }
 
+    await invalidateUserProfilesCache(userId);
     return c.json({ success: true });
   } catch (err: unknown) {
     logger.error({ err }, 'setup-profiles failed');
@@ -268,6 +338,7 @@ authRouter.post('/profiles/:role', async (c) => {
       return c.json({ error: 'Bad Request', message: `Unknown profile type: ${role}` }, 400);
     }
 
+    await invalidateUserProfilesCache(userId);
     return c.json({ success: true });
   } catch (err: unknown) {
     logger.error({ err }, `profiles/${role} failed`);

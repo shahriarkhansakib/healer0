@@ -2,6 +2,9 @@
 const nextConfig = {
   transpilePackages: ['@healer/api', '@healer/db'],
   serverExternalPackages: ['pino', 'pino-pretty'],
+  experimental: {
+    optimizePackageImports: ['lucide-react', 'recharts', 'date-fns', 'framer-motion'],
+  },
   images: {
     remotePatterns: [
       {

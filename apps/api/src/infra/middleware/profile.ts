@@ -1,5 +1,5 @@
 import { createMiddleware } from 'hono/factory';
-import { db, patientProfiles, doctorProfiles, researcherProfiles, eq } from '@healer/db';
+import { getCachedUserProfiles } from '../lib/profile-cache';
 import type { AuthVariables } from './auth';
 
 type ProfileType = 'patient' | 'doctor' | 'researcher';
@@ -30,28 +30,13 @@ export const requireProfile = (profileType: ProfileType) => {
       return;
     }
 
-    const userId = user.id;
-    let hasProfile = false;
-
-    if (profileType === 'patient') {
-      const profile = await db.query.patientProfiles.findFirst({
-        where: eq(patientProfiles.userId, userId),
-        columns: { id: true },
-      });
-      hasProfile = !!profile;
-    } else if (profileType === 'doctor') {
-      const profile = await db.query.doctorProfiles.findFirst({
-        where: eq(doctorProfiles.userId, userId),
-        columns: { id: true },
-      });
-      hasProfile = !!profile;
-    } else if (profileType === 'researcher') {
-      const profile = await db.query.researcherProfiles.findFirst({
-        where: eq(researcherProfiles.userId, userId),
-        columns: { id: true, isActive: true },
-      });
-      hasProfile = !!profile && profile.isActive !== false;
-    }
+    const profiles = await getCachedUserProfiles(user.id);
+    const hasProfile =
+      profileType === 'patient'
+        ? profiles.isPatient
+        : profileType === 'doctor'
+          ? profiles.isDoctor
+          : profiles.isResearcher;
 
     if (!hasProfile) {
       return c.json(
@@ -87,12 +72,9 @@ export const requireVerifiedDoctor = () => {
       return;
     }
 
-    const profile = await db.query.doctorProfiles.findFirst({
-      where: eq(doctorProfiles.userId, user.id),
-      columns: { id: true, verificationStatus: true },
-    });
+    const profiles = await getCachedUserProfiles(user.id);
 
-    if (!profile || profile.verificationStatus !== 'verified') {
+    if (!profiles.isDoctor || profiles.doctorVerificationStatus !== 'verified') {
       return c.json(
         {
           error: 'VerificationRequired',

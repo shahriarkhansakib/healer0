@@ -27,8 +27,10 @@ export const StrangerChatController = {
   async getState(c: Context<{ Variables: AuthVariables }>) {
     const user = c.get('user');
     const lastSessionId = c.req.query('lastSessionId');
+    const after = c.req.query('after');
+    const sessionId = c.req.query('sessionId');
     try {
-      const state = await StrangerChatService.getState(user.id, lastSessionId);
+      const state = await StrangerChatService.getState(user.id, lastSessionId, after, sessionId);
       return c.json(state, 200);
     } catch (err: unknown) {
       logger.error({ err }, 'StrangerChatController.getState failed');

@@ -7,13 +7,21 @@ import { ShieldAlert, ArrowLeft } from "lucide-react";
 import { Sidebar, SystemRole } from "./sidebar";
 import { Topbar } from "./topbar";
 import { MobileBottomNav } from "./mobile-bottom-nav";
+import type { AvatarUser } from "./avatar-dropdown";
 import { cn } from "@/lib/utils";
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+interface AppShellProps {
+  children: React.ReactNode;
+  initialUser?: AvatarUser | null;
+}
+
+export function AppShell({ children, initialUser }: AppShellProps) {
   const { data: session } = useSession();
   const pathname = usePathname();
 
-  if (!session?.user) {
+  const activeUser = (session?.user as AvatarUser | undefined) ?? initialUser ?? null;
+
+  if (!activeUser) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
@@ -30,10 +38,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return null;
   };
 
-  const rawRole = (session.user as any)?.role;
+  const rawRole = activeUser.role;
   const mappedRole: SystemRole =
     getRoleFromPath(pathname) ||
-    (rawRole === 'user' ? 'patient' : rawRole) ||
+    (rawRole === 'user' ? 'patient' : (rawRole as SystemRole)) ||
     'patient';
 
   const isSuperAdminDemoView =
@@ -53,7 +61,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     )}>
       <Sidebar role={mappedRole} />
       <div className="flex flex-col flex-1 min-w-0 bg-background text-foreground relative overflow-hidden">
-        <Topbar user={session.user} />
+        <Topbar user={activeUser} />
         {isSuperAdminDemoView && (
           <div className="shrink-0 px-3.5 sm:px-5 py-2 bg-amber-500/12 border-b border-amber-500/30 text-amber-950 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2 min-w-0">

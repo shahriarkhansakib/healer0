@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
@@ -45,8 +46,15 @@ import {
   Link2,
   Shuffle,
 } from "lucide-react";
-import { StrangerChatWorkspace } from "@/components/features/community/stranger-chat-workspace";
 import { Button } from "@/components/ui/button";
+
+const StrangerChatWorkspace = dynamic(
+  () =>
+    import("@/components/features/community/stranger-chat-workspace").then(
+      (m) => m.StrangerChatWorkspace,
+    ),
+  { ssr: false },
+);
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import {
@@ -254,7 +262,9 @@ export default function CommunityPage() {
   const { data: groups, isLoading: loadingGroups } = useQuery<CommunityGroup[]>({
     queryKey: ["community", "groups"],
     queryFn: () => apiFetch<CommunityGroup[]>("/community/groups"),
-    refetchInterval: 8000,
+    enabled: viewMode !== "stranger",
+    refetchInterval: viewMode === "stranger" ? false : 8000,
+    refetchIntervalInBackground: false,
   });
 
   const activeGroup = groups?.find((g) => g.id === selectedGroupId) || (groups && groups.length > 0 ? groups[0] : null);
